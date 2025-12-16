@@ -1,11 +1,13 @@
+const User = require("../models/user");
 
 function create(req, res) {
-  
+  const email = req.body.email;
+  const password = req.body.password;
 
-  const / = new / ({  });
-  /
+  const user = new User({ email, password });
+  user
     .save()
-    .then((/) => {
+    .then((user) => {
       console.log("User created, id:", user._id.toString());
       res.status(201).json({ message: "OK" });
     })
@@ -15,7 +17,7 @@ function create(req, res) {
     });
 }
 
-const  / Controller = {
+const UsersController = {
   create: create,
 };
 
