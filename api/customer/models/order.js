@@ -9,6 +9,6 @@ const OrderSchema = new mongoose.Schema({
   serviceRating: { type: Number, required: true }, 
 });
 
-const Order = mongoose.model("User", OrderSchema);
+const Order = mongoose.model("Order", OrderSchema);
 
 module.exports = Order;
