@@ -8,7 +8,7 @@ const RestaurantSchema = new mongoose.Schema({
   orders: [{type: mongoose.Schema.Types.ObjectId, ref: "Order" }],
   description: {type: String, required: true, trim: true},
   menu: [{type: mongoose.Schema.Types.ObjectId, ref: "MenuItem" }],
-  rating: {type: Number, default: null},
+  rating: {type: Number, default: null, min: 1, max: 5},
   labels: [{type: String, trim: true}] //they can chose multiple categories/labels such as burger, vegan, chinese, etc
 });
 
