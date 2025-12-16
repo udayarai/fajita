@@ -2,8 +2,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 
-const / = require("./routes/");
-const / = require("./routes/");
+const customerRouter = require("./routes/customers/");
 const authenticationRouter = require("./routes/authentication");
 const tokenChecker = require("./middleware/tokenChecker");
 
@@ -18,7 +17,7 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // API Routes
-app.use("/", );
+app.use("/customers", customerRouter);
 app.use("/", tokenChecker, );
 app.use("/tokens", authenticationRouter);
 
