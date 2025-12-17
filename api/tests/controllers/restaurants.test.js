@@ -5,7 +5,7 @@ const { Restaurant } = require("../../models/restaurant");
 const { generateToken } = require("../../lib/token");
 const menuItem = require("../../models/menuItem");
 const Order = require("../../models/order");
-const { Mongoose, default: mongoose } = require("mongoose");
+const mongoose = require("mongoose");
 
 require("../mongodb_helper");
 
