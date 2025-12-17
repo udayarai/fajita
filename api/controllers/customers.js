@@ -3,33 +3,24 @@ const Customer = require("../models/customer");
 async function create(req, res) {
   try {
     const { firstName, lastName, email, password } = req.body;
-
     if (!firstName || !lastName || !email || !password) throw new Error("Missing required fields");
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return res.status(400).json({ message: "Invalid email format" });
-    }
+    if (!emailRegex.test(email)) throw new Error("Invalid email format");
 
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{8,}$/;
-    if (!passwordRegex.test(password)) {
-      throw new Error("Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character");
-    }
+    if (!passwordRegex.test(password)) throw new Error("Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character");
 
     const customerSearch = await Customer.findOne({ email: email });
-
     if (customerSearch) throw new Error("Email already exists");
 
     const customer = new Customer({ firstName, lastName, email, password });
-
     await customer.save();
-
     return res.status(201).json({ message: "OK" });
   } catch (err) {
     if (err.message === "Email already exists") {
       return res.status(409).json({ message: err.message });
     }
-
     console.log(err);
     return res.status(400).json({ message: "Something went wrong" });
   }
