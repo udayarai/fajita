@@ -24,7 +24,7 @@ const create = async (req, res) => {
         .save()
         .then((menuItem) => {
             console.log("MenuItem created, id:", menuItem._id.toString());
-            res.status(201).json({ message: "OK" });
+            res.status(201).json({ message: "OK", menuItem}); //return the created menu item
         })
         .catch((err) => {
             console.error(err);
