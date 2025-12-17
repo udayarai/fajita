@@ -25,5 +25,26 @@ describe("/customers", () => {
       expect(newCustomer.lastName).toEqual("Khafaga");
       expect(response.statusCode).toBe(201);
     });
+
+    test("no duplicate email", async () => {
+      await request(app).post("/customers").send({
+        email: "ikhafaga@live.com",
+        password: "1234",
+        firstName: "Issa",
+        lastName: "Khafaga",
+      });
+
+      const response = await request(app).post("/customers").send({
+        email: "ikhafaga@live.com",
+        password: "1234",
+        firstName: "Issa",
+        lastName: "Khafaga",
+      });
+
+      expect(response.body).toEqual({
+        message: "Email already exists",
+      });
+      expect(response.statusCode).toBe(409);
+    });
   });
 });

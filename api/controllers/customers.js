@@ -1,22 +1,26 @@
 const Customer = require("../models/customer");
 
-function create(req, res) {
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const email = req.body.email;
-  const password = req.body.password;
+async function create(req, res) {
+  try {
+    const { firstName, lastName, email, password } = req.body;
 
-  const customer = new Customer({ firstName, lastName, email, password });
-  customer
-    .save()
-    .then((customer) => {
-      console.log("Customer created, id: ", customer._id.toString());
-      res.status(201).json({ message: "OK" });
-    })
-    .catch((err) => {
-      console.error(err);
-      res.status(400).json({ message: "Something went wrong" });
-    });
+    const customerSearch = await Customer.findOne({ email: email });
+
+    if (customerSearch) throw new Error("Email already exists");
+
+    const customer = new Customer({ firstName, lastName, email, password });
+
+    await customer.save();
+
+    return res.status(201).json({ message: "OK" });
+  } catch (err) {
+    if (err.message === "Email already exists") {
+      return res.status(409).json({ message: err.message });
+    }
+
+    console.log(err);
+    return res.status(400).json({ message: "Something went wrong" });
+  }
 }
 
 const CustomerController = {
