@@ -85,6 +85,33 @@ describe("/restaurants", () => {
         expect(response.body.message).toBe("Body must contain: companyName, email, password, confirmPassword, address");
       });
     });
+
+      describe("POST, when email already exists", () => {
+      test("restaurant is not created and response code is 400", async () => {
+        let restaurant = new Restaurant({
+          companyName: "Burger King",
+          email: "burgerking@gmail.com",
+          password: "BurgerKing!23",
+          address: "PO1 3TT"
+        });
+
+        await restaurant.save();
+
+        const response = await request(app)
+          .post("/restaurants/new")
+          .send({ 
+            companyName: "Burger King 2",
+            email: "burgerking@gmail.com", 
+            password: "BurgerKing!234", 
+            confirmPassword: "BurgerKing!234",
+            address: "PO5 3TT"});
+
+        const restaurants = await Restaurant.find();
+        expect(restaurants.length).toBe(1); //therefore a restaurant was not created
+        expect(response.statusCode).toBe(401);
+        expect(response.body.message).toBe("Email is already taken");
+      });
+    });
   });
 
   describe("/restaurants/updateinfo", () => {

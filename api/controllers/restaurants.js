@@ -15,6 +15,12 @@ const create = async (req, res) => {
     return res.status(400).json({message: "Body must contain: companyName, email, password, confirmPassword, address"});
   }
 
+  const existingRestaurant = await Restaurant.findOne({email});
+
+  if (existingRestaurant) {
+    return res.status(401).json({ message: "Email is already taken"});
+  }
+
   if (password !== confirmPassword) {
     return res.status(401).json({ message: "Passwords do not match"});
   }
