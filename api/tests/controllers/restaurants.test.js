@@ -107,6 +107,7 @@ describe("/restaurants", () => {
           .send();
 
         expect(response.statusCode).toBe(400);
+        expect(response.body.message).toBe("Body must contain at least one of: companyName, description, password, labels, address");
       });
     });
 
@@ -126,7 +127,7 @@ describe("/restaurants", () => {
       });
     });
 
-    describe("PATCH, when a description is provided but empty", () => {
+    describe("PATCH, when an invalid field is provided", () => {
       test("the restaurant is not changed, and a status code of 400", async () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
@@ -139,6 +140,7 @@ describe("/restaurants", () => {
         const currentRestaurant = restaurants[0];
         expect(currentRestaurant.test).toBe(undefined);
         expect(response.statusCode).toBe(400);
+        expect(response.body.message).toBe("Body must contain at least one of: companyName, description, password, labels, address");
       });
     });
 
