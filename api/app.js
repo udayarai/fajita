@@ -2,12 +2,11 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 
-const customerRouter = require("./customer/routes/customers");
-const menuItemRouter = require("./business/routes/menuItem");
-const authenticationRouter = require("./business/routes/authentication");
-const restaurantRouter = require("./business/routes/restaurants");
-const orderRouter = require("./customer/routes/orders");
-const authenticationRouter = require("./customer/routes/authentication");
+const customerRouter = require("./routes/customers");
+const menuItemRouter = require("./routes/menuItem");
+const restaurantRouter = require("./routes/restaurants");
+const orderRouter = require("./routes/orders");
+const authenticationRouter = require("./routes/authentication");
 const tokenChecker = require("./middleware/tokenChecker");
 
 const app = express();

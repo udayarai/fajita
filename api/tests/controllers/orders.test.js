@@ -2,16 +2,16 @@ const request = require("supertest");
 const mongoose = require("mongoose");
 const Order = require("../../models/order");
 
-require("../mongodb_helper");
+require("../../tests/mongodb_helper");
 
 // add mock test for token id then import app(ORDER MATTERS HERE)
-jest.mock("../../../middleware/tokenChecker", () => {
+jest.mock("../../middleware/tokenChecker", () => {
   return (req, _res, next) => {
     req.user_id = "6941f7da2ac531be7315ebe3";
     next();
   };
 });
-const app = require("../../../app");
+const app = require("../../app");
 
 describe("/orders", () => {
   beforeEach(async () => {
