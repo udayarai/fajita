@@ -58,10 +58,10 @@ describe("/customers", () => {
       lastName: "Khafaga",
     });
     const customer2 = new Customer({
-      email: "test@example.com",
+      email: "preis@email.com",
       password: "5678",
-      firstName: "Test",
-      lastName: "User",
+      firstName: "Pedro",
+      lastName: "Reis",
     });
 
     await customer1.save();
@@ -69,5 +69,14 @@ describe("/customers", () => {
 
     const response = await request(app).get("/customers");
     expect(response.statusCode).toBe(200);
+  });
+
+  // POST missing required fields
+  test("POST: missing required fields", async () => {
+    const response = await request(app).post("/customers").send({
+      email: "preis@email.com",
+      password: "5678",
+    });
+    expect(response.statusCode).toBe(400);
   });
 });

@@ -4,6 +4,10 @@ async function create(req, res) {
   try {
     const { firstName, lastName, email, password } = req.body;
 
+    if (!firstName || !lastName || !email || !password) {
+      throw new Error("Missing required fields");
+    }
+
     const customerSearch = await Customer.findOne({ email: email });
 
     if (customerSearch) throw new Error("Email already exists");
