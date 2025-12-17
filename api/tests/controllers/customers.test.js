@@ -10,6 +10,7 @@ describe("/customers", () => {
   });
 
   describe("POST, when email, password and name is provided", () => {
+
     test("WHEN: a customer is created", async () => {
       const response = await request(app).post("/customers").send({
         email: "ikhafaga@live.com",
@@ -25,5 +26,27 @@ describe("/customers", () => {
       expect(newCustomer.lastName).toEqual("Khafaga");
       expect(response.statusCode).toBe(201);
     });
+  });
+
+  // GET all customers
+  test("GET, when there are customers in the database", async () => {
+    const customer1 = new Customer({
+      email: "ikhafaga@live.com",
+      password: "1234",
+      firstName: "Issa",
+      lastName: "Khafaga",
+    });
+    const customer2 = new Customer({
+      email: "test@example.com",
+      password: "5678",
+      firstName: "Test",
+      lastName: "User",
+    });
+
+    await customer1.save();
+    await customer2.save();
+
+    const response = await request(app).get("/customers");
+    expect(response.statusCode).toBe(200);
   });
 });
