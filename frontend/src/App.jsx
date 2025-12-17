@@ -4,6 +4,9 @@ import "./App.css";
 import { HomePage } from "./pages/Home/HomePage";
 import { LoginPage } from "./pages/Login/LoginPage";
 import { SignupPage } from "./pages/Signup/SignupPage";
+import { BusinessLoginPage } from "./pages/Business/BusinessLoginPage";
+import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
+import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 
 // docs: https://reactrouter.com/en/main/start/overview
 const router = createBrowserRouter([
@@ -19,6 +22,18 @@ const router = createBrowserRouter([
     path: "/signup",
     element: <SignupPage />,
   },
+  {
+    path: "/business/login",
+    element: <BusinessLoginPage />
+  },
+  {
+    path: "/business/signup",
+    element: <BusinessSignupPage />
+  },
+  {
+    path: "/business/dashboard",
+    element: <BusinessDashboard />
+  }
 ]);
 
 function App() {
