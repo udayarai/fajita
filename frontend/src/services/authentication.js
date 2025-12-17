@@ -28,8 +28,10 @@ export async function login(email, password) {
   }
 }
 
-export async function signup(email, password) {
+export async function signup(firstName, lastName, email, password) {
   const payload = {
+    firstName: firstName,
+    lastName: lastName,
     email: email,
     password: password,
   };
@@ -42,7 +44,7 @@ export async function signup(email, password) {
     body: JSON.stringify(payload),
   };
 
-  let response = await fetch(`${BACKEND_URL}/users`, requestOptions);
+  let response = await fetch(`${BACKEND_URL}/customers`, requestOptions);
 
   // docs: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201
   if (response.status === 201) {
