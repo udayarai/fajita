@@ -11,3 +11,9 @@ export function HomePage() {
     </div>
   );
 }
+
+
+//** MUST */
+// resturant page
+ // a resturant card component that displays the name, image
+ // if you click the card, you can go to the resturant page
