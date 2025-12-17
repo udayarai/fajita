@@ -29,5 +29,23 @@ export async function createMenu(foodName, restaurantId, price, quantity, descri
     }
 
     const responseData = await response.json();
-    return responseData.menuItem;
+    return responseData.menuItem;  //return the created menu item (single object)
+}
+
+export async function getAllMenuItems(restaurantId, token) {
+    const requestOptions = {
+        method: "GET",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        },
+    };
+
+    const response = await fetch(`${BACKEND_URL}/menuItem/${restaurantId}`, requestOptions);
+
+    if (response.status !== 200) {
+        throw new Error(`Failed to fetch menu items. Status code: ${response.status}`);
+    }
+    
+    const responseData = await response.json();
+    return responseData; //this is array of menu items
 }
