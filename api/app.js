@@ -4,6 +4,9 @@ const cors = require("cors");
 
 const menuItemRouter = require("./business/routes/menuItem");
 const authenticationRouter = require("./business/routes/authentication");
+const restaurantRouter = require("./business/routes/restaurants");
+const orderRouter = require("./customer/routes/orders");
+const authenticationRouter = require("./customer/routes/authentication");
 const tokenChecker = require("./middleware/tokenChecker");
 
 const app = express();
@@ -18,7 +21,9 @@ app.use(bodyParser.json());
 
 // API Routes
 app.use("/menuItem", menuItemRouter); //any routes to menuItem require authentication
-// app.use("/", tokenChecker, );
+// need to assert path and map to routes
+app.use("/restaurants", restaurantRouter);
+app.use("/orders", tokenChecker, orderRouter);
 app.use("/tokens", authenticationRouter);
 
 // 404 Handler

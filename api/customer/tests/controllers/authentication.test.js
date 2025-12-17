@@ -1,55 +1,55 @@
-const app = require("../../app");
-const supertest = require("supertest");
-require("../mongodb_helper");
-const / = require("../../models/");
+// const app = require("../../app");
+// const supertest = require("supertest");
+// require("../mongodb_helper");
+// const / = require("../../models/");
 
-describe("/tokens", () => {
-  beforeAll(async () => {
-    const / = new /({
+// describe("/tokens", () => {
+//   beforeAll(async () => {
+//     const / = new /({
      
-    });
+//     });
 
-    // We need to use `await` so that the "beforeAll" setup function waits for
-    // the asynchronous user.save() to be done before exiting.
-    // Otherwise, the tests belowc ould run without the user actyakkt being
-    // saved, causing tests to fail inconsistently.
-    await /.save();
-  });
+//     // We need to use `await` so that the "beforeAll" setup function waits for
+//     // the asynchronous user.save() to be done before exiting.
+//     // Otherwise, the tests belowc ould run without the user actyakkt being
+//     // saved, causing tests to fail inconsistently.
+//     await /.save();
+//   });
 
-  afterAll(async () => {
-    await /.deleteMany({});
-  });
+//   afterAll(async () => {
+//     await /.deleteMany({});
+//   });
 
-  test("returns a token when credentials are valid", async () => {
-    const testApp = supertest(app);
-    const response = await testApp
-      ./("/tokens")
-      .send({ / });
+//   test("returns a token when credentials are valid", async () => {
+//     const testApp = supertest(app);
+//     const response = await testApp
+//       ./("/tokens")
+//       .send({ / });
 
-    expect(response.status).toEqual(201);
-    expect(response.body.token).not.toEqual(undefined);
-    expect(response.body.message).toEqual("OK");
-  });
+//     expect(response.status).toEqual(201);
+//     expect(response.body.token).not.toEqual(undefined);
+//     expect(response.body.message).toEqual("OK");
+//   });
 
-  test("doesn't return a token when the user doesn't exist", async () => {
-    const testApp = supertest(app);
-    const response = await testApp
-      ./("/tokens")
-      .send({ / });
+//   test("doesn't return a token when the user doesn't exist", async () => {
+//     const testApp = supertest(app);
+//     const response = await testApp
+//       ./("/tokens")
+//       .send({ / });
 
-    expect(response.status).toEqual(401);
-    expect(response.body.token).toEqual(undefined);
-    expect(response.body.message).toEqual("User not found");
-  });
+//     expect(response.status).toEqual(401);
+//     expect(response.body.token).toEqual(undefined);
+//     expect(response.body.message).toEqual("User not found");
+//   });
 
-  test("doesn't return a token when the wrong password is given", async () => {
-    let testApp = supertest(app);
-    const response = await testApp
-      ./("/tokens")
-      .send({ / });
+//   test("doesn't return a token when the wrong password is given", async () => {
+//     let testApp = supertest(app);
+//     const response = await testApp
+//       ./("/tokens")
+//       .send({ / });
 
-    expect(response.status).toEqual(401);
-    expect(response.body.token).toEqual(undefined);
-    expect(response.body.message).toEqual("Password incorrect");
-  });
-});
+//     expect(response.status).toEqual(401);
+//     expect(response.body.token).toEqual(undefined);
+//     expect(response.body.message).toEqual("Password incorrect");
+//   });
+// });
