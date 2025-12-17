@@ -1,13 +1,23 @@
-//This is temporary for testing, until Udaya's menuItem is pushed
-
 const mongoose = require("mongoose");
 
-const menuItem = new mongoose.Schema({
-  foodName: {type: String}, 
-  restaurantId: {type: String}, 
-  price: {type: Number}, 
-  description: {type: String}, 
-  ingredients: [{type: String}]
+const menuItemSchema = new mongoose.Schema({
+    foodName: {type: String, required: true, trim: true},
+    restaurantId: {type: mongoose.Schema.Types.ObjectId, ref: "Restaurant", required: true},
+    price: {type: Number, required: true, min: 0},
+    quantity: {type: Number, required: true, default: 0,min: 0},
+    description: {type: String, trim: true},
+    category: {type: String, trim: true},
+    image: {type: String},
+    ingredients: {
+        type: [
+            {
+                ingredientName: {type: String}, trim: true           
+            },
+        ],
+        default: []
+    }
 });
+
+const menuItem = mongoose.model("MenuItem", menuItemSchema);
 
 module.exports = menuItem;
