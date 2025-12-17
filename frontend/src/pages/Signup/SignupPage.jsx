@@ -4,18 +4,18 @@ import { useNavigate } from "react-router-dom";
 import { signup } from "../../services/authentication";
 
 export function SignupPage() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
   const navigate = useNavigate();
 
   async function handleSubmit(event) {
     event.preventDefault();
     try {
-      await signup(email, password, confirmPassword, firstName, lastName);
-      navigate("/login");
+      await signup(firstName,lastName,email, password, confirmPassword);
+      navigate("/login"); 
     } catch (err) {
       console.error(err);
       navigate("/signup");
@@ -74,7 +74,6 @@ export function SignupPage() {
         />
         <label htmlFor="password">Password:</label>
         <input
-          placeholder="Password"
           id="password"
           type="password"
           value={password}
@@ -83,10 +82,9 @@ export function SignupPage() {
 
         <label htmlFor="confirm-password">Confirm Password:</label>
         <input
-          placeholder="confirm-password"
           id="confirm-password"
-          type="confirm-password"
-          value={password}
+          type="password"
+          value={confirmPassword}
           onChange={handleConfirmPassword}
         />
         
