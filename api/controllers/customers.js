@@ -14,7 +14,7 @@ async function create(req, res) {
 
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{8,}$/;
     if (!passwordRegex.test(password)) {
-      return res.status(400).json({ message: "Invalid password, must contain at least one uppercase letter, one lowercase letter, one number, and one special character" });
+      return res.status(400).json({ message: "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: ! @ # $ % ^ & * ( ) _ +" });
     }
 
     if (password !== confirmPassword) {

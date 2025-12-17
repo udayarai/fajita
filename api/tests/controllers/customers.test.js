@@ -152,4 +152,15 @@ describe("/customers", () => {
     })
     expect(response.statusCode).toBe(400);
   })
+
+  test("POST, when password has no lowercase letter", async () => {
+    const response = await request(app).post("/customers").send({
+      firstName: "Pedro",
+      lastName: "Reis",
+      email: "preis4@email.com",
+      password: "PASS1@",
+      confirmPassword: "PASS1@",
+    })
+    expect(response.statusCode).toBe(400);
+  })
 });
