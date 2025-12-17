@@ -1,9 +1,5 @@
-
 const { generateToken } = require("../lib/token");
-
 async function createToken(req, res) {
-
-
   const Customer = await Customer.findOne({ email: req.body.email });
   if (!Customer) {
     console.log("Auth Error: Customer not found");
@@ -15,9 +11,7 @@ async function createToken(req, res) {
     res.status(201).json({ token: token, message: "OK" });
   }
 }
-
 const AuthenticationController = {
   createToken: createToken,
 };
-
 module.exports = AuthenticationController;
