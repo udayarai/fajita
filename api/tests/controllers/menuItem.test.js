@@ -1,5 +1,5 @@
 //Mock tockenChecker will call next() without verifying a token
-jest.mock("../../../middleware/tokenChecker", () => {
+jest.mock("../../middleware/tokenChecker", () => {
     return (_req, _res, next) => {
         next(); //bypass authentication for testing
     };
@@ -9,7 +9,7 @@ jest.mock("../../../middleware/tokenChecker", () => {
 const mongoose = require("mongoose"); 
 const request = require("supertest");
 
-const app = require("../../../app");
+const app = require("../../app");
 const MenuItem = require("../../models/menuItem");
 
 require("../mongodb_helper");
