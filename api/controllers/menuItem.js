@@ -57,5 +57,6 @@ const getAll = async (req, res) => {
 
 const MenuItemController = {
     create: create,
+    getAll: getAll
 };
 module.exports = MenuItemController;

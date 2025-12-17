@@ -21,8 +21,7 @@ app.use(bodyParser.json());
 
 // API Routes
 app.use("/customers", customerRouter);
-app.use("/menuItem", menuItemRouter); //any routes to menuItem require authentication
-// need to assert path and map to routes
+app.use("/menuItem", menuItemRouter);
 app.use("/restaurants", restaurantRouter);
 app.use("/orders", tokenChecker, orderRouter);
 app.use("/tokens", authenticationRouter);
