@@ -12,9 +12,13 @@ async function create(req, res) {
       return res.status(400).json({ message: "Invalid email" });
     }
 
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{8,}$/;
+    const passwordRegex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+])[A-Za-z\d!@#$%^&*()_+]{8,}$/;
     if (!passwordRegex.test(password)) {
-      return res.status(400).json({ message: "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: ! @ # $ % ^ & * ( ) _ +" });
+      return res.status(400).json({
+        message:
+          "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: ! @ # $ % ^ & * ( ) _ +",
+      });
     }
 
     if (password !== confirmPassword) {
@@ -26,29 +30,32 @@ async function create(req, res) {
       return res.status(409).json({ message: "Email already exists" });
     }
 
-    const customer = new Customer({ firstName, lastName, email, password, confirmPassword });
+    const customer = new Customer({
+      firstName,
+      lastName,
+      email,
+      password,
+      confirmPassword,
+    });
     await customer.save();
     return res.status(201).json({ message: "OK" });
   } catch (err) {
-    if (err.message === "Email already exists") {
-      return res.status(400).json({ message: err.message });
-    }
     console.log(err);
     return res.status(400).json({ message: "Something went wrong" });
   }
 }
 
 function list(req, res) {
-    Customer.find({})
+  Customer.find({})
     .then((customers) => {
-        console.log("Customers found: ", customers.length);
-        res.status(200).json(customers);
+      console.log("Customers found: ", customers.length);
+      res.status(200).json(customers);
     })
     .catch((err) => {
-        console.error(err);
-        res.status(500).json({ message: "Error retreiving customers" });
+      console.error(err);
+      res.status(500).json({ message: "Error retreiving customers" });
     });
-};
+}
 
 const CustomerController = {
   create: create,
