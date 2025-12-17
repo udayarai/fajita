@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const menuItem = require("./menuItem");
 
 const RestaurantSchema = new mongoose.Schema({
   companyName: {type: String, required: true, trim: true},
@@ -7,11 +6,13 @@ const RestaurantSchema = new mongoose.Schema({
   password: {type: String, required: true},
   address: {type: String, required: true, trim: true}, //just a postcode for now
   description: {type: String, trim: true},
-  // menu: [menuItem], 
   rating: {type: Number, default: null, min: 1, max: 5},
   labels: [{type: String, trim: true}] //they can chose multiple categories/labels such as burger, vegan, chinese, etc
 });
 
 const Restaurant = mongoose.model("Restaurant", RestaurantSchema);
 
-module.exports = Restaurant;
+//this generates an array of all fields in the above schema (i.e. companyName, email, password, etc)
+const validFields = Object.keys(Restaurant.schema.paths).filter(i => !["_id", "__v"].includes(i)); 
+
+module.exports = {Restaurant, validFields};
