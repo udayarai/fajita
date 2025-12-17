@@ -2,8 +2,8 @@ const Customer = require("../models/customer");
 
 async function create(req, res) {
   try {
-    const { firstName, lastName, email, password } = req.body;
-    if (!firstName || !lastName || !email || !password) {
+    const { firstName, lastName, email, password, confirmPassword } = req.body;
+    if (!firstName || !lastName || !email || !password || !confirmPassword) {
       return res.status(400).json({ message: "Missing required fields" });
     }
 
@@ -17,12 +17,16 @@ async function create(req, res) {
       return res.status(400).json({ message: "Invalid password, must contain at least one uppercase letter, one lowercase letter, one number, and one special character" });
     }
 
+    if (password !== confirmPassword) {
+      return res.status(400).json({ message: "Passwords do not match" });
+    }
+
     const customerSearch = await Customer.findOne({ email: email });
     if (customerSearch) {
       return res.status(409).json({ message: "Email already exists" });
     }
 
-    const customer = new Customer({ firstName, lastName, email, password });
+    const customer = new Customer({ firstName, lastName, email, password, confirmPassword });
     await customer.save();
     return res.status(201).json({ message: "OK" });
   } catch (err) {
