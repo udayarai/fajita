@@ -54,26 +54,8 @@ const logIn = async (req, res) => {
   res.status(201).json({ message: "Logged in successfully", token });
 }
 
-// const addMenuItem = async (req, res) => {
-//   const {foodName, restaurantId, price, description, ingredients} = req.body;
-//   const restaurantUserId = req.user_id; //naming is a bit confusing - this is the user signed in but ultimately the user is the whole restaurant account
-
-//   try {
-//     await Restaurant.findByIdAndUpdate(restaurantId, {
-//       $push: {menu: {foodName, restaurantId, price, description, ingredients}}
-//     });
-//   } catch (err) {
-//     console.error(err);
-//     return res.status(400).json({ message: "Something went wrong" });
-//   }
-
-//   const token = generateToken(restaurantUserId);
-//   return res.status(201).json({ message: "Menu Item successfully added", token })
-// };
-
 const RestaurantsController = {
   create,
-  // addMenuItem,
   logIn
 };
 
