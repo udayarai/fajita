@@ -1,6 +1,7 @@
 const Restaurant = require("../models/restaurant");
 const menuItem = require("../models/menuItem");
 const {generateToken} = require("../lib/token");
+const isValid = require("../utilities/isValid");
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
@@ -63,29 +64,44 @@ const logIn = async (req, res) => {
   res.status(201).json({ message: "Logged in successfully", token });
 }
 
-const updateDescription = async (req, res) => {
-  const description = req.body.description && req.body.description.trim();
+const validValues = ["companyName", "description", "password", "labels", "address"];
+
+//checking if they've tried to update a field that doesn't exist
+const hasValidFields = (updates, validValues) => Object.keys(updates).length > 0 && Object.keys(updates).every(item => validValues.includes(item));
+
+//checking if they've tried to send an empty string
+const hasEmptyValues = (updates) => Object.values(updates).some(update => update.trim() === "");
+
+//checking if they want to update their password
+const isUpdatingPassword = (updates) => Object.keys(updates).includes("password");
+
+const updateRestaurantInfo = async (req, res) => {
+  const updates = req.body;
   const restaurantId = req.user_id; //req.user_id is coming directly from the tokenChecker middleware
 
-  if (!description) {
-    return res.status(400).json({message: "Body must contain: description"});
+  if (!hasValidFields(updates, validValues) || hasEmptyValues(updates) || !updates) { 
+    return res.status(400).json({message: "Body must contain at least one of: companyName, description, password, labels, address"});
+  }
+
+  if (isUpdatingPassword(updates) && !isValid(updates.password)) {
+    return res.status(400).json({ message: "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?" });
   }
 
   try {
-    await Restaurant.findByIdAndUpdate(restaurantId, { description });
+    await Restaurant.findByIdAndUpdate(restaurantId, updates);
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
   }
 
   const token = generateToken(restaurantId);
-  res.status(201).json({ message: "Description successfully updated", token });
+  res.status(201).json({ message: "Restaurant successfully updated", token });
 };
 
 const RestaurantsController = {
   create,
   logIn,
-  updateDescription
+  updateRestaurantInfo
 };
 
 module.exports = RestaurantsController;
