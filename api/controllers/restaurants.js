@@ -19,6 +19,10 @@ const create = async (req, res) => {
     return res.status(401).json({ message: "Passwords do not match"});
   }
 
+  if (!isValid(password)) {
+    return res.status(401).json({ message: "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?"})
+  }
+
   let restaurant = new Restaurant({
     companyName, email, password, address
   });

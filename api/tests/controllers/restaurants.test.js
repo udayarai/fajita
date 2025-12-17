@@ -51,6 +51,24 @@ describe("/restaurants", () => {
       });
     });
 
+    describe("POST, when password is not valid", () => {
+      test("restaurant is not created and response code is 400", async () => {
+        const response = await request(app)
+          .post("/restaurants/new")
+          .send({ 
+            email: "burgerking@gmail.com", 
+            password: "hello", 
+            confirmPassword: "hello",
+            companyName: "Burger King",
+            address: "PO1 3TT"});
+
+        const restaurants = await Restaurant.find();
+        expect(restaurants.length).toBe(0);
+        expect(response.body.message).toBe("Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?");
+        expect(response.statusCode).toBe(401);
+      });
+    });
+
     describe("POST, when one field is not provided", () => {
       test("restaurant is not created and response code is 400", async () => {
         const response = await request(app)
