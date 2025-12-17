@@ -3,6 +3,9 @@ const request = require("supertest");
 const app = require("../../app");
 const { Restaurant } = require("../../models/restaurant");
 const { generateToken } = require("../../lib/token");
+const menuItem = require("../../models/menuItem");
+const Order = require("../../models/order");
+const { Mongoose, default: mongoose } = require("mongoose");
 
 require("../mongodb_helper");
 
@@ -247,6 +250,166 @@ describe("/restaurants", () => {
         expect(response.body.message).toBe("Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?");
       });
     });
+  });
+
+  describe("/restaurants/menuitems", () => {
+    let token;
+    let restaurantId;
+
+    beforeEach(async () => {
+      await Restaurant.deleteMany({});
+      await menuItem.deleteMany({});
+
+      let restaurant = new Restaurant({
+        companyName: "Burger King",
+        email: "burgerking@gmail.com",
+        password: "BurgerKing!23",
+        address: "PO1 3TT"
+      });
+
+      restaurant = await restaurant.save();
+      restaurantId = restaurant._id;
+      token = generateToken(restaurantId);
+    });
+
+    describe("GET, when there are some menu items", () => {
+      test("the menu items are received, and receives a 200 code", async () => {
+        //seeding database with a couple of menu items
+        const item1 = new menuItem({
+          foodName: "Bacon Double Cheese XL",
+          restaurantId,
+          price: 10.99,
+          quantity: 1,
+        });
+
+        await item1.save();
+
+        const item2 = new menuItem({
+          foodName: "Chicken Burger",
+          restaurantId,
+          price: 8.99,
+          quantity: 1,
+        });
+
+        await item2.save();
+
+        const response = await request(app)
+          .get("/restaurants/menuitems")
+          .set("Authorization", `Bearer ${token}`)
+          .send();
+
+        const menuItems = response.body.menuItems;
+        expect(menuItems[0].foodName).toBe("Bacon Double Cheese XL");
+        expect(menuItems[0].price).toBe(10.99);
+        expect(menuItems[0].restaurantId).toBe(String(restaurantId));
+        expect(menuItems[1].foodName).toBe("Chicken Burger");
+        expect(menuItems[1].price).toBe(8.99);
+        expect(menuItems[1].restaurantId).toBe(String(restaurantId));
+        expect(response.statusCode).toBe(200);
+      });
+    });
+
+    describe("GET, when there are no menu items", () => {
+      test("receives a response of 404", async () => {
+        const response = await request(app)
+          .get("/restaurants/menuitems")
+          .set("Authorization", `Bearer ${token}`)
+          .send();
+
+        expect(response.body.message).toBe("No menu items found");
+        expect(response.statusCode).toBe(404);
+      });
+    });
+
+  });
+
+    describe("/restaurants/orderhistory", () => {
+    let token;
+    let restaurantId;
+
+    beforeEach(async () => {
+      await Restaurant.deleteMany({});
+      await Order.deleteMany({});
+
+      let restaurant = new Restaurant({
+        companyName: "Burger King",
+        email: "burgerking@gmail.com",
+        password: "BurgerKing!23",
+        address: "PO1 3TT"
+      });
+
+      restaurant = await restaurant.save();
+      restaurantId = restaurant._id;
+      token = generateToken(restaurantId);
+    });
+
+    describe("GET, when there is an order history", () => {
+      test("the order history is received, and receives a 200 code", async () => {
+        let item1 = new menuItem({
+          foodName: "Bacon Double Cheese XL",
+          restaurantId,
+          price: 10.99,
+          quantity: 1,
+        });
+
+        item1 = await item1.save();
+
+        let item2 = new menuItem({
+          foodName: "Chicken Burger",
+          restaurantId,
+          price: 8.99,
+          quantity: 1,
+        });
+
+        item2 = await item2.save();
+
+        const customerId = new mongoose.Types.ObjectId();
+
+        const order = new Order({
+          itemsOrdered: [{
+            itemId: item1._id,
+            quantity: 2
+            }, {
+            itemId: item2._id,
+            quantity: 1
+          }],
+          total: 30.97,
+          restaurantId,
+          customerId,
+        });
+
+        await order.save();
+
+        const response = await request(app)
+          .get("/restaurants/orderhistory")
+          .set("Authorization", `Bearer ${token}`)
+          .send();
+
+        const orderHistory = response.body.orders;
+
+        expect(orderHistory[0].itemsOrdered).toEqual([
+          { itemId: String(item1._id), quantity: 2 },
+          { itemId: String(item2._id), quantity: 1 }
+        ]);
+        expect(orderHistory[0].total).toBe(30.97);
+        expect(orderHistory[0].restaurantId).toBe(String(restaurantId));
+        expect(orderHistory[0].customerId).toBe(String(customerId));
+        expect(response.statusCode).toBe(200);
+      });
+    });
+
+    describe("GET, when there are no menu items", () => {
+      test("receives a response of 404", async () => {
+        const response = await request(app)
+          .get("/restaurants/menuitems")
+          .set("Authorization", `Bearer ${token}`)
+          .send();
+
+        expect(response.body.message).toBe("No menu items found");
+        expect(response.statusCode).toBe(404);
+      });
+    });
+
   });
 });
 

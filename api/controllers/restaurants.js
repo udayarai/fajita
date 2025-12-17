@@ -1,6 +1,8 @@
 const {Restaurant, validFields} = require("../models/restaurant");
 const {generateToken} = require("../lib/token");
 const isValid = require("../utilities/isValid");
+const Order = require("../models/order");
+const menuItem = require("../models/menuItem");
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
@@ -96,10 +98,50 @@ const updateRestaurantInfo = async (req, res) => {
   res.status(201).json({ message: "Restaurant successfully updated", token });
 };
 
+const getRestaurantOrderHistory = async (req, res) => {
+  const restaurantId = req.user_id;
+  let orders;
+
+  try {
+    orders = await Order.find({restaurantId});
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({message: "Something went wrong"});
+  }
+
+  if (orders.length === 0) {
+    return res.status(404).json({message: "No orders found"});
+  }
+
+  const token = generateToken(restaurantId);
+  res.status(200).json({ orders, token });
+};
+
+const getRestaurantMenuItems = async (req, res) => {
+  const restaurantId = req.user_id;
+  let menuItems;
+
+  try {
+    menuItems = await menuItem.find({restaurantId});
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({message: "Something went wrong"});
+  }
+
+  if (menuItems.length === 0) {
+    return res.status(404).json({message: "No menu items found"});
+  }
+
+  const token = generateToken(restaurantId);
+  res.status(200).json({ menuItems, token });
+};
+
 const RestaurantsController = {
   create,
   logIn,
-  updateRestaurantInfo
+  updateRestaurantInfo,
+  getRestaurantOrderHistory,
+  getRestaurantMenuItems
 };
 
 module.exports = RestaurantsController;
