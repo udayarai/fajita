@@ -67,8 +67,6 @@ describe("/customers", () => {
       email: "preis@email.com",
       password: "Password2@",
       confirmPassword: "Password2@",
-      firstName: "Pedro",
-      lastName: "Reis",
     });
 
     await customer1.save();
@@ -116,8 +114,8 @@ describe("/customers", () => {
       firstName: "Pedro",
       lastName: "Reis",
       email: "preis1@email.com",
-      password: "test1@",
-      confirmPassword: "test1@",
+      password: "password1@",
+      confirmPassword: "password1@",
     });
     expect(response.statusCode).toBe(400);
   });
@@ -127,8 +125,8 @@ describe("/customers", () => {
       firstName: "Pedro",
       lastName: "Reis",
       email: "preis2@email.com",
-      password: "Test@",
-      confirmPassword: "Test@",
+      password: "Password@",
+      confirmPassword: "Password@",
     });
     expect(response.statusCode).toBe(400);
   });
@@ -138,9 +136,20 @@ describe("/customers", () => {
       firstName: "Pedro",
       lastName: "Reis",
       email: "preis3@email.com",
-      password: "Test1",
-      confirmPassword: "Test1",
+      password: "Password1",
+      confirmPassword: "Password1",
     });
     expect(response.statusCode).toBe(400);
   });
+
+  test("POST, when password is 7 characters or less", async () => {
+    const response = await request(app).post("/customers").send({
+      firstName: "Pedro",
+      lastName: "Reis",
+      email: "preis4@email.com",
+      password: "Pass1@",
+      confirmPassword: "Pass1@",
+    })
+    expect(response.statusCode).toBe(400);
+  })
 });

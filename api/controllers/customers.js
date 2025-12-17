@@ -31,7 +31,7 @@ async function create(req, res) {
     return res.status(201).json({ message: "OK" });
   } catch (err) {
     if (err.message === "Email already exists") {
-      return res.status(409).json({ message: err.message });
+      return res.status(400).json({ message: err.message });
     }
     console.log(err);
     return res.status(400).json({ message: "Something went wrong" });
