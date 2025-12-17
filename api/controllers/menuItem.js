@@ -1,5 +1,5 @@
-const {get} = require("mongoose");
-const MenuItem  = require("../models/menuItem");
+const { get } = require("mongoose");
+const MenuItem = require("../models/menuItem");
 
 
 const create = async (req, res) => {
@@ -12,7 +12,7 @@ const create = async (req, res) => {
     const image = req.body.image;
     const ingredients = req.body.ingredients;
 
-    
+
 
     // validation for mandatory fields
     if (!foodName || !restaurantId || price === null || quantity === null) {
@@ -24,7 +24,7 @@ const create = async (req, res) => {
         .save()
         .then((menuItem) => {
             console.log("MenuItem created, id:", menuItem._id.toString());
-            res.status(201).json({ message: "OK", menuItem}); //return the created menu item
+            res.status(201).json({ message: "OK", menuItem }); //return the created menu item
         })
         .catch((err) => {
             console.error(err);
@@ -32,9 +32,26 @@ const create = async (req, res) => {
             if (err.code === 11000) {
                 return res.status(400).json({ message: "Menu item with the same name already exists for this restaurant" });
             }
-            
+
             res.status(400).json({ message: "Something went wrong" });
         });
+};
+
+//get all menu items for a restaurant
+const getAll = async (req, res) => {
+    const restaurantId = req.params.restaurantId;
+
+    if (!restaurantId) {
+        return res.status(400).json({ message: "Missing restaurantId" });
+    }
+
+    try {
+        const menuItems = await MenuItem.find({ restaurantId: restaurantId });
+        res.status(200).json({ menuItems: menuItems });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Something went wrong" }); //server error 500
+    }
 };
 
 
