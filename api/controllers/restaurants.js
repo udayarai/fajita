@@ -72,6 +72,7 @@ const hasEmptyValues = (updates) => Object.values(updates).some(update => update
 //checking if they want to update their password
 const isUpdatingPassword = (updates) => Object.keys(updates).includes("password");
 
+//after researching, it seems it's better to have a central function to handle all account changes, but obvs with appropriate validation
 const updateRestaurantInfo = async (req, res) => {
   const updates = req.body;
   const restaurantId = req.user_id; //req.user_id is coming directly from the tokenChecker middleware
