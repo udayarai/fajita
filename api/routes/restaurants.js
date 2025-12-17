@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const tokenChecker = require("../../middleware/tokenChecker");
+const tokenChecker = require("../middleware/tokenChecker");
 const RestaurantController = require("../controllers/restaurants");
 
 router.post("/login", tokenChecker, RestaurantController.logIn); //restaurant sign in

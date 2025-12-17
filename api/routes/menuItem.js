@@ -1,6 +1,6 @@
 const express = require("express");
 
-const tokenChecker = require("../../middleware/tokenChecker");
+const tokenChecker = require("../middleware/tokenChecker");
 
 const MenuItemController = require("../controllers/menuItem");
 
