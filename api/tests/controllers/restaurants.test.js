@@ -1,7 +1,7 @@
 const request = require("supertest");
 
 const app = require("../../app");
-const Restaurant = require("../../models/restaurant");
+const { Restaurant } = require("../../models/restaurant");
 const { generateToken } = require("../../lib/token");
 
 require("../mongodb_helper");

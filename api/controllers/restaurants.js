@@ -1,5 +1,4 @@
-const Restaurant = require("../models/restaurant");
-const menuItem = require("../models/menuItem");
+const {Restaurant, validFields} = require("../models/restaurant");
 const {generateToken} = require("../lib/token");
 const isValid = require("../utilities/isValid");
 
@@ -64,10 +63,8 @@ const logIn = async (req, res) => {
   res.status(201).json({ message: "Logged in successfully", token });
 }
 
-const validValues = ["companyName", "description", "password", "labels", "address"];
-
 //checking if they've tried to update a field that doesn't exist
-const hasValidFields = (updates, validValues) => Object.keys(updates).length > 0 && Object.keys(updates).every(item => validValues.includes(item));
+const hasValidFields = (updates, validFields) => Object.keys(updates).length > 0 && Object.keys(updates).every(item => validFields.includes(item));
 
 //checking if they've tried to send an empty string
 const hasEmptyValues = (updates) => Object.values(updates).some(update => update.trim() === "");
@@ -79,7 +76,7 @@ const updateRestaurantInfo = async (req, res) => {
   const updates = req.body;
   const restaurantId = req.user_id; //req.user_id is coming directly from the tokenChecker middleware
 
-  if (!hasValidFields(updates, validValues) || hasEmptyValues(updates) || !updates) { 
+  if (!hasValidFields(updates, validFields) || hasEmptyValues(updates) || !updates) { 
     return res.status(400).json({message: "Body must contain at least one of: companyName, description, password, labels, address"});
   }
 

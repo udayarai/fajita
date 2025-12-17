@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const menuItem = require("./menuItem");
 
 const RestaurantSchema = new mongoose.Schema({
   companyName: {type: String, required: true, trim: true},
@@ -13,4 +12,7 @@ const RestaurantSchema = new mongoose.Schema({
 
 const Restaurant = mongoose.model("Restaurant", RestaurantSchema);
 
-module.exports = Restaurant;
+//this generates an array of all fields in the above schema (i.e. companyName, email, password, etc)
+const validFields = Object.keys(Restaurant.schema.paths).filter(i => !["_id", "__v"].includes(i)); 
+
+module.exports = {Restaurant, validFields};
