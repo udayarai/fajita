@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.post("/", OrdersController.create);
 router.get("/", OrdersController.getCustomerOrder);
-router.get("/all", OrdersController.getAllOrders);
+// router.get("/all", OrdersController.getAllOrders);
 router.get("/:id", OrdersController.getOneOrder);
 router.delete("/:id", OrdersController.deleteOrder);
 
