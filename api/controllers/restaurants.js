@@ -10,10 +10,8 @@ const create = async (req, res) => {
   const address = req.body.address && req.body.address.trim();
 
   if (!companyName || !email || !password || !confirmPassword || !address) {
-    return res.status(400).json({message: "Body must have: companyName, email, password, confirmPassword, address"});
+    return res.status(400).json({message: "Body must contain: companyName, email, password, confirmPassword, address"});
   }
-
-  //I reckon labels and description can be added after sign up in some kind of account page
 
   if (password !== confirmPassword) {
     return res.status(401).json({ message: "Passwords do not match"});
@@ -35,10 +33,21 @@ const create = async (req, res) => {
 };
 
 const logIn = async (req, res) => {
-  const email = req.body.email.trim();
+  const email = req.body.email && req.body.email.trim();
   const password = req.body.password;
   
-  const restaurant = await Restaurant.findOne({email, password});
+  if (!email || !password) {
+    return res.status(400).json({message: "Body must contain: email, password"});
+  }
+
+  let restaurant;
+
+  try {
+    restaurant = await Restaurant.findOne({email, password});
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({ message: "Something went wrong" });
+  }
 
   if (!restaurant) {
     console.log("Auth Error: Restaurant not found");
@@ -54,9 +63,29 @@ const logIn = async (req, res) => {
   res.status(201).json({ message: "Logged in successfully", token });
 }
 
+const updateDescription = async (req, res) => {
+  const description = req.body.description && req.body.description.trim();
+  const restaurantId = req.user_id; //req.user_id is coming directly from the tokenChecker middleware
+
+  if (!description) {
+    return res.status(400).json({message: "Body must contain: description"});
+  }
+
+  try {
+    await Restaurant.findByIdAndUpdate(restaurantId, { description });
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({ message: "Something went wrong" });
+  }
+
+  const token = generateToken(restaurantId);
+  res.status(201).json({ message: "Description successfully updated", token });
+};
+
 const RestaurantsController = {
   create,
-  logIn
+  logIn,
+  updateDescription
 };
 
 module.exports = RestaurantsController;

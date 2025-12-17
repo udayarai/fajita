@@ -1,7 +1,8 @@
 const request = require("supertest");
 
-const app = require("../../../app");
+const app = require("../../app");
 const Restaurant = require("../../models/restaurant");
+const { generateToken } = require("../../lib/token");
 
 require("../mongodb_helper");
 
@@ -59,6 +60,70 @@ describe("/restaurants/new", () => {
       expect(restaurants.length).toBe(0); //therefore a restaurant was not created
       expect(response.statusCode).toBe(400);
       expect(response.body.message).toBe("Body must have: companyName, email, password, confirmPassword, address");
+    });
+  });
+});
+
+describe("/restaurants/description", () => {
+  let token;
+
+  beforeEach(async () => {
+    await Restaurant.deleteMany({});
+
+    let restaurant = new Restaurant({
+      companyName: "Burger King",
+      email: "burgerking@gmail.com",
+      password: "BurgerKing!23",
+      address: "PO1 3TT"
+    });
+
+    restaurant = await restaurant.save();
+    token = generateToken(restaurant._id);
+  });
+
+  describe("POST, when a description is provided", () => {
+    test("the description is updated, and receives a 201 code", async () => {
+      const response = await request(app)
+        .patch("/restaurants/description")
+        .set("Authorization", `Bearer ${token}`)
+        .send({ 
+          description: "Flame grilled burgers to die for"
+        });
+
+      const restaurants = await Restaurant.find();
+      const currentRestaurant = restaurants[0];
+      expect(currentRestaurant.description).toBe("Flame grilled burgers to die for");
+      expect(response.statusCode).toBe(201);
+    });
+  });
+
+  describe("POST, when no description is provided", () => {
+    test("the description is not updated, and receives a 400 code", async () => {
+      const response = await request(app)
+        .patch("/restaurants/description")
+        .set("Authorization", `Bearer ${token}`)
+        .send();
+
+      const restaurants = await Restaurant.find();
+      const currentRestaurant = restaurants[0];
+      expect(currentRestaurant.description).toBe(undefined);
+      expect(response.statusCode).toBe(400);
+    });
+  });
+
+  describe("POST, when a description is provided but empty", () => {
+    test("the description is not updated, and receives a 400 code", async () => {
+      const response = await request(app)
+        .patch("/restaurants/description")
+        .set("Authorization", `Bearer ${token}`)
+        .send({
+          description: ""
+        });
+
+      const restaurants = await Restaurant.find();
+      const currentRestaurant = restaurants[0];
+      expect(currentRestaurant.description).toBe(undefined);
+      expect(response.statusCode).toBe(400);
     });
   });
 });
