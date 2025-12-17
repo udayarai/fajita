@@ -2,6 +2,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 
+const customerRouter = require("./customer/routes/customers");
 const menuItemRouter = require("./business/routes/menuItem");
 const authenticationRouter = require("./business/routes/authentication");
 const restaurantRouter = require("./business/routes/restaurants");
@@ -20,6 +21,7 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // API Routes
+app.use("/customers", customerRouter);
 app.use("/menuItem", menuItemRouter); //any routes to menuItem require authentication
 // need to assert path and map to routes
 app.use("/restaurants", restaurantRouter);
