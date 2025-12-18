@@ -132,6 +132,5 @@ export async function getRestaurants(token) {
       Authorization: `Bearer ${token}`,
     },
   });
-  const data = response.json();
-  return data;
+  return responseHandler(response);
 }
