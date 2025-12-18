@@ -5,8 +5,21 @@ const RestaurantController = require("../controllers/restaurants");
 
 router.post("/login", RestaurantController.logIn); //restaurant sign in
 router.post("/new", RestaurantController.create); //restaurant sign up
-router.patch("/updateinfo", tokenChecker, RestaurantController.updateRestaurantInfo);
-router.get("/menuitems", tokenChecker, RestaurantController.getRestaurantMenuItems);
-router.get("/orderhistory", tokenChecker, RestaurantController.getRestaurantOrderHistory);
+router.patch(
+  "/updateinfo",
+  tokenChecker,
+  RestaurantController.updateRestaurantInfo
+);
+router.get(
+  "/menuitems",
+  tokenChecker,
+  RestaurantController.getRestaurantMenuItems
+);
+router.get(
+  "/orderhistory",
+  tokenChecker,
+  RestaurantController.getRestaurantOrderHistory
+);
+router.get("/", RestaurantController.getRestaurants);
 
 module.exports = router;

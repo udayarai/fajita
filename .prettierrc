@@ -4,5 +4,8 @@
   "tabWidth": 2,
   "printWidth": 80,
   "trailingComma": "es5",
-  "arrowParens": "always"
+  "arrowParens": "always",
+
+  "jsxSingleQuote": false,
+  "bracketSameLine": false
 }
