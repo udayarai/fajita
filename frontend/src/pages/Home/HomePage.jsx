@@ -1,19 +1,34 @@
 import { Link } from "react-router-dom";
-
-import "./HomePage.css";
+import { getRestaurants } from "../../services/restaurants";
+import { useEffect, useState } from "react";
+import Restaurant from "../../components/Restaurant";
 
 export function HomePage() {
+  const [restaurants, setRestaurants] = useState([]);
+
+  const loadRestaurants = async () => {
+    try {
+      const response = await getRestaurants();
+      setRestaurants(response?.data?.restaurants);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    loadRestaurants();
+  }, []);
+
   return (
-    <div className="home">
-      <h1>team fajita!</h1>
-      <Link to="/signup">Sign Up</Link>
-      <Link to="/login">Log In</Link>
+    <div>
+      {restaurants.map((restaurant) => (
+        <Restaurant key={restaurant._id} restaurant={restaurant} />
+      ))}
     </div>
   );
 }
 
-
 //** MUST */
 // resturant page
- // a resturant card component that displays the name, image
- // if you click the card, you can go to the resturant page
+// a resturant card component that displays the name, image
+// if you click the card, you can go to the resturant page
