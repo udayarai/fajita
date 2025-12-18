@@ -412,10 +412,10 @@ describe("/restaurants", () => {
 
         const order = new Order({
           itemsOrdered: [{
-            itemId: item1._id,
+            item: item1._id,
             quantity: 2
             }, {
-            itemId: item2._id,
+            item: item2._id,
             quantity: 1
           }],
           total: 30.97,
@@ -432,10 +432,10 @@ describe("/restaurants", () => {
 
         const orderHistory = response.body.orders;
 
-        expect(orderHistory[0].itemsOrdered).toEqual([
-          { itemId: String(item1._id), quantity: 2 },
-          { itemId: String(item2._id), quantity: 1 }
-        ]);
+        expect(orderHistory[0].itemsOrdered[0].item.foodName).toBe("Bacon Double Cheese XL");
+        expect(orderHistory[0].itemsOrdered[1].item.foodName).toBe("Chicken Burger");
+        expect(orderHistory[0].itemsOrdered[0].item._id).toBe(String(item1._id));
+        expect(orderHistory[0].itemsOrdered[1].item._id).toBe(String(item2._id));
         expect(orderHistory[0].total).toBe(30.97);
         expect(orderHistory[0].restaurantId).toBe(String(restaurantId));
         expect(orderHistory[0].customerId).toBe(String(customerId));
