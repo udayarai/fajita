@@ -1,9 +1,9 @@
 import { useState } from "react"
 
 
-function MenuItem({ item }) {
+function MenuItem({ item, order, setOrder }) {
 
-    const [order, setOrder] = useState([])
+    // const [order, setOrder] = useState([])
     const [quantity, setQuantity] = useState(1)
 
     return (
