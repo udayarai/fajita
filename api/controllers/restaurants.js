@@ -174,7 +174,6 @@ const getRestaurantMenuItems = async (req, res) => {
 };
 
 const getRestaurants = async (req, res) => {
-  const customerId = req.user_id;
   let restaurants;
 
   try {
@@ -187,8 +186,7 @@ const getRestaurants = async (req, res) => {
   if (restaurants.length === 0)
     return res.status(404).json({ message: "No resturants found" });
 
-  token = generateToken(customerId);
-  return res.status(200).json({ restaurants, token });
+  return res.status(200).json({ restaurants });
 };
 
 const RestaurantsController = {
