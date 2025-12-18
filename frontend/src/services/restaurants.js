@@ -68,7 +68,6 @@ export const logInRestaurant = async (email, password) => {
   };
 
   const response = await fetch(`${BACKEND_URL}/restaurants/login`, requestOptions);
-  console.log(response);
 
   return responseHandler(response);
 }
