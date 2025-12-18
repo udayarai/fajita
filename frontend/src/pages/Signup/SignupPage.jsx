@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import eye from "../assets/eye.png";
+import hidden from "../assets/hidden.png";
 import { signup } from "../../services/authentication";
+import "./SignupPage.css";
 
 export function SignupPage() {
   const [firstName, setFirstName] = useState("");
@@ -9,6 +11,7 @@ export function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   async function handleSubmit(event) {
@@ -46,62 +49,89 @@ export function SignupPage() {
 
   return (
     <>
-      <h2>Signup</h2>
-      <form onSubmit={handleSubmit}>
+      <h1 className="title">FAJITA</h1>
+      <div className="signupContainer">
+          <h3 className="signupHeader">Create Account</h3>
+          <form onSubmit={handleSubmit}>
 
-        <label htmlFor="first-name">First Name:</label>
-        <input
-        id="first-name"
-        type="text"
-        value={firstName}
-        required
-        placeholder="John"
-        onChange={handleFirstName}
-        />
 
-        <label htmlFor="last-name">Last Name:</label>
-        <input
-        id="last-name"
-        type="text"
-        value={lastName}
-        placeholder="Smith"
-        required
-        onChange={handleLastName}
-        />
-        
-        <label htmlFor="email">Email:</label>
-        <input
-          id="email"
-          type="text"
-          value={email}
-          placeholder="name@example.com"
-          required
-          onChange={handleEmailChange}
-        />
-        <label htmlFor="password">Password:</label>
-        <input
-          id="password"
-          type="password"
-          minLength={8}
-          value={password}
-          required
-          placeholder="8+ characters"
-          onChange={handlePasswordChange}
-        />
 
-        <label htmlFor="confirm-password">Confirm Password:</label>
-        <input
-          id="confirm-password"
-          type="password"
-          minLength={8}
-          value={confirmPassword}
-          required
-          placeholder="Re-enter Password"
-          onChange={handleConfirmPassword}
-        />
-        
-        <input role="submit-button" id="submit" type="submit" value="Submit" />
-      </form>
+          <div className="name-fields">
+            <input className="signupInput firstName"
+              id="first-name"
+              type="text"
+              value={firstName}
+              required
+              placeholder="John"
+              onChange={handleFirstName}
+            />
+            <input className="signupInput lastName"
+              id="last-name"
+              type="text"
+              value={lastName}
+              placeholder="Smith"
+              required
+              onChange={handleLastName}
+            />
+          </div>
+          
+
+          <input className="signupInput"
+            id="email"
+            type="text"
+            value={email}
+            placeholder="name@example.com"
+            required
+            onChange={handleEmailChange}
+          />
+
+          <div className="psw-input-container">
+            <input className="signupInput"
+              id="password"
+              type={showPassword ? "text" : "password"}
+              onChange={handlePasswordChange}
+              placeholder="Password"
+              required
+            />
+            <button
+              type="button"
+              className="toggle-password"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+            <img 
+              src={showPassword ? eye : hidden} 
+              alt={showPassword ? 'Hide password' : 'Show password'}
+              style={{ width: '15px', height: '15px' }} 
+            />
+            </button>
+          </div>
+
+          <div className="psw-input-container">
+            <input className="signupInput"
+              id="confirm-password"
+              type={showPassword ? "text" : "password"}
+              onChange={handleConfirmPassword}
+              placeholder="Confirm Password"
+              required
+            />
+            <button
+              type="button"
+              className="toggle-password"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+            <img 
+              src={showPassword ? eye : hidden} 
+              alt={showPassword ? 'Hide password' : 'Show password'}
+              style={{ width: '15px', height: '15px' }} 
+            />
+            </button>
+          </div>
+          
+          <input className="loginButton" role="submit-button" id="submit" type="submit" value="Submit" />
+        </form>
+      </div>
     </>
   );
 }
