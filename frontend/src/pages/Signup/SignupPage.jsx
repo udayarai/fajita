@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import eye from "../assets/eye.png";
 import hidden from "../assets/hidden.png";
-import { signup } from "../../services/authentication";
+import { signup, login } from "../../services/authentication";
+import { isValid } from "../../services/validation";
 import "./SignupPage.css";
 
 export function SignupPage() {
@@ -13,16 +14,71 @@ export function SignupPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
   const navigate = useNavigate();
+  const [passwordChecks, setPasswordChecks] = useState({
+    hasMinLength: false,
+    hasUpperCase: false,
+    hasLowerCase: false,
+    hasNumber: false,
+    hasSpecialChar: false,
+    passwordMatch: false
+  });
+
+  useEffect(() => {
+    const hasMinLength = password.length >= 8;
+    const hasUpperCase = /[A-Z]/.test(password);
+    const hasLowerCase = /[a-z]/.test(password);
+    const hasNumber = /\d/.test(password);
+    const hasSpecialChar = /[!@#$%^&*()_+]/.test(password);
+    const passwordsMatch = password === confirmPassword && password !== '';
+
+    setPasswordChecks({
+      hasMinLength,
+      hasUpperCase,
+      hasLowerCase,
+      hasNumber,
+      hasSpecialChar,
+      passwordsMatch
+    });
+  }, [password, confirmPassword]);
+
+  function validationCheck() {
+    if (firstName.trim() === '' || lastName.trim() === '' || email.trim() === '' || password.trim() === '' || confirmPassword === '') {
+      setErrorMessage("All fields must be filled");
+      return false;
+    }
+
+    if (password !== confirmPassword) {
+      setErrorMessage("Passwords do not match");
+      return false;
+    }
+
+    if (!isValid(password)) {
+      setErrorMessage("Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: ! @ # $ % ^ & * ( ) _ +");
+      return false;
+    }
+
+    return true;
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
-    try {
-      await signup(firstName,lastName,email, password, confirmPassword);
-      navigate("/login"); 
-    } catch (err) {
-      console.error(err);
-      navigate("/signup");
+
+    const inputsAreValid = validationCheck();
+
+    if (inputsAreValid) {
+      const response = await signup(firstName, lastName, email, password, confirmPassword);
+      const body = await response.json();
+
+      if (!response.ok) {
+        setErrorMessage(body.message);
+        return;
+      }
+
+      const token = await login(email, password);
+      localStorage.setItem("token", token);
+      navigate("/posts");
     }
   }
 
@@ -39,13 +95,13 @@ export function SignupPage() {
     setEmail(event.target.value);
   }
 
-  function handlePasswordChange(event) {
-    setPassword(event.target.value);
-  }
+  // function handlePasswordChange(event) {
+  //   setPassword(event.target.value);
+  // }
 
-  function handleConfirmPassword(event){
-    setConfirmPassword(event.target.value)
-  }
+  // function handleConfirmPassword(event){
+  //   setConfirmPassword(event.target.value)
+  // }
   
 
   return (
@@ -90,7 +146,7 @@ export function SignupPage() {
             <input className="signupInput"
               id="password"
               type={showPassword ? "text" : "password"}
-              onChange={handlePasswordChange}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
               required
             />
@@ -108,11 +164,35 @@ export function SignupPage() {
             </button>
           </div>
 
+          <div className="password-req">
+            <p>Password must contain:</p>
+            <ul>
+              <li className={passwordChecks.hasUpperCase ? 'valid' : 'invalid'}>
+                1 uppercase letter
+              </li>
+              <li className={passwordChecks.hasLowerCase ? 'valid' : 'invalid'}>
+                1 lowercase letter
+              </li>
+              <li className={passwordChecks.hasNumber ? 'valid' : 'invalid'}>
+                1 number
+              </li>
+              <li className={passwordChecks.hasSpecialChar ? 'valid' : 'invalid'}>
+                1 special character: !@#$%^&*()_+
+              </li>
+              <li className={passwordChecks.hasMinLength ? 'valid' : 'invalid'}>
+                8 characters or more
+              </li>
+              <li className={passwordChecks.passwordsMatch ? 'valid' : 'invalid'}>
+                Passwords match
+              </li>
+            </ul>
+          </div>
+
           <div className="psw-input-container">
             <input className="signupInput"
               id="confirm-password"
               type={showConfirmPassword ? "text" : "password"}
-              onChange={handleConfirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm Password"
               required
               value={confirmPassword}
@@ -136,6 +216,7 @@ export function SignupPage() {
         <div className="signUpContainer">
           <span className="signUpLink">Already have an account? <a href="/login">Log in</a></span>
         </div>
+        {errorMessage && <p style={{color: "red"}}>{errorMessage}</p>}
       </div>
     </>
   );
