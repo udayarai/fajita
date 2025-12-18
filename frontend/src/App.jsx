@@ -7,6 +7,7 @@ import { SignupPage } from "./pages/Signup/SignupPage";
 import { BusinessLoginPage } from "./pages/Business/BusinessLoginPage";
 import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
+import { BusinessAccountPage } from "./pages/Business/BusinessAccountPage";
 
 // docs: https://reactrouter.com/en/main/start/overview
 const router = createBrowserRouter([
@@ -33,6 +34,10 @@ const router = createBrowserRouter([
   {
     path: "/business/dashboard",
     element: <BusinessDashboard />
+  },
+  {
+    path: "/business/manage",
+    element: <BusinessAccountPage />
   }
 ]);
 
