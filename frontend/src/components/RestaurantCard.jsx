@@ -1,4 +1,4 @@
-function Restaurant({ restaurant }) {
+function RestaurantCard ({ restaurant }) {
   return (
     <div>
       <h1>{restaurant.companyName}</h1>
@@ -8,4 +8,4 @@ function Restaurant({ restaurant }) {
   );
 }
 
-export default Restaurant;
+export default RestaurantCard;

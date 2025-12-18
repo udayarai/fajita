@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { getRestaurants } from "../../services/restaurants";
 import { useEffect, useState } from "react";
-import Restaurant from "../../components/Restaurant";
+import RestaurantCard from "../../components/RestaurantCard";
 
 export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
@@ -22,7 +22,7 @@ export function HomePage() {
   return (
     <div>
       {restaurants.map((restaurant) => (
-        <Restaurant key={restaurant._id} restaurant={restaurant} />
+        <RestaurantCard key={restaurant._id} restaurant={restaurant} />
       ))}
     </div>
   );
