@@ -72,4 +72,170 @@ describe("/orders", () => {
       expect(response.statusCode).toBe(201);
     });
   });
+
+  describe("GET, gets all orders of a customer", () => {
+    test("the response code is 201", async () => {
+      const restaurantId = new mongoose.Types.ObjectId();
+      const itemId = new mongoose.Types.ObjectId();
+
+      await Order.create({
+      customerId: "6941f7da2ac531be7315ebe3",
+      restaurantId,
+      itemsOrdered: [{ itemId, quantity: 1 }],
+      total: 5,
+      createdAt: new Date("2025-01-01"),
+      });
+
+      const response = await request(app)
+        .get("/orders")
+        .send();
+
+      const data = response.body
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual([{
+          orderId: expect.any(String),
+          itemsOrdered: [{
+            itemId: itemId.toString(),
+            quantity: 1}],
+          total: 5,
+          restaurantId: restaurantId.toString(), 
+          customerId: "6941f7da2ac531be7315ebe3",
+          createdAt: "2025-01-01"
+        }]);
+    });
+  });
+
+  // describe("GET, gets all orders ever existed", () => {
+  //   test("the response code is 201", async () => {
+  //     const restaurantId = new mongoose.Types.ObjectId();
+  //     const itemId = new mongoose.Types.ObjectId();
+
+  //     await Order.create({
+  //     customerId: "6941f7da2ac531be7315ebe3",
+  //     restaurantId,
+  //     itemsOrdered: [{ itemId, quantity: 1 }],
+  //     total: 5,
+  //     createdAt: new Date("2025-01-01"),
+  //     });
+
+  //     await Order.create({
+  //     customerId: "6941f7da2ac531be7315ebe3",
+  //     restaurantId,
+  //     itemsOrdered: [{ itemId, quantity: 2 }],
+  //     total: 8,
+  //     createdAt: new Date("2025-01-02"),
+  //     });
+
+  //     const response = await request(app)
+  //       .get("/orders/all")
+  //       .send();
+
+  //     const data = response.body
+
+  //     expect(response.status).toBe(200);
+  //     expect(response.body).toEqual([{
+  //         orderId: expect.any(String),
+  //         itemsOrdered: [{
+  //           itemId: itemId.toString(),
+  //           quantity: 1}],
+  //         total: 5,
+  //         restaurantId: restaurantId.toString(), 
+  //         customerId: "6941f7da2ac531be7315ebe3",
+  //         createdAt: "2025-01-01"
+  //       }, 
+  //       {
+  //         orderId: expect.any(String),
+  //           itemsOrdered: [{
+  //             itemId: itemId.toString(),
+  //             quantity: 2}],
+  //           total: 8,
+  //           restaurantId: restaurantId.toString(), 
+  //           customerId: "6941f7da2ac531be7315ebe3",
+  //           createdAt: "2025-01-02"
+  //       }]);
+  //   });
+  // });
+
+  describe("GET, gets the details of one specific order", () => {
+    test("the response code is 201", async () => {
+      const restaurantId = new mongoose.Types.ObjectId();
+      const itemId = new mongoose.Types.ObjectId();
+
+      await Order.create({
+      customerId: "6941f7da2ac531be7315ebe3",
+      restaurantId,
+      itemsOrdered: [{ itemId, quantity: 1 }],
+      total: 5,
+      createdAt: new Date("2025-01-01"),
+      });
+
+      orderToFind = await Order.create({
+      customerId: "6941f7da2ac531be7315ebe3",
+      restaurantId,
+      itemsOrdered: [{ itemId, quantity: 2 }],
+      total: 8,
+      createdAt: new Date("2025-01-02"),
+      });
+
+      const response = await request(app)
+        .get(`/orders/${orderToFind._id.toString()}`)
+        .send();
+
+      const data = response.body
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual(
+        {orderId: expect.any(String),
+          itemsOrdered: [{
+            itemId: itemId.toString(),
+            quantity: 2}],
+          total: 8,
+          restaurantId: restaurantId.toString(), 
+          customerId: "6941f7da2ac531be7315ebe3",
+          createdAt: "2025-01-02"
+        });
+    });
+  });
+
+    describe("DELETE, finds by ID and deletes an order", () => {
+    test("the response code is 201", async () => {
+      const restaurantId = new mongoose.Types.ObjectId();
+      const itemId = new mongoose.Types.ObjectId();
+
+      await Order.create({
+      customerId: "6941f7da2ac531be7315ebe3",
+      restaurantId,
+      itemsOrdered: [{ itemId, quantity: 1 }],
+      total: 5,
+      createdAt: new Date("2025-01-01"),
+      });
+
+      secondOrder = await Order.create({
+      customerId: "6941f7da2ac531be7315ebe3",
+      restaurantId,
+      itemsOrdered: [{ itemId, quantity: 2 }],
+      total: 8,
+      createdAt: new Date("2025-01-02"),
+      });
+
+      const response = await request(app)
+        .delete(`/orders/${secondOrder._id.toString()}`)
+        .send();
+
+      const data = response.body
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual(
+        // {orderId: expect.any(String),
+        //   itemsOrdered: [{
+        //     itemId: itemId.toString(),
+        //     quantity: 1}],
+        //   total: 5,
+        //   restaurantId: restaurantId.toString(), 
+        //   customerId: "6941f7da2ac531be7315ebe3",
+        //   createdAt: "2025-01-01"}
+        {message: "Order deleted successfully"});
+    });
+  });
 });
