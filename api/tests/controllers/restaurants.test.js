@@ -1,7 +1,7 @@
 const request = require("supertest");
-
 const app = require("../../app");
 const { Restaurant } = require("../../models/restaurant");
+const Customer = require("../../models/customer");
 const { generateToken } = require("../../lib/token");
 const menuItem = require("../../models/menuItem");
 const Order = require("../../models/order");
@@ -10,7 +10,6 @@ const mongoose = require("mongoose");
 require("../mongodb_helper");
 
 describe("/restaurants", () => {
-
   describe("/restaurants/new", () => {
     beforeEach(async () => {
       await Restaurant.deleteMany({});
@@ -18,14 +17,13 @@ describe("/restaurants", () => {
 
     describe("POST, when all valid data is provided", () => {
       test("a restaurant is created with a 201 response code", async () => {
-        const response = await request(app)
-          .post("/restaurants/new")
-          .send({ 
-            email: "burgerking@gmail.com", 
-            password: "BurgerKing!23", 
-            confirmPassword: "BurgerKing!23",
-            companyName: "Burger King",
-            address: "PO1 3TT"});
+        const response = await request(app).post("/restaurants/new").send({
+          email: "burgerking@gmail.com",
+          password: "BurgerKing!23",
+          confirmPassword: "BurgerKing!23",
+          companyName: "Burger King",
+          address: "PO1 3TT",
+        });
 
         const restaurants = await Restaurant.find();
         const newRestaurant = restaurants[0];
@@ -36,14 +34,13 @@ describe("/restaurants", () => {
 
     describe("POST, when passwords do not match", () => {
       test("restaurant is not created and response code is 400", async () => {
-        const response = await request(app)
-          .post("/restaurants/new")
-          .send({ 
-            email: "burgerking@gmail.com", 
-            password: "BurgerKing!23", 
-            confirmPassword: "McDonalds!23",
-            companyName: "Burger King",
-            address: "PO1 3TT"});
+        const response = await request(app).post("/restaurants/new").send({
+          email: "burgerking@gmail.com",
+          password: "BurgerKing!23",
+          confirmPassword: "McDonalds!23",
+          companyName: "Burger King",
+          address: "PO1 3TT",
+        });
 
         const restaurants = await Restaurant.find();
         expect(restaurants.length).toBe(0);
@@ -53,58 +50,59 @@ describe("/restaurants", () => {
 
     describe("POST, when password is not valid", () => {
       test("restaurant is not created and response code is 400", async () => {
-        const response = await request(app)
-          .post("/restaurants/new")
-          .send({ 
-            email: "burgerking@gmail.com", 
-            password: "hello", 
-            confirmPassword: "hello",
-            companyName: "Burger King",
-            address: "PO1 3TT"});
+        const response = await request(app).post("/restaurants/new").send({
+          email: "burgerking@gmail.com",
+          password: "hello",
+          confirmPassword: "hello",
+          companyName: "Burger King",
+          address: "PO1 3TT",
+        });
 
         const restaurants = await Restaurant.find();
         expect(restaurants.length).toBe(0);
-        expect(response.body.message).toBe("Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?");
+        expect(response.body.message).toBe(
+          "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?"
+        );
         expect(response.statusCode).toBe(401);
       });
     });
 
     describe("POST, when one field is not provided", () => {
       test("restaurant is not created and response code is 400", async () => {
-        const response = await request(app)
-          .post("/restaurants/new")
-          .send({ 
-            email: "burgerking@gmail.com", 
-            password: "BurgerKing!23", 
-            confirmPassword: "BurgerKing!23",
-            address: "PO1 3TT"});
+        const response = await request(app).post("/restaurants/new").send({
+          email: "burgerking@gmail.com",
+          password: "BurgerKing!23",
+          confirmPassword: "BurgerKing!23",
+          address: "PO1 3TT",
+        });
 
         const restaurants = await Restaurant.find();
         expect(restaurants.length).toBe(0); //therefore a restaurant was not created
         expect(response.statusCode).toBe(400);
-        expect(response.body.message).toBe("Body must contain: companyName, email, password, confirmPassword, address");
+        expect(response.body.message).toBe(
+          "Body must contain: companyName, email, password, confirmPassword, address"
+        );
       });
     });
 
-      describe("POST, when email already exists", () => {
+    describe("POST, when email already exists", () => {
       test("restaurant is not created and response code is 400", async () => {
         let restaurant = new Restaurant({
           companyName: "Burger King",
           email: "burgerking@gmail.com",
           password: "BurgerKing!23",
-          address: "PO1 3TT"
+          address: "PO1 3TT",
         });
 
         await restaurant.save();
 
-        const response = await request(app)
-          .post("/restaurants/new")
-          .send({ 
-            companyName: "Burger King 2",
-            email: "burgerking@gmail.com", 
-            password: "BurgerKing!234", 
-            confirmPassword: "BurgerKing!234",
-            address: "PO5 3TT"});
+        const response = await request(app).post("/restaurants/new").send({
+          companyName: "Burger King 2",
+          email: "burgerking@gmail.com",
+          password: "BurgerKing!234",
+          confirmPassword: "BurgerKing!234",
+          address: "PO5 3TT",
+        });
 
         const restaurants = await Restaurant.find();
         expect(restaurants.length).toBe(1); //therefore a restaurant was not created
@@ -124,7 +122,7 @@ describe("/restaurants", () => {
         companyName: "Burger King",
         email: "burgerking@gmail.com",
         password: "BurgerKing!23",
-        address: "PO1 3TT"
+        address: "PO1 3TT",
       });
 
       restaurant = await restaurant.save();
@@ -136,13 +134,15 @@ describe("/restaurants", () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
-          .send({ 
-            description: "Flame grilled burgers to die for"
+          .send({
+            description: "Flame grilled burgers to die for",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
-        expect(currentRestaurant.description).toBe("Flame grilled burgers to die for");
+        expect(currentRestaurant.description).toBe(
+          "Flame grilled burgers to die for"
+        );
         expect(response.statusCode).toBe(201);
       });
     });
@@ -155,7 +155,9 @@ describe("/restaurants", () => {
           .send();
 
         expect(response.statusCode).toBe(400);
-        expect(response.body.message).toBe("Body must contain at least one of: companyName, description, password, labels, address");
+        expect(response.body.message).toBe(
+          "Body must contain at least one of: companyName, description, password, labels, address"
+        );
       });
     });
 
@@ -165,7 +167,7 @@ describe("/restaurants", () => {
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
           .send({
-            description: ""
+            description: "",
           });
 
         const restaurants = await Restaurant.find();
@@ -181,14 +183,16 @@ describe("/restaurants", () => {
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
           .send({
-            test: "test"
+            test: "test",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
         expect(currentRestaurant.test).toBe(undefined);
         expect(response.statusCode).toBe(400);
-        expect(response.body.message).toBe("Body must contain at least one of: companyName, description, password, labels, address");
+        expect(response.body.message).toBe(
+          "Body must contain at least one of: companyName, description, password, labels, address"
+        );
       });
     });
 
@@ -197,8 +201,8 @@ describe("/restaurants", () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
-          .send({ 
-            companyName: "KFC"
+          .send({
+            companyName: "KFC",
           });
 
         const restaurants = await Restaurant.find();
@@ -213,8 +217,8 @@ describe("/restaurants", () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
-          .send({ 
-            address: "PO2 4KT"
+          .send({
+            address: "PO2 4KT",
           });
 
         const restaurants = await Restaurant.find();
@@ -229,16 +233,18 @@ describe("/restaurants", () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
-          .send({ 
+          .send({
             companyName: "KFC",
             description: "Suculent fried chicken, straight from Kentucky",
-            address: "PO2 4KT"
+            address: "PO2 4KT",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
         expect(currentRestaurant.companyName).toBe("KFC");
-        expect(currentRestaurant.description).toBe("Suculent fried chicken, straight from Kentucky")
+        expect(currentRestaurant.description).toBe(
+          "Suculent fried chicken, straight from Kentucky"
+        );
         expect(currentRestaurant.address).toBe("PO2 4KT");
         expect(response.statusCode).toBe(201);
       });
@@ -249,8 +255,8 @@ describe("/restaurants", () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
-          .send({ 
-            password: "hello!23"
+          .send({
+            password: "hello!23",
           });
 
         const restaurants = await Restaurant.find();
@@ -265,15 +271,17 @@ describe("/restaurants", () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
-          .send({ 
-            password: "hello123"
+          .send({
+            password: "hello123",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
         expect(currentRestaurant.password).not.toBe("hello123");
         expect(response.statusCode).toBe(400);
-        expect(response.body.message).toBe("Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?");
+        expect(response.body.message).toBe(
+          "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?"
+        );
       });
     });
 
@@ -282,17 +290,19 @@ describe("/restaurants", () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
-          .send({ 
+          .send({
             companyName: "KFC",
-            password: "hello123"
+            password: "hello123",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
         expect(currentRestaurant.password).not.toBe("hello123");
-        expect(currentRestaurant.companyName).not.toBe("KFC")
+        expect(currentRestaurant.companyName).not.toBe("KFC");
         expect(response.statusCode).toBe(400);
-        expect(response.body.message).toBe("Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?");
+        expect(response.body.message).toBe(
+          "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?"
+        );
       });
     });
   });
@@ -309,7 +319,7 @@ describe("/restaurants", () => {
         companyName: "Burger King",
         email: "burgerking@gmail.com",
         password: "BurgerKing!23",
-        address: "PO1 3TT"
+        address: "PO1 3TT",
       });
 
       restaurant = await restaurant.save();
@@ -365,10 +375,9 @@ describe("/restaurants", () => {
         expect(response.statusCode).toBe(404);
       });
     });
-
   });
 
-    describe("/restaurants/orderhistory", () => {
+  describe("/restaurants/orderhistory", () => {
     let token;
     let restaurantId;
 
@@ -380,7 +389,7 @@ describe("/restaurants", () => {
         companyName: "Burger King",
         email: "burgerking@gmail.com",
         password: "BurgerKing!23",
-        address: "PO1 3TT"
+        address: "PO1 3TT",
       });
 
       restaurant = await restaurant.save();
@@ -411,13 +420,16 @@ describe("/restaurants", () => {
         const customerId = new mongoose.Types.ObjectId();
 
         const order = new Order({
-          itemsOrdered: [{
-            itemId: item1._id,
-            quantity: 2
-            }, {
-            itemId: item2._id,
-            quantity: 1
-          }],
+          itemsOrdered: [
+            {
+              itemId: item1._id,
+              quantity: 2,
+            },
+            {
+              itemId: item2._id,
+              quantity: 1,
+            },
+          ],
           total: 30.97,
           restaurantId,
           customerId,
@@ -434,7 +446,7 @@ describe("/restaurants", () => {
 
         expect(orderHistory[0].itemsOrdered).toEqual([
           { itemId: String(item1._id), quantity: 2 },
-          { itemId: String(item2._id), quantity: 1 }
+          { itemId: String(item2._id), quantity: 1 },
         ]);
         expect(orderHistory[0].total).toBe(30.97);
         expect(orderHistory[0].restaurantId).toBe(String(restaurantId));
@@ -454,7 +466,50 @@ describe("/restaurants", () => {
         expect(response.statusCode).toBe(404);
       });
     });
-
   });
 });
 
+describe("GET Restaurants", () => {
+  beforeEach(async () => {
+    await Customer.deleteMany({});
+    await Restaurant.deleteMany({});
+  });
+
+  test("returns all restaurants", async () => {
+    const customer = await Customer.create({
+      firstName: "Test",
+      lastName: "User",
+      email: "test@example.com",
+      password: "1234",
+    });
+
+    await Restaurant.insertMany([
+      {
+        companyName: "BurgerHouse",
+        email: "burger@burger.com",
+        password: "BurgerHouse123!",
+        address: "W75AY",
+      },
+      {
+        companyName: "PizzaHouse",
+        email: "pizza@pizza.com",
+        password: "PizzaHouse!",
+        address: "W125BY",
+      },
+    ]);
+
+    let token = generateToken(customer._id.toString());
+
+    const response = await request(app)
+      .get("/restaurants")
+      .set("Authorization", `Bearer ${token}`);
+
+    console.log(response.body);
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toHaveProperty("restaurants");
+    expect(response.body).toHaveProperty("token");
+    expect(Array.isArray(response.body.restaurants)).toBe(true);
+    expect(response.body.restaurants.length).toBe(2);
+  });
+});
