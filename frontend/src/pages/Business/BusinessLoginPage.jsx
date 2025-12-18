@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { logInRestaurant } from "../../services/restaurants";
 
 export const BusinessLoginPage = () => {
@@ -54,6 +54,7 @@ export const BusinessLoginPage = () => {
         />
         <input role="submit-button" id="submit" type="submit" value="Login" />
       </form>
+      <Link to="/business/signup">{"Don't have a business account?"}</Link>
     </>
   );
 };
