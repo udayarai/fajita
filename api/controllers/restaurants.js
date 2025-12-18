@@ -178,7 +178,7 @@ const getRestaurants = async (req, res) => {
   let restaurants;
 
   try {
-    restaurants = await Restaurant.find();
+    restaurants = await Restaurant.find().select("-password -email");
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
