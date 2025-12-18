@@ -23,7 +23,6 @@ export const OrderHistory = ({token, setToken}) => {
     fetchOrderHistory();
   }, []);
 
-
   return (
     <div>
       <h3>Order History</h3>
@@ -31,12 +30,20 @@ export const OrderHistory = ({token, setToken}) => {
         <h4>{orderMessage}</h4> 
       :
       orderHistory && orderHistory.map(order => {
-        <>
-          <p>{order.total}</p>
-          <p>{order.createdAt}</p>
-        </>
+        return (<div key={order._id}>
+          <h4>{order.createdAt.split("T")[0]}</h4>
+          <p>Total Price: {order.total}</p>
+          <h4>Items:</h4>
+          {order.itemsOrdered.map((orderItem) => {
+            return (
+              <p key={orderItem.item._id}>{orderItem.quantity}x {orderItem.item.foodName}: {orderItem.item.price}</p>
+            );
+          })}
+        </div>);
       })}
     </div>
 
   );
+
+
 };

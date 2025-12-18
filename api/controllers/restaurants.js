@@ -3,6 +3,7 @@ const {generateToken} = require("../lib/token");
 const isValid = require("../utilities/isValid");
 const Order = require("../models/order");
 const menuItem = require("../models/menuItem");
+const mongoose = require("mongoose");
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
