@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { login } from "../../services/authentication";
-import eye from "./assets/eye.png";
-import hidden from "./assets/hidden.png";
+import eye from "../assets/eye.png";
+import hidden from "../assets/hidden.png";
 import "./LoginPage.css"
 
 export function LoginPage() {
