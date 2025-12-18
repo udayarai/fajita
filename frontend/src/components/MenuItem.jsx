@@ -13,7 +13,7 @@ function MenuItem({ item, order, setOrder }) {
             <p>{quantity}</p>
             <input
                 type="number"
-                min="1'"
+                min="1" //removed '
                 value={quantity}
                 onChange={e => setQuantity(Number(e.target.value))}
                 />
