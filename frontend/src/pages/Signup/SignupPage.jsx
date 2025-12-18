@@ -131,6 +131,9 @@ export function SignupPage() {
           
           <input className="loginButton" role="submit-button" id="submit" type="submit" value="Submit" />
         </form>
+        <div className="signUpContainer">
+          <span className="signUpLink">Already have an account? <a href="/login">Log in</a></span>
+        </div>
       </div>
     </>
   );
