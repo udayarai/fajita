@@ -4,7 +4,7 @@ const MenuItem = require("../models/menuItem");
 
 const create = async (req, res) => {
     const foodName = req.body.foodName;
-    const restaurantId = req.body.restaurantId;
+    const restaurantId = req.user_id;
     const price = req.body.price;
     const quantity = req.body.quantity;
     const description = req.body.description;
