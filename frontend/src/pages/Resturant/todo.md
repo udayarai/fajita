@@ -1,0 +1,9 @@
+- [ ] Create resturant page
+- [ ] Create list of items from the menu
+    - [ ] Create component for menu item with an 'add to order' button
+    - [ ] add item to order using the 'add to order' button
+        - if user is logged in, add to order
+        - if user is not logged in, send user to login/sign up page
+- [ ] 'place order' button
+    - on click, this will send the order to the resturant
+    - this button will not be shown if there are no items in the basket

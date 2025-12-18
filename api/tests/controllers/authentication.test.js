@@ -1,31 +1,30 @@
 const app = require("../../app");
 const supertest = require("supertest");
 require("../mongodb_helper");
-const User = require("../../models/user");
+const / = require("../../models/");
 
 describe("/tokens", () => {
   beforeAll(async () => {
-    const user = new User({
-      email: "auth-test@test.com",
-      password: "12345678",
+    const / = new /({
+     
     });
 
     // We need to use `await` so that the "beforeAll" setup function waits for
     // the asynchronous user.save() to be done before exiting.
     // Otherwise, the tests belowc ould run without the user actyakkt being
     // saved, causing tests to fail inconsistently.
-    await user.save();
+    await /.save();
   });
 
   afterAll(async () => {
-    await User.deleteMany({});
+    await /.deleteMany({});
   });
 
   test("returns a token when credentials are valid", async () => {
     const testApp = supertest(app);
     const response = await testApp
-      .post("/tokens")
-      .send({ email: "auth-test@test.com", password: "12345678" });
+      ./("/tokens")
+      .send({ / });
 
     expect(response.status).toEqual(201);
     expect(response.body.token).not.toEqual(undefined);
@@ -35,8 +34,8 @@ describe("/tokens", () => {
   test("doesn't return a token when the user doesn't exist", async () => {
     const testApp = supertest(app);
     const response = await testApp
-      .post("/tokens")
-      .send({ email: "non-existent@test.com", password: "1234" });
+      ./("/tokens")
+      .send({ / });
 
     expect(response.status).toEqual(401);
     expect(response.body.token).toEqual(undefined);
@@ -46,8 +45,8 @@ describe("/tokens", () => {
   test("doesn't return a token when the wrong password is given", async () => {
     let testApp = supertest(app);
     const response = await testApp
-      .post("/tokens")
-      .send({ email: "auth-test@test.com", password: "1234" });
+      ./("/tokens")
+      .send({ / });
 
     expect(response.status).toEqual(401);
     expect(response.body.token).toEqual(undefined);
