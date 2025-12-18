@@ -54,6 +54,8 @@ export function SignupPage() {
         id="first-name"
         type="text"
         value={firstName}
+        required
+        placeholder="John"
         onChange={handleFirstName}
         />
 
@@ -62,6 +64,8 @@ export function SignupPage() {
         id="last-name"
         type="text"
         value={lastName}
+        placeholder="Smith"
+        required
         onChange={handleLastName}
         />
         
@@ -70,13 +74,18 @@ export function SignupPage() {
           id="email"
           type="text"
           value={email}
+          placeholder="name@example.com"
+          required
           onChange={handleEmailChange}
         />
         <label htmlFor="password">Password:</label>
         <input
           id="password"
           type="password"
+          minLength={8}
           value={password}
+          required
+          placeholder="8+ characters"
           onChange={handlePasswordChange}
         />
 
@@ -84,7 +93,10 @@ export function SignupPage() {
         <input
           id="confirm-password"
           type="password"
+          minLength={8}
           value={confirmPassword}
+          required
+          placeholder="Re-enter Password"
           onChange={handleConfirmPassword}
         />
         
