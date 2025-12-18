@@ -6,8 +6,8 @@ import { getRestaurants } from "../../src/services/restaurants";
 // Mock fetch function
 createFetchMock(vi).enableMocks();
 
-describe("", () => {
-  test("", async () => {
+describe("GET Restaurants", () => {
+  test("Test success headers + status", async () => {
     fetch.mockResponseOnce(JSON.stringify({ token: "newToken" }), {
       status: 200,
     });
@@ -22,7 +22,7 @@ describe("", () => {
     expect(options.headers["Authorization"]).toEqual("Bearer testToken");
   });
 
-  test("", async () => {
+  test("Test failed headers + status", async () => {
     fetch.mockResponseOnce(
       JSON.stringify({ message: "something went wrong" }),
       { status: 400 }
