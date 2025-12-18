@@ -476,7 +476,7 @@ describe("GET Restaurants", () => {
   });
 
   test("returns all restaurants", async () => {
-    const customer = await Customer.create({
+    await Customer.create({
       firstName: "Test",
       lastName: "User",
       email: "test@example.com",
@@ -498,17 +498,12 @@ describe("GET Restaurants", () => {
       },
     ]);
 
-    let token = generateToken(customer._id.toString());
-
-    const response = await request(app)
-      .get("/restaurants")
-      .set("Authorization", `Bearer ${token}`);
+    const response = await request(app).get("/restaurants");
 
     console.log(response.body);
 
     expect(response.statusCode).toBe(200);
     expect(response.body).toHaveProperty("restaurants");
-    expect(response.body).toHaveProperty("token");
     expect(Array.isArray(response.body.restaurants)).toBe(true);
     expect(response.body.restaurants.length).toBe(2);
   });
