@@ -368,7 +368,7 @@ describe("/restaurants", () => {
 
   });
 
-    describe("/restaurants/orderhistory", () => {
+  describe("/restaurants/orderhistory", () => {
     let token;
     let restaurantId;
 
@@ -452,6 +452,47 @@ describe("/restaurants", () => {
 
         expect(response.body.message).toBe("No menu items found");
         expect(response.statusCode).toBe(404);
+      });
+    });
+
+  });
+
+  describe("/restaurants/info", () => {
+    let token;
+    let restaurantId;
+
+    beforeEach(async () => {
+      await Restaurant.deleteMany({});
+
+      let restaurant = new Restaurant({
+        companyName: "Burger King",
+        email: "burgerking@gmail.com",
+        password: "BurgerKing!23",
+        address: "PO1 3TT"
+      });
+
+      restaurant = await restaurant.save();
+      restaurantId = restaurant._id;
+      token = generateToken(restaurantId);
+    });
+
+    describe("GET, when restaurant exists", () => {
+      test("the restaurant info is receieved, and receives a 200 code", async () => {
+        const response = await request(app)
+          .get("/restaurants/info")
+          .set("Authorization", `Bearer ${token}`)
+          .send();
+
+        const restaurantInfo = response.body.restaurant;
+
+        expect(restaurantInfo).toEqual({
+          _id: String(restaurantId),
+          companyName: 'Burger King',
+          email: 'burgerking@gmail.com',
+          address: 'PO1 3TT',
+          rating: null,
+          labels: []
+        });
       });
     });
 
