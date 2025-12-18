@@ -1,16 +1,25 @@
+import MenuItem from "../../components/MenuItem";
 
+//display order information
+//total the sum of the order - possibly done in the menuitem ccomponent?
+//create confirm order button that sends the order to the database
 
 function Order() {
-    return(
+  const [items, setItems] = useState([]);
+
+    // useeffect if logged in - no setitems data as it isn't in database ?
+  //handelclick function
+
+  return (
     <div>
-        <h1>Your order:</h1>
-        {/* //loop/map displaying all menuItems added */}
-        <p>menuItem.foodname</p>
-        <p>menuItem.price</p>
-        <p>order.total</p>
-        <button>confirm order</button>
-     </div>
-    )
+      <h1>Your order:</h1>
+      {items.map((item) => (
+        <MenuItem key={item._id} item={item} />
+      ))}
+      <p> order total </p>
+      <button onClick=""> confirm order </button>
+    </div>
+  );
 }
 
-export default Order
+export default Order;

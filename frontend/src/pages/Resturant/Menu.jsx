@@ -1,43 +1,44 @@
-import { useState, useEffect } from "react"
-import { getAll } from "../../../../api/controllers/menuItem";
+import { useState, useEffect } from "react";
+import { getAllMenuItems } from "../../services/menuItem";
 import { useNavigate } from "react-router-dom";
 
-import MenuItem from "./MenuItem";                                                                                                                                                                                                                                                       
+import MenuItem from "../../components/MenuItem";
 
 function Menu() {
-    const navigate = useNavigate();
-    const [items, setItems] = useState([]);
+  const navigate = useNavigate();
+  const [items, setItems] = useState([]);
+  const [order, setOrder] = useState([])
+  
 
-   useEffect(() => {
+  useEffect(() => {
     const token = localStorage.getItem("token");
-        if (!token) {
-        navigate("/login");
-            return;
-        }
-        const loggedIn = token !== null;
-        if (loggedIn) {
-        getAll(token)
-         .then((data) => {
-            setItems(data.MenuItem)
-         .catch((err) => {
-            console.error(err)
-            navigate("/login")
-         })
-        });
+    if (!token) {
+      navigate("/login");
+      return;
     }
-}, [navigate])
+    const loggedIn = token !== null;
+    if (loggedIn) {
+      getAllMenuItems(token).then((data) => {
+        console.log(data)
+        setItems(data.MenuItem).catch((err) => {
+          console.error(err);
+          navigate("/login");
+        });
+      });
+    }
+  }, [navigate]);
 
-    return (
-        <div>
-           {items.map(item => (
-            <MenuItem 
-            key={item._id}
-            item={item}
-            />
-           )
-           )}
-        </div>
-    )
-}   
+  return (
+    <div>
+      {items.map((item) => (
+        <MenuItem 
+        key={item._id} 
+        item={item} 
+        order={order} 
+        setOrder={setOrder} />
+      ))}
+    </div>
+  );
+}
 
-export default Menu
+export default Menu;
