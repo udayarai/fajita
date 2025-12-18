@@ -1,10 +1,15 @@
+const Customer = require("../models/customer");
 const { generateToken } = require("../lib/token");
+
 async function createToken(req, res) {
-  const Customer = await Customer.findOne({ email: req.body.email });
-  if (!Customer) {
+  const email = req.body.email;
+  const password = req.body.password;
+
+  const customer = await Customer.findOne({ email: email });
+  if (!customer) {
     console.log("Auth Error: Customer not found");
     res.status(401).json({ message: "Customer not found" });
-  } else if (Customer.password !== req.body.password) {
+  } else if (customer.password !== password) {
     res.status(401).json({ message: "Password incorrect" });
   } else {
     const token = generateToken(Customer.id);
