@@ -126,7 +126,7 @@ export const getRestaurantOrderHistory = async (token) => {
 };
 
 export async function getRestaurants(token) {
-  const response = await fetch(`${BACKEND_URL}/restuarants`, {
+  const response = await fetch(`${BACKEND_URL}/restaurants`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
