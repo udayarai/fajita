@@ -12,6 +12,7 @@ export function SignupPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const navigate = useNavigate();
 
   async function handleSubmit(event) {
@@ -110,20 +111,21 @@ export function SignupPage() {
           <div className="psw-input-container">
             <input className="signupInput"
               id="confirm-password"
-              type={showPassword ? "text" : "password"}
+              type={showConfirmPassword ? "text" : "password"}
               onChange={handleConfirmPassword}
               placeholder="Confirm Password"
               required
+              value={confirmPassword}
             />
             <button
               type="button"
               className="toggle-password"
-              onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
             >
             <img 
-              src={showPassword ? eye : hidden} 
-              alt={showPassword ? 'Hide password' : 'Show password'}
+              src={showConfirmPassword ? eye : hidden} 
+              alt={showConfirmPassword ? 'Hide password' : 'Show password'}
               style={{ width: '15px', height: '15px' }} 
             />
             </button>
