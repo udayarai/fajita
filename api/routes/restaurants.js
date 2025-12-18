@@ -20,6 +20,6 @@ router.get(
   tokenChecker,
   RestaurantController.getRestaurantOrderHistory
 );
-router.get("/", tokenChecker, RestaurantController.getRestaurants);
+router.get("/", RestaurantController.getRestaurants);
 
 module.exports = router;
