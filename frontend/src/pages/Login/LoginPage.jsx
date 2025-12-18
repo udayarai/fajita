@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { login } from "../../services/authentication";
 import eye from "../assets/eye.png";
 import hidden from "../assets/hidden.png";
@@ -11,6 +11,9 @@ export function LoginPage() {
   const [errorMessage, setErrorMessage] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || '/'
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -29,7 +32,7 @@ export function LoginPage() {
       const token = body.token;
       localStorage.setItem("token", token);
       // need page route for after login
-      navigate("/restaurant/...");
+      navigate(from, {replace: true});
     }
   }
 
