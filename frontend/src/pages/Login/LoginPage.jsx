@@ -28,17 +28,14 @@ export function LoginPage() {
 
       const token = body.token;
       localStorage.setItem("token", token);
-      navigate("/posts");
+      // need page route for after login
+      navigate("/restaurant/...");
     }
   }
 
   function handleEmailChange(event) {
     setEmail(event.target.value);
   }
-
-  // function handlePasswordChange(event) {
-  //   setPassword(event.target.value);
-  // }
 
   return (
     <>
@@ -73,7 +70,7 @@ export function LoginPage() {
               <img 
                 src={showPassword ? eye : hidden} 
                 alt={showPassword ? 'Hide password' : 'Show password'}
-                style={{ width: '20px', height: '20px' }} 
+                style={{ width: '15px', height: '15px' }} 
               />
             </button>
           </div>
