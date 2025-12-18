@@ -9,5 +9,6 @@ router.patch("/updateinfo", tokenChecker, RestaurantController.updateRestaurantI
 router.get("/menuitems", tokenChecker, RestaurantController.getRestaurantMenuItems);
 router.get("/orderhistory", tokenChecker, RestaurantController.getRestaurantOrderHistory);
 router.get("/info", tokenChecker, RestaurantController.getRestaurantInfo);
+router.get("/", RestaurantController.getRestaurants);
 
 module.exports = router;
