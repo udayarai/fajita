@@ -29,7 +29,7 @@ export const BusinessSignupPage = () => {
       const token = result.data.token;
       localStorage.setItem("businessToken", token);
 
-      return navigate("/business/dashboard");
+      return navigate("/business");
     } catch (err) {
       console.error(err);
       return navigate("/business/signup");

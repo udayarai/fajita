@@ -74,7 +74,7 @@ const router = createBrowserRouter([
     element:  <BusinessSignupPage />,
   },
   {
-    path: "/business/dashboard",
+    path: "/business",
     element: (
       <ProtectedRoute tokenName="businessToken">
         <BusinessNavigationBar>
