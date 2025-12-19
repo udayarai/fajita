@@ -1,30 +1,34 @@
 const app = require("../../app");
 const supertest = require("supertest");
+const Customer = require("../../models/customer");
 require("../mongodb_helper");
-const / = require("../../models/");
 
 describe("/tokens", () => {
   beforeAll(async () => {
-    const / = new /({
-     
+    const customer = new Customer({
+      firstName: "Will",
+      lastName: "Ellis",
+      email: "auth-test@test.com",
+      password: "Password!23",
     });
 
-    // We need to use `await` so that the "beforeAll" setup function waits for
-    // the asynchronous user.save() to be done before exiting.
-    // Otherwise, the tests belowc ould run without the user actyakkt being
-    // saved, causing tests to fail inconsistently.
-    await /.save();
+    await customer.save();
   });
 
   afterAll(async () => {
-    await /.deleteMany({});
+    await Customer.deleteMany({});
   });
 
   test("returns a token when credentials are valid", async () => {
     const testApp = supertest(app);
     const response = await testApp
-      ./("/tokens")
-      .send({ / });
+      .post("/tokens")
+      .send({       
+        firstName: "Will",
+        lastName: "Ellis",
+        email: "auth-test@test.com",
+        password: "Password!23"
+      });
 
     expect(response.status).toEqual(201);
     expect(response.body.token).not.toEqual(undefined);
@@ -34,19 +38,29 @@ describe("/tokens", () => {
   test("doesn't return a token when the user doesn't exist", async () => {
     const testApp = supertest(app);
     const response = await testApp
-      ./("/tokens")
-      .send({ / });
+      .post("/tokens")
+      .send({
+        firstName: "Not Will",
+        lastName: "Ellis",
+        email: "somethingelse@test.com",
+        password: "Password!23",
+      });
 
     expect(response.status).toEqual(401);
     expect(response.body.token).toEqual(undefined);
-    expect(response.body.message).toEqual("User not found");
+    expect(response.body.message).toEqual("Customer not found");
   });
 
   test("doesn't return a token when the wrong password is given", async () => {
     let testApp = supertest(app);
     const response = await testApp
-      ./("/tokens")
-      .send({ / });
+      .post("/tokens")
+      .send({      
+        firstName: "Will",
+        lastName: "Ellis",
+        email: "auth-test@test.com",
+        password: "PasswordNot"
+      });
 
     expect(response.status).toEqual(401);
     expect(response.body.token).toEqual(undefined);
