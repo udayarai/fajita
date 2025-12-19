@@ -9,28 +9,62 @@ import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
 import { BusinessAccountPage } from "./pages/Business/BusinessAccountPage";
+import BusinessNavBar from "./components/Business/BusinessNavBar"
+import NavBar from "./components/NavBar";
 
 // docs: https://reactrouter.com/en/main/start/overview
+
+const BusinessNavigationBar = ({ children }) => {
+  return (
+    <>
+      <BusinessNavBar />
+      {children}
+    </>
+  );
+};
+
+const NavigationBar = ({ children }) => {
+  return (
+    <>
+      <NavBar />
+      {children}
+    </>
+  );
+};
+
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <HomePage />,
+    element: 
+      <NavigationBar>
+      <HomePage />
+      </NavigationBar>
   },
   {
     path: "/login",
-    element: <LoginPage />,
+    element: 
+      <NavigationBar>
+      <LoginPage />
+      </NavigationBar>
   },
   {
     path: "/signup",
-    element: <SignupPage />,
+    element: 
+      <NavigationBar>
+      <SignupPage />
+      </NavigationBar>
   },
   {
     path: "menuItem/:restaurantId",
-    element: <Menu />
+    element: 
+      <NavigationBar>
+      <Menu />
+      </NavigationBar>
   },
   {
     path: "/business/login",
-    element: <BusinessLoginPage />
+    element:
+     <BusinessLoginPage />
   },
   {
     path: "/business/signup",
@@ -38,11 +72,17 @@ const router = createBrowserRouter([
   },
   {
     path: "/business/dashboard",
-    element: <BusinessDashboard />
+    element: 
+      <BusinessNavigationBar>
+       <BusinessDashboard />
+      </BusinessNavigationBar>
   },
   {
     path: "/business/manage",
-    element: <BusinessAccountPage />
+    element: 
+      <BusinessNavigationBar>
+        <BusinessAccountPage />
+      </BusinessNavigationBar>
   }
 ]);
 

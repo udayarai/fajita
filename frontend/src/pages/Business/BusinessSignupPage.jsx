@@ -43,76 +43,80 @@ export const BusinessSignupPage = () => {
   return (
     <div className="signUpContainer">
       <div className="funShape"></div>
-      <div className="signUpForm">
-        <h2 className="signupHeader">Create a business account:</h2>
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="companyName">Company Name:</label>
+      <section>
+        <h1> stuff</h1>
+        <div className="signUpForm">
+          <h2 className="signupHeader">Create a business account:</h2>
+          <form onSubmit={handleSubmit}>
+            <label htmlFor="companyName">Company Name:</label>
 
-          <div className="name-fields">
+            <div className="name-fields">
+              <input
+                className="signupInput"
+                id="companyName"
+                type="text"
+                value={companyName}
+                onChange={(event) => handleChange(event, setCompanyName)}
+              />
+            </div>
+
+            <label htmlFor="email">Email:</label>
+
             <input
               className="signupInput"
-              id="companyName"
+              id="email"
               type="text"
-              value={companyName}
-              onChange={(event) => handleChange(event, setCompanyName)}
+              value={email}
+              onChange={(event) => handleChange(event, setEmail)}
             />
-          </div>
 
-          <label htmlFor="email">Email:</label>
+            <label htmlFor="password">Password:</label>
 
-          <input
-            className="signupInput"
-            id="email"
-            type="text"
-            value={email}
-            onChange={(event) => handleChange(event, setEmail)}
-          />
+            <input
+              className="signupInput"
+              placeholder="Password"
+              id="password"
+              type="password"
+              value={password}
+              onChange={(event) => handleChange(event, setPassword)}
+            />
 
-          <label htmlFor="password">Password:</label>
+            <label htmlFor="confirmPassword">Confirm Password:</label>
 
-          <input
-            className="signupInput"
-            placeholder="Password"
-            id="password"
-            type="password"
-            value={password}
-            onChange={(event) => handleChange(event, setPassword)}
-          />
+            <input
+              className="signupInput"
+              placeholder="Confirm Password"
+              id="confirmPassword"
+              type="password"
+              value={confirmPassword}
+              onChange={(event) => handleChange(event, setConfirmPassword)}
+            />
 
-          <label htmlFor="confirmPassword">Confirm Password:</label>
+            <label htmlFor="address">Address:</label>
 
-          <input
-            className="signupInput"
-            placeholder="Confirm Password"
-            id="confirmPassword"
-            type="password"
-            value={confirmPassword}
-            onChange={(event) => handleChange(event, setConfirmPassword)}
-          />
+            <input
+              className="signupInput"
+              placeholder="Postcode"
+              id="address"
+              type="text"
+              value={address}
+              onChange={(event) => handleChange(event, setAddress)}
+            />
 
-          <label htmlFor="address">Address:</label>
+            <input
+              className="signupButton"
+              role="submit-button"
+              id="submit"
+              type="submit"
+              value="Submit"
+            />
+          </form>
+          <Link to="/business/login">Already have an account?</Link>
+        </div>
+      </section>
 
-          <input
-            className="signupInput"
-            placeholder="Postcode"
-            id="address"
-            type="text"
-            value={address}
-            onChange={(event) => handleChange(event, setAddress)}
-          />
-
-          <input
-            className="signupButton"
-            role="submit-button"
-            id="submit"
-            type="submit"
-            value="Submit"
-          />
-        </form>
-        <Link to="/business/login">Already have an account?</Link>
-      </div>
       <div>
-        <img className="phoneImage" src="/public/phoneMenu.png" />
+        <img className="phoneImage" src="/phonemenu.png" />
       </div>
     </div>
   );
