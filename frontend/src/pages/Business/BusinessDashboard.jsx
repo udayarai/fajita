@@ -4,15 +4,15 @@ import { RestaurantInfo } from "../../components/Business/RestaurantInfo";
 import { OrderHistory } from "../../components/Business/OrderHistory";
 
 export const BusinessDashboard = () => {
-  const [token, setToken] = useState(localStorage.getItem("token"));
+  const [token, setToken] = useState(localStorage.getItem("businessToken"));
   const navigate = useNavigate();
   const loggedIn = token !== null;
 
   useEffect(() => {
     if (token) {
-      localStorage.setItem("token", token);
+      localStorage.setItem("businessToken", token);
     } else {
-      localStorage.removeItem("token");
+      localStorage.removeItem("businessToken");
       return navigate("/business/login");
     }
   }, [token, navigate]);
