@@ -38,21 +38,21 @@ const router = createBrowserRouter([
     path: "/",
     element: 
       <NavigationBar>
-      <HomePage />
+        <HomePage />
       </NavigationBar>
   },
   {
     path: "/login",
     element: 
       <NavigationBar>
-      <LoginPage />
+        <LoginPage />
       </NavigationBar>
   },
   {
     path: "/signup",
     element: 
       <NavigationBar>
-      <SignupPage />
+        <SignupPage />
       </NavigationBar>
   },
   {
@@ -85,7 +85,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/business/manage",
-        element: (
+    element: (
       <ProtectedRoute tokenName="businessToken">
         <BusinessNavigationBar>
           <BusinessMenuPage />
