@@ -8,12 +8,13 @@ function MenuItem({ item, order, setOrder }) {
 
     return (
         <div>
-            <h1>{item.foodName}</h1>
-            <p>{item.price}</p>
-            <p>{quantity}</p>
+            <h2>{item.foodName}</h2>
+            <img src={item.img  || "https://st.depositphotos.com/2208320/2296/v/600/depositphotos_22964970-stock-illustration-restaurant-sign-menu-fork-knife.jpg"}/>
+            <p>Price: £{item.price}</p>
+            {/* <p>{quantity}</p> */}
             <input
                 type="number"
-                min="1'"
+                min="1" 
                 value={quantity}
                 onChange={e => setQuantity(Number(e.target.value))}
                 />
@@ -21,6 +22,7 @@ function MenuItem({ item, order, setOrder }) {
                 setOrder([
                     ...order,
                     {
+                        itemId: item._id,
                         foodName: item.foodName,
                         price: item.price,
                         quantity: quantity
