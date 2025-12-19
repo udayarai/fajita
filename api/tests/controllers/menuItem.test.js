@@ -34,7 +34,6 @@ describe("/menuItems", () => {
 
     describe("POST, when all required fields are provided", () => {
         test("the response code is 201", async () => {
-            console.log(token);
             const response = await request(app)
                 .post("/menuItem")
                 .set("Authorization", `Bearer ${token}`)
