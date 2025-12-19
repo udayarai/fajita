@@ -5,18 +5,17 @@ const create = async (req, res) => {
     const foodName = req.body.foodName;
     const restaurantId = req.user_id;
     const price = req.body.price;
-    const quantity = req.body.quantity;
     const description = req.body.description;
     const category = req.body.category;
     const image = req.body.image;
     const ingredients = req.body.ingredients;
 
     // validation for mandatory fields
-    if (!foodName || !restaurantId || price === null || quantity === null) {
+    if (!foodName || !restaurantId || price === null) {
         return res.status(400).json({ message: "Missing required menu item fields" });
     }
 
-    const menuItem = new MenuItem({ foodName, restaurantId, price, quantity, description, category, image, ingredients });
+    const menuItem = new MenuItem({ foodName, restaurantId, price, description, category, image, ingredients });
     menuItem
         .save()
         .then((menuItem) => {

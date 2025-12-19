@@ -30,6 +30,7 @@ function Menu() {
         }
     }, [navigate, restaurantId]); //added dependency restaurantId
 
+
     //calculate total - required for order - order is an array
     const total = order.reduce((sum, item) => sum + item.price * item.quantity, 0); //sum is the accumulator with initial value of 0
 

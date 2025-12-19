@@ -6,7 +6,6 @@ import "./BusinessMenuForm.css";
 export const BusinessMenuForm = ({setItems, token}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
-  const [quantity, setQuantity] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
@@ -16,7 +15,7 @@ export const BusinessMenuForm = ({setItems, token}) => {
   async function handleSubmit(event) {
     event.preventDefault();
     try {
-      const menuItem = await createMenu(foodName, price, quantity, description, category, image, ingredients, token);
+      const menuItem = await createMenu(foodName, price, description, category, image, ingredients, token);
       setItems(prevItems => [...prevItems, menuItem]);
     } catch (err) {
       console.error(err);
@@ -46,14 +45,6 @@ export const BusinessMenuForm = ({setItems, token}) => {
           type="number"
           value={price}
           onChange={(e) => handleChange(e, setPrice)}
-        />
-
-        <label htmlFor="quantity">Quantity:</label>
-        <input
-          id="quantity"
-          type="number"
-          value={quantity}
-          onChange={(e) => handleChange(e, setQuantity)}
         />
 
         <label htmlFor="description">Description:</label>
