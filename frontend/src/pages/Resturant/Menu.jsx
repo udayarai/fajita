@@ -19,7 +19,6 @@ function Menu() {
     const loggedIn = token !== null;
     if (loggedIn) {
       getAllMenuItems(token).then((data) => {
-        console.log(data)
         setItems(data.MenuItem).catch((err) => {
           console.error(err);
           navigate("/login");

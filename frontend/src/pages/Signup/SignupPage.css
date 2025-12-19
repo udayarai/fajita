@@ -1,0 +1,111 @@
+body {
+    background-color: #F2F4F7;
+}
+
+.title {
+    margin-top: 200px;
+    margin-bottom: 0;
+    color: #F4442E;
+}
+
+.signupHeader {
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+.signupContainer {
+    padding: 16px;
+    justify-content: center;
+    margin: 2rem auto;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    border: 1px solid #dddfe2;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px #0000001a, 0 8px 16px #0000001a;
+    background-color: white;
+}
+
+.name-fields {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.name-fields .signupInput {
+    flex: 1;
+    margin: 15px 0 0 0;
+}
+
+.name-fields .signupInput:first-child {
+    margin-right: 7.5px;
+}
+
+.name-fields .signupInput:last-child {
+    margin-left: 7.5px;
+}
+
+.signupInput {
+    width: 100%;
+    padding: 0.5rem;
+    margin: 15px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    justify-content: center;
+    font-size: 18px;
+    border-radius: .4rem;
+}
+
+.password-req {
+    margin: 0.5rem 0 1rem;
+    padding: 0.5rem;
+    padding-top: 0;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #495057;
+    border: 1px solid #e9ecef;
+}
+
+.password-req p {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.password-req ul {
+    list-style: none;
+    padding: 0;
+    margin: 5px 10px;
+}
+
+.password-req li {
+    margin: 0.5rem;
+    color: #666;
+    transition: color 0.4s ease;
+    font-size: 0.8rem;
+    padding: 0;
+    display: flex;
+    gap: 0.35rem;
+    font-weight: 500;
+}
+
+.password-req li.valid {
+    color: #42b72a;
+}
+
+.password-req li.valid::before {
+    content: "•";
+    margin-right: 5px;
+    color: #42b72a;
+    padding-right: 1rem;
+}
+
+.password-req li.invalid::before {
+    content: "•";
+    margin-right: 5px;
+    color: #d70808;
+    padding-right: 1rem;
+}
