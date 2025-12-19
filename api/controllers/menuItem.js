@@ -1,7 +1,6 @@
 const { get } = require("mongoose");
 const MenuItem = require("../models/menuItem");
 
-
 const create = async (req, res) => {
     const foodName = req.body.foodName;
     const restaurantId = req.user_id;
