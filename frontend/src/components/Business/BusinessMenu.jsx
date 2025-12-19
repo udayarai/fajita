@@ -13,7 +13,9 @@ function Menu({items, setItems, token, setToken}) {
       if (data.ok) {
         setItems(data.data.menuItems)
         setToken(data.data.token);
+        return;
       }
+      navigate("/business/login");
     })
     .catch((err) => {
       console.error(err);

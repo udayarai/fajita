@@ -20,7 +20,7 @@ export const BusinessMenuForm = ({setItems, token}) => {
       setItems(prevItems => [...prevItems, menuItem]);
     } catch (err) {
       console.error(err);
-      return navigate("/business/signup");
+      return navigate("/business/login");
     }
   }
 
