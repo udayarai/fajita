@@ -1,10 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-
-export const BusinessMenuForm = ({setItems}) => {
+export const BusinessMenuForm = ({setItems, token}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [quantity, setQuantity] = useState("");
@@ -12,34 +11,16 @@ export const BusinessMenuForm = ({setItems}) => {
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
-  const [token, setToken] = useState(localStorage.getItem("token"));
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (token) {
-      localStorage.setItem("token", token);
-    } else {
-      localStorage.removeItem("token");
-      return navigate("/business/login");
-    }
-  }, [token, navigate]);
-
 
   async function handleSubmit(event) {
     event.preventDefault();
     try {
       const menuItem = await createMenu(foodName, price, quantity, description, category, image, ingredients, token);
       setItems(prevItems => [...prevItems, menuItem]);
-      // if (!result.ok) {
-      //   return navigate("/business/login");
-      // }
-
-      // const newToken = result.data.token;
-      // setToken(newToken);
-
     } catch (err) {
       console.error(err);
-      return navigate("/business/signup");
+      return navigate("/business/login");
     }
   }
 
