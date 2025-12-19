@@ -10,25 +10,58 @@ import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
 import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import BusinessNavBar from "./components/Business/BusinessNavBar";
+import NavBar from "./components/NavBar";
 
 // docs: https://reactrouter.com/en/main/start/overview
+
+const BusinessNavigationBar = ({ children }) => {
+  return (
+    <>
+      <BusinessNavBar />
+      {children}
+    </>
+  );
+};
+
+const NavigationBar = ({ children }) => {
+  return (
+    <>
+      <NavBar />
+      {children}
+    </>
+  );
+};
+
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <HomePage />,
+    element: 
+      <NavigationBar>
+      <HomePage />
+      </NavigationBar>
   },
   {
     path: "/login",
-    element: <LoginPage />,
+    element: 
+      <NavigationBar>
+      <LoginPage />
+      </NavigationBar>
   },
   {
     path: "/signup",
-    element: <SignupPage />,
+    element: 
+      <NavigationBar>
+      <SignupPage />
+      </NavigationBar>
   },
   {
     path: "menuItem/:restaurantId",
     element: (
       <ProtectedRoute>
+        <NavigationBar>
+          <Menu />
+        </NavigationBar>
         <Menu />
       </ProtectedRoute>
     ),
@@ -36,7 +69,7 @@ const router = createBrowserRouter([
   {
     path: "/business/login",
     element: <BusinessLoginPage />,
-  },
+   },
   {
     path: "/business/signup",
     element:  <BusinessSignupPage />,
@@ -45,7 +78,9 @@ const router = createBrowserRouter([
     path: "/business/dashboard",
     element: (
       <ProtectedRoute tokenName="businessToken">
-        <BusinessDashboard />
+        <BusinessNavigationBar>
+          <BusinessDashboard />
+        </BusinessNavigationBar>
       </ProtectedRoute>
     ),
   },
@@ -53,7 +88,9 @@ const router = createBrowserRouter([
     path: "/business/manage",
         element: (
       <ProtectedRoute tokenName="businessToken">
-        <BusinessMenuPage />
+        <BusinessNavigationBar>
+          <BusinessMenuPage />
+        </BusinessNavigationBar>
       </ProtectedRoute>
     ),
   },
