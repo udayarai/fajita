@@ -22,7 +22,6 @@ function Menu() {
             getAllMenuItems(restaurantId, token)
                 .then((data) => {
                     console.log(data)
-                    //was setItems(data.MenuItem) but backend is passing menuItems
                     setItems(data.menuItems);
                 }).catch((err) => {           //moved catch outside after promise
                     console.error(err);
@@ -48,6 +47,7 @@ function Menu() {
             console.log("order created", response.orderId);
             setOrder([]); //clear cart
             //can navigate to other pages like checkout 
+            alert("You have successfully placed an order");
         } catch (err) {
             console.error(err);
             alert("Failed to place order")
@@ -71,3 +71,4 @@ function Menu() {
 }
 
 export default Menu;
+
