@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getRestaurantMenuItems } from "../../services/restaurants";
 import { useNavigate } from "react-router-dom";
 import BusinessMenuItem from "./BusinessMenuItem";
@@ -6,16 +6,18 @@ import BusinessMenuItem from "./BusinessMenuItem";
 
 function Menu({items, setItems, token, setToken}) {
   const navigate = useNavigate();
+  const [menuMessage, setMenuMessage] = useState(null);
   
   useEffect(() => {
     getRestaurantMenuItems(token)
     .then((data) => {
       if (data.ok) {
+        setMenuMessage(null);
         setItems(data.data.menuItems)
         setToken(data.data.token);
         return;
       }
-      navigate("/business/login");
+      setMenuMessage("No menu items found");
     })
     .catch((err) => {
       console.error(err);
@@ -23,8 +25,8 @@ function Menu({items, setItems, token, setToken}) {
     })
   }, [navigate]);
 
-  if (!items) {
-    return <></>
+  if (menuMessage) {
+    return <p>{menuMessage}</p>
   }
 
   return (
