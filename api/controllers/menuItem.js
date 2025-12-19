@@ -12,7 +12,7 @@ const create = async (req, res) => {
     const image = req.body.image;
     const ingredients = req.body.ingredients;
 
-
+    console.log(restaurantId);
 
     // validation for mandatory fields
     if (!foodName || !restaurantId || price === null || quantity === null) {

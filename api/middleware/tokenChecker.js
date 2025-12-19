@@ -19,6 +19,7 @@ function tokenChecker(req, res, next) {
 
     // Add the user_id from the payload to the Express req object.
     req.user_id = user_id;
+    console.log(user_id);
     next();
   } catch (err) {
     console.log(err);
