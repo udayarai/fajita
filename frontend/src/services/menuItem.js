@@ -1,10 +1,10 @@
 // docs: https://vitejs.dev/guide/env-and-mode.html
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-export async function createMenu(foodName, restaurantId, price, quantity, description, category, image, ingredients, token) {
+export async function createMenu(foodName, price, quantity, description, category, image, ingredients, token) {
     const payload = {
         foodName: foodName,
-        restaurantId: restaurantId,
+        // restaurantId: restaurantId,
         price: price,
         quantity: quantity,
         description: description,
@@ -33,19 +33,24 @@ export async function createMenu(foodName, restaurantId, price, quantity, descri
 }
 
 export async function getAllMenuItems(restaurantId, token) {
-    const requestOptions = {
-        method: "GET",
-        headers: {
-            "Authorization": `Bearer ${token}`
-        },
-    };
+  const requestOptions = {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  };
 
-    const response = await fetch(`${BACKEND_URL}/menuItem/${restaurantId}`, requestOptions);
+  const response = await fetch(
+    `${BACKEND_URL}/menuItem/${restaurantId}`,
+    requestOptions
+  );
 
-    if (response.status !== 200) {
-        throw new Error(`Failed to fetch menu items. Status code: ${response.status}`);
-    }
-    
-    const responseData = await response.json();
-    return responseData; //this is array of menu items
+  if (response.status !== 200) {
+    throw new Error(
+      `Failed to fetch menu items. Status code: ${response.status}`
+    );
+  }
+
+  const responseData = await response.json();
+  return responseData; //this is array of menu items
 }

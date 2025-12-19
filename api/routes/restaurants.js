@@ -8,5 +8,7 @@ router.post("/new", RestaurantController.create); //restaurant sign up
 router.patch("/updateinfo", tokenChecker, RestaurantController.updateRestaurantInfo);
 router.get("/menuitems", tokenChecker, RestaurantController.getRestaurantMenuItems);
 router.get("/orderhistory", tokenChecker, RestaurantController.getRestaurantOrderHistory);
+router.get("/info", tokenChecker, RestaurantController.getRestaurantInfo);
+router.get("/", RestaurantController.getRestaurants);
 
 module.exports = router;

@@ -8,8 +8,8 @@ const responseHandler = async (response) => {
     return {
       ok: false,
       status: response.status,
-      error: data.message ?? "An error has occurred" //?? means if data.message is null or undefined, it will use the string instead
-    }
+      error: data.message ?? "An error has occurred", //?? means if data.message is null or undefined, it will use the string instead
+    };
   }
 
   return {
@@ -18,13 +18,32 @@ const responseHandler = async (response) => {
   }
 }
 
-export const createRestaurant = async (companyName, email, password, confirmPassword, address) => {
+const getData = async (token, endpoint) => {
+    const requestOptions = {
+    method: "GET",
+    headers: {
+      "Authorization": `Bearer ${token}`,
+    }
+  };
+
+  const response = await fetch(`${BACKEND_URL}${endpoint}`, requestOptions);
+
+  return responseHandler(response);
+}
+
+export const createRestaurant = async (
+  companyName,
+  email,
+  password,
+  confirmPassword,
+  address
+) => {
   const payload = {
     companyName,
     email,
     password,
     confirmPassword,
-    address
+    address,
   };
 
   const requestOptions = {
@@ -35,15 +54,18 @@ export const createRestaurant = async (companyName, email, password, confirmPass
     body: JSON.stringify(payload),
   };
 
-  const response = await fetch(`${BACKEND_URL}/restaurants/new`, requestOptions);
-  
+  const response = await fetch(
+    `${BACKEND_URL}/restaurants/new`,
+    requestOptions
+  );
+
   return responseHandler(response);
-}
+};
 
 export const logInRestaurant = async (email, password) => {
   const payload = {
-    email, 
-    password
+    email,
+    password,
   };
 
   const requestOptions = {
@@ -54,54 +76,42 @@ export const logInRestaurant = async (email, password) => {
     body: JSON.stringify(payload),
   };
 
-  const response = await fetch(`${BACKEND_URL}/restaurants/login`, requestOptions);
-  console.log(response);
+  const response = await fetch(
+    `${BACKEND_URL}/restaurants/login`,
+    requestOptions
+  );
 
   return responseHandler(response);
-}
+};
 
 export const updateRestaurantInfo = async (token, updates) => {
   const payload = {
-    updates
-  }
+    updates,
+  };
   const requestOptions = {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(payload),
   };
 
-  const response = await fetch(`${BACKEND_URL}/restaurants/updateinfo`, requestOptions);
+  const response = await fetch(
+    `${BACKEND_URL}/restaurants/updateinfo`,
+    requestOptions
+  );
 
   return responseHandler(response);
-}
+};
 
-export const getRestaurantMenuItems = async (token) => {
-  const requestOptions = {
-    method: "GET",
-    headers: {
-      "Authorization": `Bearer ${token}`,
-    }
-  };
+export const getRestaurantInfo = (token) => getData(token, "/restaurants/info");
 
-  const response = await fetch(`${BACKEND_URL}/restaurants/menuitems`, requestOptions);
+export const getRestaurantOrderHistory = (token) => getData(token, "/restaurants/orderhistory");
 
+export const getRestaurantMenuItems = (token) => getData(token, "/restaurants/menuitems");
+
+export const getRestaurants = async () => {
+  const response = await fetch(`${BACKEND_URL}/restaurants`);
   return responseHandler(response);
 }
-
-export const getRestaurantOrderHistory = async (token) => {
-  const requestOptions = {
-    method: "GET",
-    headers: {
-      "Authorization": `Bearer ${token}`,
-    }
-  };
-
-  const response = await fetch(`${BACKEND_URL}/restaurants/orderhistory`, requestOptions);
-
-  return responseHandler(response);
-}
-
-
