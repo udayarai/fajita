@@ -9,6 +9,7 @@ import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
 import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 // docs: https://reactrouter.com/en/main/start/overview
 const router = createBrowserRouter([
@@ -26,24 +27,28 @@ const router = createBrowserRouter([
   },
   {
     path: "menuItem/:restaurantId",
-    element: <Menu />
+    element: (
+      <ProtectedRoute>
+        <Menu />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/business/login",
-    element: <BusinessLoginPage />
+    element: <BusinessLoginPage />,
   },
   {
     path: "/business/signup",
-    element: <BusinessSignupPage />
+    element: <BusinessSignupPage />,
   },
   {
     path: "/business/dashboard",
-    element: <BusinessDashboard />
+    element: <BusinessDashboard />,
   },
   {
     path: "/business/manage",
-    element: <BusinessMenuPage />
-  }
+    element: <BusinessMenuPage />,
+  },
 ]);
 
 function App() {
