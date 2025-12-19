@@ -9,33 +9,67 @@ import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
 import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
+import BusinessNavBar from "./components/Business/BusinessNavBar"
+import NavBar from "./components/NavBar";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 // docs: https://reactrouter.com/en/main/start/overview
+
+const BusinessNavigationBar = ({ children }) => {
+  return (
+    <>
+      <BusinessNavBar />
+      {children}
+    </>
+  );
+};
+
+const NavigationBar = ({ children }) => {
+  return (
+    <>
+      <NavBar />
+      {children}
+    </>
+  );
+};
+
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <HomePage />,
+    element: 
+      <NavigationBar>
+      <HomePage />
+      </NavigationBar>
   },
   {
     path: "/login",
-    element: <LoginPage />,
+    element: 
+      <NavigationBar>
+      <LoginPage />
+      </NavigationBar>
   },
   {
     path: "/signup",
-    element: <SignupPage />,
+    element: 
+      <NavigationBar>
+      <SignupPage />
+      </NavigationBar>
   },
-  {
-    path: "menuItem/:restaurantId",
+{
+   path: "menuItem/:restaurantId",
     element: (
       <ProtectedRoute>
-        <Menu />
+        <NavigationBar>
+          <Menu />
+        </NavigationBar>
       </ProtectedRoute>
     ),
   },
   {
     path: "/business/login",
-    element: <BusinessLoginPage />,
+      element: (
+        <BusinessLoginPage />
+      )
   },
   {
     path: "/business/signup",
@@ -43,12 +77,18 @@ const router = createBrowserRouter([
   },
   {
     path: "/business/dashboard",
-    element: <BusinessDashboard />,
+    element: 
+      <BusinessNavigationBar>
+       <BusinessDashboard />
+      </BusinessNavigationBar>
   },
   {
     path: "/business/manage",
-    element: <BusinessMenuPage />,
-  },
+    element: 
+      <BusinessNavigationBar>
+        <BusinessMenuPage />
+      </BusinessNavigationBar>
+  }
 ]);
 
 function App() {
