@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import MenuItemForm from "./BusinessMenuForm";
-import BusinessMenu from "../Resturant/BusinessMenu";
+import MenuItemForm from "./BusinessMenuForm"
+import BusinessMenu from "./BusinessMenu"
 
 export const BusinessDashboard = () => {
   const navigate = useNavigate();
