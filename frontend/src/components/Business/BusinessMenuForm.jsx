@@ -1,45 +1,25 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-
-export const BusinessMenuForm = ({setItems}) => {
+export const BusinessMenuForm = ({setItems, token}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
-  const [quantity, setQuantity] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
-  const [token, setToken] = useState(localStorage.getItem("token"));
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (token) {
-      localStorage.setItem("token", token);
-    } else {
-      localStorage.removeItem("token");
-      return navigate("/business/login");
-    }
-  }, [token, navigate]);
-
 
   async function handleSubmit(event) {
     event.preventDefault();
     try {
-      const menuItem = await createMenu(foodName, price, quantity, description, category, image, ingredients, token);
+      const menuItem = await createMenu(foodName, price, description, category, image, ingredients, token);
       setItems(prevItems => [...prevItems, menuItem]);
-      // if (!result.ok) {
-      //   return navigate("/business/login");
-      // }
-
-      // const newToken = result.data.token;
-      // setToken(newToken);
-
     } catch (err) {
       console.error(err);
-      return navigate("/business/signup");
+      return navigate("/business/login");
     }
   }
 
@@ -56,7 +36,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="foodName"
           type="text"
           value={foodName}
-          onChange={(e) => handleChange(e, "foodName")}
+          onChange={(e) => handleChange(e, setFoodName)}
         />
 
         <label htmlFor="price">Price:</label>
@@ -64,15 +44,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="price"
           type="number"
           value={price}
-          onChange={(e) => handleChange(e, "price")}
-        />
-
-        <label htmlFor="quantity">Quantity:</label>
-        <input
-          id="quantity"
-          type="number"
-          value={quantity}
-          onChange={(e) => handleChange(e, "quantity")}
+          onChange={(e) => handleChange(e, setPrice)}
         />
 
         <label htmlFor="description">Description:</label>
@@ -80,7 +52,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="description"
           type="text"
           value={description}
-          onChange={(e) => handleChange(e, "description")}
+          onChange={(e) => handleChange(e, setDescription)}
         />
 
         <label htmlFor="category">Category:</label>
@@ -88,7 +60,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="category"
           type="text"
           value={category}
-          onChange={(e) => handleChange(e, "category")}
+          onChange={(e) => handleChange(e, setCategory)}
         />
 
         <label htmlFor="image">Image URL:</label>
@@ -96,7 +68,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="image"
           type="url"
           value={image}
-          onChange={(e) => handleChange(e, "image")}
+          onChange={(e) => handleChange(e, setImage)}
         />
 
         <label htmlFor="ingredients">Ingredients:</label>
@@ -104,7 +76,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="ingredients"
           type="text"
           value={ingredients}
-          onChange={(e) => handleChange(e, "ingredients")}
+          onChange={(e) => handleChange(e, setIngredients)}
         />
 
         <input type="submit" value="Submit" />

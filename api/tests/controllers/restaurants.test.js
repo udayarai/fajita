@@ -334,7 +334,6 @@ describe("/restaurants", () => {
           foodName: "Bacon Double Cheese XL",
           restaurantId,
           price: 10.99,
-          quantity: 1,
         });
 
         await item1.save();
@@ -343,7 +342,6 @@ describe("/restaurants", () => {
           foodName: "Chicken Burger",
           restaurantId,
           price: 8.99,
-          quantity: 1,
         });
 
         await item2.save();
@@ -403,7 +401,6 @@ describe("/restaurants", () => {
           foodName: "Bacon Double Cheese XL",
           restaurantId,
           price: 10.99,
-          quantity: 1,
         });
 
         item1 = await item1.save();
@@ -412,7 +409,6 @@ describe("/restaurants", () => {
           foodName: "Chicken Burger",
           restaurantId,
           price: 8.99,
-          quantity: 1,
         });
 
         item2 = await item2.save();

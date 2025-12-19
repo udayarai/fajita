@@ -12,7 +12,7 @@ async function createToken(req, res) {
   } else if (customer.password !== password) {
     res.status(401).json({ message: "Password incorrect" });
   } else {
-    const token = generateToken(Customer.id);
+    const token = generateToken(customer._id);
     res.status(201).json({ token: token, message: "OK" });
   }
 }

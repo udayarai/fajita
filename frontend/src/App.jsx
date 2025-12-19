@@ -8,7 +8,7 @@ import { BusinessLoginPage } from "./pages/Business/BusinessLoginPage";
 import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
-import { BusinessAccountPage } from "./pages/Business/BusinessAccountPage";
+import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
 import BusinessNavBar from "./components/Business/BusinessNavBar"
 import NavBar from "./components/NavBar";
 
@@ -81,7 +81,7 @@ const router = createBrowserRouter([
     path: "/business/manage",
     element: 
       <BusinessNavigationBar>
-        <BusinessAccountPage />
+        <BusinessMenuPage />
       </BusinessNavigationBar>
   }
 ]);
