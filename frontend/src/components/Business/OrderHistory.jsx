@@ -23,6 +23,13 @@ export const OrderHistory = ({token, setToken}) => {
     fetchOrderHistory();
   }, []);
 
+  const formatDateTimeString = (dateTimeString) => { //expecting the format: 2025-12-18T17:18:36.396Z
+    const [date, time] = dateTimeString.split("T");
+    const [year, month, day] = date.split("-");
+    const [hour, minutes] = time.split(":");
+    return `${day}/${month}/${year} at ${hour}:${minutes}`;
+  }
+
   return (
     <div>
       <h3>Order History</h3>
@@ -31,7 +38,7 @@ export const OrderHistory = ({token, setToken}) => {
       :
       orderHistory && orderHistory.map(order => {
         return (<div key={order._id}>
-          <h4>{order.createdAt.split("T")[0]}</h4>
+          <p>{formatDateTimeString(order.createdAt)}</p>
           <p>Total Price: {order.total}</p>
           <h4>Items:</h4>
           {order.itemsOrdered.map((orderItem) => {
