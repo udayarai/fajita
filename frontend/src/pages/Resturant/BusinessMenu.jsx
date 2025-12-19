@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getRestaurantMenuItems } from "../../services/restaurants";
 import { useNavigate } from "react-router-dom";
-// import MenuItem from "../../components/MenuItem";
+import BusinessMenuItem from "../../components/BusinessMenuItem";
 
 
 function Menu({items, setItems}) {
@@ -18,7 +18,9 @@ function Menu({items, setItems}) {
     if (loggedIn) {
       getRestaurantMenuItems(token)
       .then((data) => {
-        setItems(data.data.menuItems)
+        if (data.ok) {
+          setItems(data.data.menuItems)
+        }
       })
       .catch((err) => {
         console.error(err);
@@ -27,10 +29,13 @@ function Menu({items, setItems}) {
     }
   }, [navigate]);
 
+    if (!items) {
+      return <></>
+    }
   return (
     <div>
     {items.map((item) => (
-        <p key={item._id}>{item.foodName}</p>
+      <BusinessMenuItem key={item._id} item={item}/> 
       ))}
     </div>
   );
