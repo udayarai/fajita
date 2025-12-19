@@ -7,7 +7,10 @@ import MenuItem from "../../components/MenuItem";
 function Menu() {
     const navigate = useNavigate();
     const [items, setItems] = useState([]);
-    const [order, setOrder] = useState([]);
+    const [order, setOrder] = useState(() => {
+        const saved = localStorage.getItem("order"); //get order from local storage if there is one
+        return saved ? JSON.parse(saved) : []
+    });
     const { restaurantId } = useParams();      //get the restaurantId parameter from restaurant page when it forwards to menu
 
 
@@ -57,7 +60,16 @@ function Menu() {
 
     return (
         <div>
-            <button onClick={handlePlaceOrder}>Place order</button>
+            {/* <button onClick={handlePlaceOrder}>Place order</button> */}
+            <button
+                onClick={() =>
+                    navigate("/menuItem/order-summary", {
+                        state: { order, restaurantId } //passing data from one route to another
+                    })
+                }
+            >
+                Review Order
+            </button>
             <div>
                 {items.map((item) => (
                     <MenuItem

@@ -8,6 +8,7 @@ import { BusinessLoginPage } from "./pages/Business/BusinessLoginPage";
 import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
+import Order from "./pages/Resturant/Order";
 import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import BusinessNavBar from "./components/Business/BusinessNavBar";
@@ -36,21 +37,21 @@ const NavigationBar = ({ children }) => {
 const router = createBrowserRouter([
   {
     path: "/",
-    element: 
+    element:
       <NavigationBar>
         <HomePage />
       </NavigationBar>
   },
   {
     path: "/login",
-    element: 
+    element:
       <NavigationBar>
         <LoginPage />
       </NavigationBar>
   },
   {
     path: "/signup",
-    element: 
+    element:
       <NavigationBar>
         <SignupPage />
       </NavigationBar>
@@ -68,10 +69,10 @@ const router = createBrowserRouter([
   {
     path: "/business/login",
     element: <BusinessLoginPage />,
-   },
+  },
   {
     path: "/business/signup",
-    element:  <BusinessSignupPage />,
+    element: <BusinessSignupPage />,
   },
   {
     path: "/business",
@@ -82,6 +83,10 @@ const router = createBrowserRouter([
         </BusinessNavigationBar>
       </ProtectedRoute>
     ),
+  },
+  {
+    path: "/menuItem/order-summary",
+    element: <Order />
   },
   {
     path: "/business/manage",
