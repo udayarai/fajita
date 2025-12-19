@@ -26,7 +26,6 @@ export function SignupPage() {
   });
   const location = useLocation();
   const from = location.state?.from?.pathname || '/'
-  console.log(location)
 
   useEffect(() => {
     const hasMinLength = password.length >= 8;
