@@ -85,16 +85,20 @@ export const logInRestaurant = async (email, password) => {
 };
 
 export const updateRestaurantInfo = async (token, updates) => {
-  const payload = {
-    updates,
-  };
+  // const payload = {
+  //   updates,
+  // };
+
+  console.log("=======updateRestaurantInfo=====")
+  console.log(updates)
+  
   const requestOptions = {
-    method: "POST",
+    method: "PATCH",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(updates),
   };
 
   const response = await fetch(
