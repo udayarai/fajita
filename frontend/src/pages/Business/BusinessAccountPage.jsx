@@ -18,7 +18,7 @@ export const BusinessAccountPage = () => {
 
   return (
     <>
-    <div style={{ display: "flex", alignItems: "flex-start", padding: "100px", gap: "150px"  }}>
+    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh", gap: "150px"  }}>
         <BusinessMenuForm items={items} setItems={setItems}/>
         <BusinessMenu items={items} setItems={setItems}/>
     </div>
