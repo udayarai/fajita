@@ -56,7 +56,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="foodName"
           type="text"
           value={foodName}
-          onChange={(e) => handleChange(e, "foodName")}
+          onChange={(e) => handleChange(e, setFoodName)}
         />
 
         <label htmlFor="price">Price:</label>
@@ -64,7 +64,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="price"
           type="number"
           value={price}
-          onChange={(e) => handleChange(e, "price")}
+          onChange={(e) => handleChange(e, setPrice)}
         />
 
         <label htmlFor="quantity">Quantity:</label>
@@ -72,7 +72,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="quantity"
           type="number"
           value={quantity}
-          onChange={(e) => handleChange(e, "quantity")}
+          onChange={(e) => handleChange(e, setQuantity)}
         />
 
         <label htmlFor="description">Description:</label>
@@ -80,7 +80,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="description"
           type="text"
           value={description}
-          onChange={(e) => handleChange(e, "description")}
+          onChange={(e) => handleChange(e, setDescription)}
         />
 
         <label htmlFor="category">Category:</label>
@@ -88,7 +88,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="category"
           type="text"
           value={category}
-          onChange={(e) => handleChange(e, "category")}
+          onChange={(e) => handleChange(e, setCategory)}
         />
 
         <label htmlFor="image">Image URL:</label>
@@ -96,7 +96,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="image"
           type="url"
           value={image}
-          onChange={(e) => handleChange(e, "image")}
+          onChange={(e) => handleChange(e, setImage)}
         />
 
         <label htmlFor="ingredients">Ingredients:</label>
@@ -104,7 +104,7 @@ export const BusinessMenuForm = ({setItems}) => {
           id="ingredients"
           type="text"
           value={ingredients}
-          onChange={(e) => handleChange(e, "ingredients")}
+          onChange={(e) => handleChange(e, setIngredients)}
         />
 
         <input type="submit" value="Submit" />
