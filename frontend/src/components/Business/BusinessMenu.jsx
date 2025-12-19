@@ -17,7 +17,15 @@ function Menu({items, setItems, token, setToken, setMenuMessage, menuMessage}) {
         setToken(data.data.token);
         return;
       }
-      setMenuMessage("No menu items found");
+
+      if (data.status === 404) { //404 is okay, we don't need to redirect cause it just means they have no menu items yet
+        setMenuMessage("No menu items found");
+        return;
+      }
+
+      //if we've reached here it means fetching items has returned a bad response that is not 404
+      navigate("/business/login");
+
     })
     .catch((err) => {
       console.error(err);
