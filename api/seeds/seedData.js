@@ -185,8 +185,8 @@ const seed = async () => {
       {
         _id: aliceOrderId1,
         itemsOrdered: [
-          { itemId: menuItem1Id, quantity: 1 },
-          { itemId: menuItem2Id, quantity: 1 },
+          { item: menuItem1Id, quantity: 1 },
+          { item: menuItem2Id, quantity: 1 },
         ],
         total: 11, //price = menuItem1 + menuItem2
         restaurantId: restaurant1Id,
@@ -196,8 +196,8 @@ const seed = async () => {
       {
         _id: aliceOrderId2,
         itemsOrdered: [
-          { itemId: menuItem3Id, quantity: 2 },
-          { itemId: menuItem6Id, quantity: 1 },
+          { item: menuItem3Id, quantity: 2 },
+          { item: menuItem6Id, quantity: 1 },
         ],
         total: 20, // price = menuItem3*2 + menuItem6
         restaurantId: restaurant1Id, // or restaurant2Id depending on menu items
