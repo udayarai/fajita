@@ -25,7 +25,7 @@ function Menu({items, setItems, token, setToken}) {
     })
   }, [navigate]);
 
-  if (menuMessage) {
+  if (menuMessage || !items) {
     return <p>{menuMessage}</p>
   }
 
