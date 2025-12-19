@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import eye from "../assets/eye.png";
 import hidden from "../assets/hidden.png";
 import { signup } from "../../services/authentication";
@@ -24,6 +24,9 @@ export function SignupPage() {
     hasSpecialChar: false,
     passwordMatch: false
   });
+  const location = useLocation();
+  const from = location.state?.from?.pathname || '/'
+  console.log(location)
 
   useEffect(() => {
     const hasMinLength = password.length >= 8;
@@ -78,7 +81,7 @@ export function SignupPage() {
 
       const token = body.token;
       localStorage.setItem("token", token);
-      navigate("/");
+      navigate(from, {replace: true});
     }
   }
 
