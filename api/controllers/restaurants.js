@@ -216,8 +216,8 @@ const RestaurantsController = {
   updateRestaurantInfo,
   getRestaurantOrderHistory,
   getRestaurantMenuItems,
-  getRestaurantInfo
-  getRestaurants,
+  getRestaurantInfo,
+  getRestaurants
 };
 
 module.exports = RestaurantsController;
