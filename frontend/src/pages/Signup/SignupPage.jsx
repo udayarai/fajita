@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import eye from "../assets/eye.png";
 import hidden from "../assets/hidden.png";
-import { signup, login } from "../../services/authentication";
+import { signup } from "../../services/authentication";
 import { isValid } from "../../services/validation";
 import "./SignupPage.css";
 
@@ -24,6 +24,8 @@ export function SignupPage() {
     hasSpecialChar: false,
     passwordMatch: false
   });
+  const location = useLocation();
+  const from = location.state?.from?.pathname || '/'
 
   useEffect(() => {
     const hasMinLength = password.length >= 8;
@@ -76,9 +78,9 @@ export function SignupPage() {
         return;
       }
 
-      const token = await login(email, password);
+      const token = body.token;
       localStorage.setItem("token", token);
-      navigate("/posts");
+      navigate(from, {replace: true});
     }
   }
 
@@ -94,14 +96,6 @@ export function SignupPage() {
   function handleEmailChange(event) {
     setEmail(event.target.value);
   }
-
-  // function handlePasswordChange(event) {
-  //   setPassword(event.target.value);
-  // }
-
-  // function handleConfirmPassword(event){
-  //   setConfirmPassword(event.target.value)
-  // }
   
 
   return (

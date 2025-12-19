@@ -40,7 +40,6 @@ describe("/menuItems", () => {
                 .send({
                     foodName: "Pizza",
                     price: 9.99,
-                    quantity: 10,
                     description: "Delicious cheese pizza",
                     category: "Main Course",
                     image: "image_url",
@@ -58,7 +57,6 @@ describe("/menuItems", () => {
                 .send({
                     foodName: "Pizza",
                     price: 9.99,
-                    quantity: 10,
                     description: "Delicious cheese pizza",
                     category: "Main Course",
                     image: "image_url",
@@ -67,7 +65,6 @@ describe("/menuItems", () => {
 
             expect(response.body.menuItem.foodName).toBe("Pizza");
             expect(response.body.menuItem.price).toBe(9.99);
-            expect(response.body.menuItem.quantity).toBe(10);
             expect(response.body.menuItem.description).toBe("Delicious cheese pizza");
             expect(response.body.menuItem.category).toBe("Main Course");
             expect(response.body.menuItem.image).toBe("image_url");
@@ -83,7 +80,6 @@ describe("/menuItems", () => {
                 .send({
                     // foodName is missing
                     price: 9.99,
-                    quantity: 10,
                 });
             expect(response.statusCode).toBe(400);
         });
@@ -95,7 +91,6 @@ describe("/menuItems", () => {
                 .send({
                     // foodName is missing
                     price: 9.99,
-                    quantity: 10,
                 });
 
             const menuItems = await MenuItem.find();
@@ -111,13 +106,11 @@ describe("/menuItems", () => {
                 foodName: "Burger",
                 restaurantId: restaurantId,
                 price: 5.99,
-                quantity: 20,
             });
             const menuItem2 = new MenuItem({
                 foodName: "Fries",
                 restaurantId: restaurantId,
                 price: 2.99,
-                quantity: 30,
             });
             await menuItem1.save();
             await menuItem2.save();

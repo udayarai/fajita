@@ -8,9 +8,10 @@ import { BusinessLoginPage } from "./pages/Business/BusinessLoginPage";
 import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
-import { BusinessAccountPage } from "./pages/Business/BusinessAccountPage";
+import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
 import BusinessNavBar from "./components/Business/BusinessNavBar"
 import NavBar from "./components/NavBar";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 // docs: https://reactrouter.com/en/main/start/overview
 
@@ -54,21 +55,25 @@ const router = createBrowserRouter([
       <SignupPage />
       </NavigationBar>
   },
-  {
-    path: "menuItem/:restaurantId",
-    element: 
-      <NavigationBar>
-      <Menu />
-      </NavigationBar>
+{
+   path: "menuItem/:restaurantId",
+    element: (
+      <ProtectedRoute>
+        <NavigationBar>
+          <Menu />
+        </NavigationBar>
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/business/login",
-    element:
-     <BusinessLoginPage />
+      element: (
+        <BusinessLoginPage />
+      )
   },
   {
     path: "/business/signup",
-    element: <BusinessSignupPage />
+    element: <BusinessSignupPage />,
   },
   {
     path: "/business/dashboard",
@@ -81,7 +86,7 @@ const router = createBrowserRouter([
     path: "/business/manage",
     element: 
       <BusinessNavigationBar>
-        <BusinessAccountPage />
+        <BusinessMenuPage />
       </BusinessNavigationBar>
   }
 ]);

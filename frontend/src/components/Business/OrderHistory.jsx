@@ -39,7 +39,7 @@ export const OrderHistory = ({token, setToken}) => {
       orderHistory && orderHistory.map(order => {
         return (<div key={order._id}>
           <p>{formatDateTimeString(order.createdAt)}</p>
-          <p>Total Price: {order.total}</p>
+          <p>Total Price: £{order.total}</p>
           <h4>Items:</h4>
           {order.itemsOrdered.map((orderItem) => {
             return (

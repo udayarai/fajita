@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { login } from "../../services/authentication";
 import eye from "../assets/eye.png";
 import hidden from "../assets/hidden.png";
-import "./LoginPage.css"
+import "./LoginPage.css";
 
 export function LoginPage() {
   const [email, setEmail] = useState("");
@@ -13,12 +13,12 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = location.state?.from?.pathname || '/'
+  const from = location.state?.from?.pathname || "/";
 
   async function handleSubmit(event) {
     event.preventDefault();
 
-    if (email.trim() === '' || password.trim() === '') {
+    if (email.trim() === "" || password.trim() === "") {
       setErrorMessage("All fields must be filled");
     } else {
       const response = await login(email, password);
@@ -32,7 +32,7 @@ export function LoginPage() {
       const token = body.token;
       localStorage.setItem("token", token);
       // need page route for after login
-      navigate(from, {replace: true});
+      navigate(from, { replace: true });
     }
   }
 
@@ -46,8 +46,8 @@ export function LoginPage() {
       <div className="loginContainer">
         <h3 className="loginTitle">Log in</h3>
         <form onSubmit={handleSubmit}>
-
-          <input className="loginInput"
+          <input
+            className="loginInput"
             id="email"
             type="text"
             value={email}
@@ -57,7 +57,8 @@ export function LoginPage() {
           />
 
           <div className="psw-input-container">
-            <input className="loginInput"
+            <input
+              className="loginInput"
               id="password"
               type={showPassword ? "text" : "password"}
               onChange={(e) => setPassword(e.target.value)}
@@ -68,23 +69,34 @@ export function LoginPage() {
               type="button"
               className="toggle-password"
               onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-label={showPassword ? "Hide password" : "Show password"}
             >
-              <img 
-                src={showPassword ? eye : hidden} 
-                alt={showPassword ? 'Hide password' : 'Show password'}
-                style={{ width: '15px', height: '15px' }} 
+              <img
+                src={showPassword ? eye : hidden}
+                alt={showPassword ? "Hide password" : "Show password"}
+                style={{ width: "15px", height: "15px" }}
               />
             </button>
           </div>
 
-          <input className="loginButton" role="submit-button" id="submit" type="submit" value="Submit" />
+          <input
+            className="loginButton"
+            role="submit-button"
+            id="submit"
+            type="submit"
+            value="Submit"
+          />
         </form>
 
         <div className="signUpContainer">
-          <span className="signUpLink">Need an account? <a href="/signup">Sign up</a></span>
+          <span className="signUpLink">
+            Need an account?{" "}
+            <Link to="/signup" state={{ from: location.state?.from }}>
+              Sign up
+            </Link>
+          </span>
         </div>
-      {errorMessage && <p style={{color: "red"}}>{errorMessage}</p>}
+        {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
       </div>
     </>
   );
