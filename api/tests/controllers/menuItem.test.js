@@ -35,7 +35,10 @@ describe("/menuItems", () => {
                     image: "image_url",
                     ingredients: [{ingredientName: "cheese"}, {ingredientName: "tomato sauce"}, {ingredientName: "dough"}]
                 });
+
+            console.log(response.body.message);
             expect(response.statusCode).toBe(201);
+            
         });
 
         test("POST, a menu item is created", async () => {

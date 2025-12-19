@@ -55,7 +55,7 @@ export function SignupPage() {
     }
 
     if (!isValid(password)) {
-      setErrorMessage("Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: ! @ # $ % ^ & * ( ) _ +");
+      setErrorMessage("Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+");
       return false;
     }
 

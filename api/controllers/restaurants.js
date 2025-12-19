@@ -32,7 +32,7 @@ const create = async (req, res) => {
   if (!isValid(password)) {
     return res.status(401).json({
       message:
-        "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?",
+        "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+",
     });
   }
 
@@ -121,7 +121,7 @@ const updateRestaurantInfo = async (req, res) => {
   if (isUpdatingPassword(updates) && !isValid(updates.password)) {
     return res.status(400).json({
       message:
-        "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?",
+        "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+",
     });
   }
 
@@ -216,7 +216,7 @@ const RestaurantsController = {
   updateRestaurantInfo,
   getRestaurantOrderHistory,
   getRestaurantMenuItems,
-  getRestaurantInfo
+  getRestaurantInfo,
   getRestaurants,
 };
 
