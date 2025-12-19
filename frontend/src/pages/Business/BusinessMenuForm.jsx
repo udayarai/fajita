@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { createMenu } from "../../services/menuItem";
+import "./BusinessMenuForm.css";
 
-export const MenuItemForm = ({setItems}) => {
+
+export const BusinessMenuForm = ({setItems}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [quantity, setQuantity] = useState("");
@@ -46,63 +48,69 @@ export const MenuItemForm = ({setItems}) => {
   }
 
   return (
-    <>
-      <h2>Manage Menu</h2>
+    <div className="menu-form-container">
+      <h2>Add Menu Item</h2>
       <form onSubmit={handleSubmit}>
         <label htmlFor="foodName">Food Name:</label>
         <input
           id="foodName"
           type="text"
           value={foodName}
-          onChange={(event) => handleChange(event, setFoodName)}
+          onChange={(e) => handleChange(e, "foodName")}
         />
+
         <label htmlFor="price">Price:</label>
         <input
           id="price"
           type="number"
           value={price}
-          onChange={(event) => handleChange(event, setPrice)}
+          onChange={(e) => handleChange(e, "price")}
         />
+
         <label htmlFor="quantity">Quantity:</label>
         <input
-          min="1"
           id="quantity"
           type="number"
           value={quantity}
-          onChange={(event) => handleChange(event, setQuantity)}
+          onChange={(e) => handleChange(e, "quantity")}
         />
-        <label htmlFor="quantity">Description:</label>
+
+        <label htmlFor="description">Description:</label>
         <input
           id="description"
           type="text"
           value={description}
-          onChange={(event) => handleChange(event, setDescription)}
+          onChange={(e) => handleChange(e, "description")}
         />
-        <label htmlFor="quantity">Category:</label>
+
+        <label htmlFor="category">Category:</label>
         <input
           id="category"
           type="text"
           value={category}
-          onChange={(event) => handleChange(event, setCategory)}
+          onChange={(e) => handleChange(e, "category")}
         />
-        <label htmlFor="quantity">Image:</label>
+
+        <label htmlFor="image">Image URL:</label>
         <input
           id="image"
           type="url"
           value={image}
-          onChange={(event) => handleChange(event, setImage)}
+          onChange={(e) => handleChange(e, "image")}
         />
-        <label htmlFor="quantity">Ingredients:</label>
+
+        <label htmlFor="ingredients">Ingredients:</label>
         <input
           id="ingredients"
           type="text"
           value={ingredients}
-          onChange={(event) => handleChange(event, setIngredients)}
+          onChange={(e) => handleChange(e, "ingredients")}
         />
-        <input role="submit-button" id="submit" type="submit" value="Submit" />
+
+        <input type="submit" value="Submit" />
       </form>
-    </>
+    </div>
   );
 }
 
-export default MenuItemForm;
+export default BusinessMenuForm;

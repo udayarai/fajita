@@ -15,7 +15,7 @@ const menuItemSchema = new mongoose.Schema({
 });
 
 //this ensures that each restaurant cannot have two menu items with the same name
-menuItemSchema.index({ restaurantId: 1, foodName: 1 }, { unique: true });
+// menuItemSchema.index({ restaurantId: 1, foodName: 1 }, { unique: true });
 
 const menuItem = mongoose.model("MenuItem", menuItemSchema);
 

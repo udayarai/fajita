@@ -3,6 +3,7 @@ const { generateToken } = require("../lib/token");
 const isValid = require("../utilities/isValid");
 const Order = require("../models/order");
 const menuItem = require("../models/menuItem");
+const mongoose = require("mongoose");
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
@@ -85,8 +86,8 @@ const logIn = async (req, res) => {
   }
 
   const token = generateToken(restaurant._id);
-  res.status(201).json({ message: "Logged in successfully", token });
-};
+  return res.status(201).json({ message: "Logged in successfully", token });
+}
 
 //checking if they've tried to update a field that doesn't exist
 const hasValidFields = (updates, validFields) =>
@@ -132,7 +133,26 @@ const updateRestaurantInfo = async (req, res) => {
   }
 
   const token = generateToken(restaurantId);
-  res.status(201).json({ message: "Restaurant successfully updated", token });
+  return res.status(201).json({ message: "Restaurant successfully updated", token });
+};
+
+const getRestaurantInfo = async (req, res) => {
+  const restaurantId = req.user_id;
+  let restaurant;
+
+  try {
+    restaurant = await Restaurant.findById(restaurantId, "companyName email address rating labels");
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({message: "Something went wrong"});
+  }
+  
+  if (!restaurant) { //don't think it's even possible for this to occur but just incase
+    return res.status(404).json({message: "Your restaurant details could not be found"});
+  }
+
+  const token = generateToken(restaurantId);
+  return res.status(200).json({restaurant, token});
 };
 
 const getRestaurantOrderHistory = async (req, res) => {
@@ -140,7 +160,8 @@ const getRestaurantOrderHistory = async (req, res) => {
   let orders;
 
   try {
-    orders = await Order.find({ restaurantId });
+    orders = await Order.find({restaurantId}).populate("itemsOrdered.item", "-__v");
+    
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
@@ -151,7 +172,7 @@ const getRestaurantOrderHistory = async (req, res) => {
   }
 
   const token = generateToken(restaurantId);
-  res.status(200).json({ orders, token });
+  return res.status(200).json({ orders, token });
 };
 
 const getRestaurantMenuItems = async (req, res) => {
@@ -170,7 +191,7 @@ const getRestaurantMenuItems = async (req, res) => {
   }
 
   const token = generateToken(restaurantId);
-  res.status(200).json({ menuItems, token });
+  return res.status(200).json({ menuItems, token });
 };
 
 const getRestaurants = async (req, res) => {
@@ -195,7 +216,8 @@ const RestaurantsController = {
   updateRestaurantInfo,
   getRestaurantOrderHistory,
   getRestaurantMenuItems,
-  getRestaurants,
+  getRestaurantInfo,
+  getRestaurants
 };
 
 module.exports = RestaurantsController;
