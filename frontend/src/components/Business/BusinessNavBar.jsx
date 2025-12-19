@@ -4,7 +4,7 @@ const BusinessNavBar = () => {
     return (
         <header>
             <NavLink
-                to="/business/dashboard"
+                to="/business"
                 className={({ isActive, isPending }) =>
                     isPending ? "pending nav-item nav-link" : isActive ? "active nav-item nav-link" : "nav-item nav-link"
             }>
