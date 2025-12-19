@@ -62,7 +62,6 @@ const router = createBrowserRouter([
         <NavigationBar>
           <Menu />
         </NavigationBar>
-        <Menu />
       </ProtectedRoute>
     ),
   },
