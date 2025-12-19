@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getRestaurantMenuItems } from "../../services/restaurants";
 import { useNavigate } from "react-router-dom";
 import BusinessMenuItem from "./BusinessMenuItem";
 
 
-function Menu({items, setItems, token, setToken}) {
+function Menu({items, setItems, token, setToken, setMenuMessage, menuMessage}) {
   const navigate = useNavigate();
-  const [menuMessage, setMenuMessage] = useState(null);
+  
   
   useEffect(() => {
     getRestaurantMenuItems(token)
