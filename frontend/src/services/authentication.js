@@ -18,14 +18,7 @@ export async function login(email, password) {
   const response = await fetch(`${BACKEND_URL}/tokens`, requestOptions);
 
   // docs: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201
-  if (response.status === 201) {
-    let data = await response.json();
-    return data.token;
-  } else {
-    throw new Error(
-      `Received status ${response.status} when logging in. Expected 201`
-    );
-  }
+  return response;
 }
 
 export async function signup(
@@ -51,14 +44,8 @@ export async function signup(
     body: JSON.stringify(payload),
   };
 
-  let response = await fetch(`${BACKEND_URL}/customers`, requestOptions);
+  const response = await fetch(`${BACKEND_URL}/customers`, requestOptions);
 
   // docs: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201
-  if (response.status === 201) {
-    return;
-  } else {
-    throw new Error(
-      `Received status ${response.status} when signing up. Expected 201`
-    );
-  }
+  return response;
 }

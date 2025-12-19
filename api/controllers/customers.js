@@ -30,15 +30,17 @@ async function create(req, res) {
       return res.status(409).json({ message: "Email already exists" });
     }
 
-    const customer = new Customer({
+    let customer = new Customer({
       firstName,
       lastName,
       email,
       password,
       confirmPassword,
     });
-    await customer.save();
-    return res.status(201).json({ message: "OK" });
+    customer = await customer.save();
+    const customerId = customer._id;
+    const token = generateToken(customerId);
+    return res.status(201).json({ message: "OK", token:token });
   } catch (err) {
     console.log(err);
     return res.status(400).json({ message: "Something went wrong" });
