@@ -19,7 +19,7 @@ const BusinessNavBar = () => {
             </NavLink>
             <NavLink 
                  to="/business/login"
-                onClick={() => localStorage.removeItem("token")}
+                onClick={() => localStorage.removeItem("businessToken")}
                 className="nav-item nav-link">
                 Log Out
             </NavLink>

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-export const BusinessMenuForm = ({setItems, token}) => {
+export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
@@ -16,7 +16,9 @@ export const BusinessMenuForm = ({setItems, token}) => {
     event.preventDefault();
     try {
       const menuItem = await createMenu(foodName, price, description, category, image, ingredients, token);
+      console.log(menuItem);
       setItems(prevItems => [...prevItems, menuItem]);
+      setMenuMessage(null);
     } catch (err) {
       console.error(err);
       return navigate("/business/login");

@@ -9,9 +9,9 @@ import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
 import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
-import BusinessNavBar from "./components/Business/BusinessNavBar"
-import NavBar from "./components/NavBar";
 import ProtectedRoute from "./components/ProtectedRoute";
+import BusinessNavBar from "./components/Business/BusinessNavBar";
+import NavBar from "./components/NavBar";
 
 // docs: https://reactrouter.com/en/main/start/overview
 
@@ -55,40 +55,45 @@ const router = createBrowserRouter([
       <SignupPage />
       </NavigationBar>
   },
-{
-   path: "menuItem/:restaurantId",
+  {
+    path: "menuItem/:restaurantId",
     element: (
       <ProtectedRoute>
         <NavigationBar>
           <Menu />
         </NavigationBar>
+        <Menu />
       </ProtectedRoute>
     ),
   },
   {
     path: "/business/login",
-      element: (
-        <BusinessLoginPage />
-      )
-  },
+    element: <BusinessLoginPage />,
+   },
   {
     path: "/business/signup",
-    element: <BusinessSignupPage />,
+    element:  <BusinessSignupPage />,
   },
   {
     path: "/business/dashboard",
-    element: 
-      <BusinessNavigationBar>
-       <BusinessDashboard />
-      </BusinessNavigationBar>
+    element: (
+      <ProtectedRoute tokenName="businessToken">
+        <BusinessNavigationBar>
+          <BusinessDashboard />
+        </BusinessNavigationBar>
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/business/manage",
-    element: 
-      <BusinessNavigationBar>
-        <BusinessMenuPage />
-      </BusinessNavigationBar>
-  }
+        element: (
+      <ProtectedRoute tokenName="businessToken">
+        <BusinessNavigationBar>
+          <BusinessMenuPage />
+        </BusinessNavigationBar>
+      </ProtectedRoute>
+    ),
+  },
 ]);
 
 function App() {

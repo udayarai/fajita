@@ -7,6 +7,7 @@ export const BusinessMenuPage = () => {
   const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const [token, setToken] = useState(localStorage.getItem("businessToken"));
+  const [menuMessage, setMenuMessage] = useState(null);
 
   useEffect(() => {
     if (token) {
@@ -20,8 +21,8 @@ export const BusinessMenuPage = () => {
   return (
     <>
     <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh", gap: "150px"  }}>
-      <BusinessMenuForm setItems={setItems} token={token}/>
-      <BusinessMenu items={items} setItems={setItems} token={token} setToken={setToken}/>
+      <BusinessMenuForm setItems={setItems} token={token} setMenuMessage={setMenuMessage}/>
+      <BusinessMenu items={items} setItems={setItems} token={token} setToken={setToken} menuMessage={menuMessage} setMenuMessage={setMenuMessage}/>
     </div>
     </>
   )
