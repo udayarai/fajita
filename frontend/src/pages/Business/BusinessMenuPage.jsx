@@ -6,13 +6,13 @@ import BusinessMenu from "../../components/Business/BusinessMenu";
 export const BusinessMenuPage = () => {
   const navigate = useNavigate();
   const [items, setItems] = useState([]);
-  const [token, setToken] = useState(localStorage.getItem("token"));
+  const [token, setToken] = useState(localStorage.getItem("businessToken"));
 
   useEffect(() => {
     if (token) {
-      localStorage.setItem("token", token);
+      localStorage.setItem("businessToken", token);
     } else {
-      localStorage.removeItem("token");
+      localStorage.removeItem("businessToken");
       return navigate("/business/login");
     }
   }, [token, navigate]);
