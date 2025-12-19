@@ -29,11 +29,7 @@ export const BusinessDashboard = () => {
       <h2>This is the Business Dashboard</h2>
       <RestaurantInfo token={token} setToken={setToken}/>
       <OrderHistory token={token} setToken={setToken}/>
-
-       {/* those two will be moved into their own page, and then a button will be added to this dashboard, to go to that page
-       so make sure to remove the items, setItems useState from this page and move it to that new menu editor page when it exists */}
-      <MenuItemForm items={items} setItems={setItems}/>
-      <BusinessMenu items={items} setItems={setItems}/>
+      <Link to="/business/manage"><button>Manage Menu</button></Link>
     </>
   )
 };
