@@ -67,7 +67,7 @@ const seed = async () => {
         description: "Burger with cheese, lettuce, sauce, and special patty",
         category: "burger",
         image:
-          "https://en.wikipedia.org/wiki/Cheeseburger#/media/File:Cheeseburger.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cheeseburger.jpg/1280px-Cheeseburger.jpg",
         ingredients: ["onion", "cheese", "sauce"],
       },
       {
@@ -79,7 +79,7 @@ const seed = async () => {
         description: "Crispy chicken patty with lettuce and mayo",
         category: "chicken",
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/0/0b/McChicken_sandwich.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/1/1c/McD-McChicken.jpg",
         ingredients: ["chicken patty", "lettuce", "mayo", "bun"],
       },
       {
@@ -92,7 +92,7 @@ const seed = async () => {
           "Double beef patties, lettuce, cheese, pickles, special sauce",
         category: "burger",
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/2/2d/Big_Mac_hamburger.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/9/9a/Big_Mac_hamburger.jpg",
         ingredients: [
           "beef patties",
           "lettuce",
@@ -111,7 +111,7 @@ const seed = async () => {
           "Flame-grilled beef patty with lettuce, tomato, mayo, and ketchup",
         category: "burger",
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/6/65/Whopper_hamburger.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/b/b8/WHOPPER_with_Cheese%2C_at_Burger_King_%282014.05.04%29.jpg",
         ingredients: ["beef patty", "lettuce", "tomato", "mayo", "ketchup"],
       },
       {
@@ -123,7 +123,7 @@ const seed = async () => {
         description: "Double whopper burger",
         category: "burger",
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/e/e1/whopper.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/BurgerKing_Double_Whopper.jpg/640px-BurgerKing_Double_Whopper.jpg",
         ingredients: ["beef patty", "lettuce", "tomato", "ketchup"],
       },
       {
@@ -136,7 +136,7 @@ const seed = async () => {
           "Plant-based patty with lettuce, tomato, and special sauce",
         category: "burger",
         image:
-          "https://upload.wikimedia.org/wikipedia/commons/7/71/Veggie_Burger.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Impossible_Whopper_1.jpg/640px-Impossible_Whopper_1.jpg",
         ingredients: [
           "veggie patty",
           "lettuce",
@@ -185,8 +185,8 @@ const seed = async () => {
       {
         _id: aliceOrderId1,
         itemsOrdered: [
-          { itemId: menuItem1Id, quantity: 1 },
-          { itemId: menuItem2Id, quantity: 1 },
+          { item: menuItem1Id, quantity: 1 },
+          { item: menuItem2Id, quantity: 1 },
         ],
         total: 11, //price = menuItem1 + menuItem2
         restaurantId: restaurant1Id,
@@ -196,8 +196,8 @@ const seed = async () => {
       {
         _id: aliceOrderId2,
         itemsOrdered: [
-          { itemId: menuItem3Id, quantity: 2 },
-          { itemId: menuItem6Id, quantity: 1 },
+          { item: menuItem3Id, quantity: 2 },
+          { item: menuItem6Id, quantity: 1 },
         ],
         total: 20, // price = menuItem3*2 + menuItem6
         restaurantId: restaurant1Id, // or restaurant2Id depending on menu items
