@@ -29,7 +29,6 @@ describe("/orders", () => {
       //   foodName: "Burger",
       //   restaurantId: restaurantId,
       //   price: 5,
-      //   quantity: 1,
       // }; ISSA
 
       const body = {

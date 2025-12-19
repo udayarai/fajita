@@ -8,47 +8,96 @@ import { BusinessLoginPage } from "./pages/Business/BusinessLoginPage";
 import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
-import { BusinessAccountPage } from "./pages/Business/BusinessAccountPage";
 import Order from "./pages/Resturant/Order";
+import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
+import ProtectedRoute from "./components/ProtectedRoute";
+import BusinessNavBar from "./components/Business/BusinessNavBar";
+import NavBar from "./components/NavBar";
 
 // docs: https://reactrouter.com/en/main/start/overview
+
+const BusinessNavigationBar = ({ children }) => {
+  return (
+    <>
+      <BusinessNavBar />
+      {children}
+    </>
+  );
+};
+
+const NavigationBar = ({ children }) => {
+  return (
+    <>
+      <NavBar />
+      {children}
+    </>
+  );
+};
+
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <HomePage />,
+    element:
+      <NavigationBar>
+        <HomePage />
+      </NavigationBar>
   },
   {
     path: "/login",
-    element: <LoginPage />,
+    element:
+      <NavigationBar>
+        <LoginPage />
+      </NavigationBar>
   },
   {
     path: "/signup",
-    element: <SignupPage />,
+    element:
+      <NavigationBar>
+        <SignupPage />
+      </NavigationBar>
   },
   {
     path: "menuItem/:restaurantId",
-    element: <Menu />
+    element: (
+      <ProtectedRoute>
+        <NavigationBar>
+          <Menu />
+        </NavigationBar>
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/business/login",
-    element: <BusinessLoginPage />
+    element: <BusinessLoginPage />,
   },
   {
     path: "/business/signup",
-    element: <BusinessSignupPage />
+    element: <BusinessSignupPage />,
   },
   {
-    path: "/business/dashboard",
-    element: <BusinessDashboard />
-  },
-  {
-    path: "/business/manage",
-    element: <BusinessAccountPage />
+    path: "/business",
+    element: (
+      <ProtectedRoute tokenName="businessToken">
+        <BusinessNavigationBar>
+          <BusinessDashboard />
+        </BusinessNavigationBar>
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/menuItem/order-summary",
     element: <Order />
-  }
+  },
+  {
+    path: "/business/manage",
+    element: (
+      <ProtectedRoute tokenName="businessToken">
+        <BusinessNavigationBar>
+          <BusinessMenuPage />
+        </BusinessNavigationBar>
+      </ProtectedRoute>
+    ),
+  },
 ]);
 
 function App() {

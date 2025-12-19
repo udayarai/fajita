@@ -43,7 +43,7 @@ export const OrderHistory = ({token, setToken}) => {
           <h4>Items:</h4>
           {order.itemsOrdered.map((orderItem) => {
             return (
-              <p key={orderItem.item._id}>{orderItem.quantity}x {orderItem.item.foodName}: {orderItem.item.price}</p>
+              <p key={orderItem.item._id}>{orderItem.quantity}x {orderItem.item.foodName}: £{orderItem.item.price}</p>
             );
           })}
         </div>);

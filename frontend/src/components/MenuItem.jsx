@@ -2,16 +2,14 @@ import { useState } from "react"
 
 
 function MenuItem({ item, order, setOrder }) {
-
-    // const [order, setOrder] = useState([])
-    const [quantity, setQuantity] = useState(1)
+    const [quantity, setQuantity] = useState(1);
 
     return (
         <div>
             <h2>{item.foodName}</h2>
-            <img src={item.img  || "https://st.depositphotos.com/2208320/2296/v/600/depositphotos_22964970-stock-illustration-restaurant-sign-menu-fork-knife.jpg"}/>
+            <img src={item.image  || "https://st.depositphotos.com/2208320/2296/v/600/depositphotos_22964970-stock-illustration-restaurant-sign-menu-fork-knife.jpg"}
+            style={{width: "20%"}}/>
             <p>Price: £{item.price}</p>
-            {/* <p>{quantity}</p> */}
             <input
                 type="number"
                 min="1" 

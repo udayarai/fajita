@@ -63,7 +63,6 @@ const seed = async () => {
         foodName: "Cheese burger",
         restaurantId: restaurant1Id,
         price: 6,
-        quantity: 1,
         description: "Burger with cheese, lettuce, sauce, and special patty",
         category: "burger",
         image:
@@ -75,7 +74,6 @@ const seed = async () => {
         foodName: "McChicken",
         restaurantId: restaurant1Id,
         price: 5,
-        quantity: 1,
         description: "Crispy chicken patty with lettuce and mayo",
         category: "chicken",
         image:
@@ -87,7 +85,6 @@ const seed = async () => {
         foodName: "Big Mac",
         restaurantId: restaurant1Id,
         price: 7,
-        quantity: 1,
         description:
           "Double beef patties, lettuce, cheese, pickles, special sauce",
         category: "burger",
@@ -106,7 +103,6 @@ const seed = async () => {
         foodName: "Whopper",
         restaurantId: restaurant2Id,
         price: 8,
-        quantity: 1,
         description:
           "Flame-grilled beef patty with lettuce, tomato, mayo, and ketchup",
         category: "burger",
@@ -119,7 +115,6 @@ const seed = async () => {
         foodName: "Double whopper",
         restaurantId: restaurant2Id,
         price: 7,
-        quantity: 1,
         description: "Double whopper burger",
         category: "burger",
         image:
@@ -131,7 +126,6 @@ const seed = async () => {
         foodName: "Veggie Burger",
         restaurantId: restaurant2Id,
         price: 6,
-        quantity: 1,
         description:
           "Plant-based patty with lettuce, tomato, and special sauce",
         category: "burger",

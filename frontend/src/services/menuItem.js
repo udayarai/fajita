@@ -1,11 +1,10 @@
 // docs: https://vitejs.dev/guide/env-and-mode.html
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-export async function createMenu(foodName, price, quantity, description, category, image, ingredients, token) {
+export async function createMenu(foodName, price, description, category, image, ingredients, token) {
     const payload = {
         foodName: foodName,
         price: price,
-        quantity: quantity,
         description: description,
         category: category,
         image: image,

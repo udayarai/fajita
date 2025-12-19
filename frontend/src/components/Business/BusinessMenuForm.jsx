@@ -1,45 +1,27 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-
-export const BusinessMenuForm = ({setItems}) => {
+export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
-  const [quantity, setQuantity] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
-  const [token, setToken] = useState(localStorage.getItem("token"));
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (token) {
-      localStorage.setItem("token", token);
-    } else {
-      localStorage.removeItem("token");
-      return navigate("/business/login");
-    }
-  }, [token, navigate]);
-
 
   async function handleSubmit(event) {
     event.preventDefault();
     try {
-      const menuItem = await createMenu(foodName, price, quantity, description, category, image, ingredients, token);
+      const menuItem = await createMenu(foodName, price, description, category, image, ingredients, token);
+      console.log(menuItem);
       setItems(prevItems => [...prevItems, menuItem]);
-      // if (!result.ok) {
-      //   return navigate("/business/login");
-      // }
-
-      // const newToken = result.data.token;
-      // setToken(newToken);
-
+      setMenuMessage(null);
     } catch (err) {
       console.error(err);
-      return navigate("/business/signup");
+      return navigate("/business/login");
     }
   }
 
@@ -65,14 +47,6 @@ export const BusinessMenuForm = ({setItems}) => {
           type="number"
           value={price}
           onChange={(e) => handleChange(e, setPrice)}
-        />
-
-        <label htmlFor="quantity">Quantity:</label>
-        <input
-          id="quantity"
-          type="number"
-          value={quantity}
-          onChange={(e) => handleChange(e, setQuantity)}
         />
 
         <label htmlFor="description">Description:</label>
