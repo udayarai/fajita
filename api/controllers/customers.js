@@ -1,3 +1,4 @@
+const { generateToken } = require("../lib/token");
 const Customer = require("../models/customer");
 
 async function create(req, res) {
