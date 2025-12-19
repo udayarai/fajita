@@ -22,7 +22,7 @@ function MenuItem({ item, order, setOrder }) {
                 setOrder([
                     ...order,
                     {
-                        itemId: item._id,
+                        item: item._id,
                         foodName: item.foodName,
                         price: item.price,
                         quantity: quantity
