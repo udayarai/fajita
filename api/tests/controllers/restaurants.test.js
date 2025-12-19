@@ -61,7 +61,7 @@ describe("/restaurants", () => {
         const restaurants = await Restaurant.find();
         expect(restaurants.length).toBe(0);
         expect(response.body.message).toBe(
-          "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?"
+          "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+"
         );
         expect(response.statusCode).toBe(401);
       });
@@ -256,12 +256,12 @@ describe("/restaurants", () => {
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
           .send({
-            password: "hello!23",
+            password: "Hello!23",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
-        expect(currentRestaurant.password).toBe("hello!23");
+        expect(currentRestaurant.password).toBe("Hello!23");
         expect(response.statusCode).toBe(201);
       });
     });
@@ -280,7 +280,7 @@ describe("/restaurants", () => {
         expect(currentRestaurant.password).not.toBe("hello123");
         expect(response.statusCode).toBe(400);
         expect(response.body.message).toBe(
-          "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?"
+          "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+"
         );
       });
     });
@@ -301,7 +301,7 @@ describe("/restaurants", () => {
         expect(currentRestaurant.companyName).not.toBe("KFC");
         expect(response.statusCode).toBe(400);
         expect(response.body.message).toBe(
-          "Password must at least 8 characters long, with at least one number, and one special character of: @£$%^&*#!?"
+          "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+"
         );
       });
     });

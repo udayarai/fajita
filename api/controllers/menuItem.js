@@ -1,7 +1,6 @@
 const { get } = require("mongoose");
 const MenuItem = require("../models/menuItem");
 
-
 const create = async (req, res) => {
     const foodName = req.body.foodName;
     const restaurantId = req.user_id;
@@ -11,8 +10,6 @@ const create = async (req, res) => {
     const category = req.body.category;
     const image = req.body.image;
     const ingredients = req.body.ingredients;
-
-
 
     // validation for mandatory fields
     if (!foodName || !restaurantId || price === null || quantity === null) {

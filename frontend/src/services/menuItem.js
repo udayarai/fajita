@@ -4,7 +4,6 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export async function createMenu(foodName, price, quantity, description, category, image, ingredients, token) {
     const payload = {
         foodName: foodName,
-        // restaurantId: restaurantId,
         price: price,
         quantity: quantity,
         description: description,

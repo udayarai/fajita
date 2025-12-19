@@ -11,12 +11,12 @@ function isValid(password) {
   if (!password.split("").some(char => "!@#$%^&*()_+".includes(char))) {
     return false
   }
-  // if password does not contain an upper case latter
-  if (!password.includes(/[A-Z]/)) {
+  // regex for password containing at least one uppercase
+  if (!password.match(/[A-Z]/)) {
     return false;
   }
-  // if password does not contain a lower case latter
-  if (!password.includes(/[a-z]/)) {
+  // regex for password containing at least one lowercase
+  if (!password.match(/[a-z]/)) {
     return false;
   }
   return true;

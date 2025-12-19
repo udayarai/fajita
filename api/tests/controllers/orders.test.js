@@ -25,7 +25,7 @@ describe("/orders", () => {
       const itemId = new mongoose.Types.ObjectId();
 
       // const menuItem = {
-      //   itemId: itemId,
+      //   item: itemId,
       //   foodName: "Burger",
       //   restaurantId: restaurantId,
       //   price: 5,
@@ -35,7 +35,7 @@ describe("/orders", () => {
       const body = {
         itemsOrdered: [
           {
-            itemId: itemId.toString(),
+            item: itemId.toString(),
             quantity: 1,
           },
         ],
@@ -59,7 +59,7 @@ describe("/orders", () => {
         restaurantId: newOrder.restaurantId.toString(),
         itemsOrdered: newOrder.itemsOrdered.map((item) => ({
           ...item,
-          itemId: item.itemId.toString(),
+          item: item.item.toString(),
         })),
       };
 
@@ -81,7 +81,7 @@ describe("/orders", () => {
       await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ itemId, quantity: 1 }],
+      itemsOrdered: [{ item:itemId, quantity: 1 }],
       total: 5,
       createdAt: new Date("2025-01-01"),
       });
@@ -96,7 +96,7 @@ describe("/orders", () => {
       expect(response.body).toEqual([{
           orderId: expect.any(String),
           itemsOrdered: [{
-            itemId: itemId.toString(),
+            item: itemId.toString(),
             quantity: 1}],
           total: 5,
           restaurantId: restaurantId.toString(), 
@@ -114,7 +114,7 @@ describe("/orders", () => {
   //     await Order.create({
   //     customerId: "6941f7da2ac531be7315ebe3",
   //     restaurantId,
-  //     itemsOrdered: [{ itemId, quantity: 1 }],
+  //     itemsOrdered: [{ item:itemId, quantity: 1 }],
   //     total: 5,
   //     createdAt: new Date("2025-01-01"),
   //     });
@@ -122,7 +122,7 @@ describe("/orders", () => {
   //     await Order.create({
   //     customerId: "6941f7da2ac531be7315ebe3",
   //     restaurantId,
-  //     itemsOrdered: [{ itemId, quantity: 2 }],
+  //     itemsOrdered: [{ item:itemId, quantity: 2 }],
   //     total: 8,
   //     createdAt: new Date("2025-01-02"),
   //     });
@@ -137,7 +137,7 @@ describe("/orders", () => {
   //     expect(response.body).toEqual([{
   //         orderId: expect.any(String),
   //         itemsOrdered: [{
-  //           itemId: itemId.toString(),
+  //           item: itemId.toString(),
   //           quantity: 1}],
   //         total: 5,
   //         restaurantId: restaurantId.toString(), 
@@ -147,7 +147,7 @@ describe("/orders", () => {
   //       {
   //         orderId: expect.any(String),
   //           itemsOrdered: [{
-  //             itemId: itemId.toString(),
+  //             item: itemId.toString(),
   //             quantity: 2}],
   //           total: 8,
   //           restaurantId: restaurantId.toString(), 
@@ -165,7 +165,7 @@ describe("/orders", () => {
       await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ itemId, quantity: 1 }],
+      itemsOrdered: [{ item:itemId, quantity: 1 }],
       total: 5,
       createdAt: new Date("2025-01-01"),
       });
@@ -173,7 +173,7 @@ describe("/orders", () => {
       orderToFind = await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ itemId, quantity: 2 }],
+      itemsOrdered: [{ item:itemId, quantity: 2 }],
       total: 8,
       createdAt: new Date("2025-01-02"),
       });
@@ -188,7 +188,7 @@ describe("/orders", () => {
       expect(response.body).toEqual(
         {orderId: expect.any(String),
           itemsOrdered: [{
-            itemId: itemId.toString(),
+            item: itemId.toString(),
             quantity: 2}],
           total: 8,
           restaurantId: restaurantId.toString(), 
@@ -206,7 +206,7 @@ describe("/orders", () => {
       await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ itemId, quantity: 1 }],
+      itemsOrdered: [{ item:itemId, quantity: 1 }],
       total: 5,
       createdAt: new Date("2025-01-01"),
       });
@@ -214,7 +214,7 @@ describe("/orders", () => {
       secondOrder = await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ itemId, quantity: 2 }],
+      itemsOrdered: [{ item:itemId, quantity: 2 }],
       total: 8,
       createdAt: new Date("2025-01-02"),
       });
@@ -229,7 +229,7 @@ describe("/orders", () => {
       expect(response.body).toEqual(
         // {orderId: expect.any(String),
         //   itemsOrdered: [{
-        //     itemId: itemId.toString(),
+        //     item: itemId.toString(),
         //     quantity: 1}],
         //   total: 5,
         //   restaurantId: restaurantId.toString(), 
