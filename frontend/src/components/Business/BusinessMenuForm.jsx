@@ -15,7 +15,7 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
   async function handleSubmit(event) {
     event.preventDefault();
     try {
-      const menuItem = await createMenu(foodName, price, description, category, image, ingredients, token);
+      const menuItem = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
       setItems(prevItems => [...prevItems, menuItem]);
       setMenuMessage(null);
     } catch (err) {

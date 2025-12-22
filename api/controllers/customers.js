@@ -1,5 +1,6 @@
 const { generateToken } = require("../lib/token");
 const Customer = require("../models/customer");
+const { validFields } = require("../models/restaurant");
 
 async function create(req, res) {
   try {
@@ -60,9 +61,56 @@ function list(req, res) {
     });
 }
 
+//checking if they've tried to update a field that doesn't exist
+const hasValidFields = (updates, validFields) =>
+  Object.keys(updates).length > 0 &&
+  Object.keys(updates).every((item) => validFields.includes(item));
+
+//checking if they've tried to send an empty string
+const hasEmptyValues = (updates) =>
+  Object.values(updates).some((update) => update.trim() === "");
+
+//checking if they want to update their password
+const isUpdatingPassword = (updates) =>
+  Object.keys(updates).includes("password");
+
+const updateCustomerInfo = async (req, res) => {
+  const updates = req.body;
+  const userId = req.user_id;
+
+  if (
+    !hasValidFields(updates, validFields) || hasEmptyValues(updates) || !updates
+  ) {
+    return res.status(400).json({
+      message: "Body must contain at least one of: firstName, lastName, email, phone, password, address or bank details."
+    });
+  }
+
+  if (isUpdatingPassword(updates) && !isValid(updates.password)) {
+    return res.status(400).json({
+      message: "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+"
+    });
+  }
+
+  try {
+    await Customer.findByIdAndUpdate(userId, updates);
+  } catch (err) {
+    console.log(err);
+    return res.status(400).json({
+      message: "something went wrong"
+    });
+  }
+
+  const token = generateToken(userId);
+  return res.status(201).json({
+    message: "Details successfully updated", token
+  })
+};
+
 const CustomerController = {
   create: create,
   list: list,
+  updateCustomerInfo: updateCustomerInfo
 };
 
 module.exports = CustomerController;

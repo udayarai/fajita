@@ -43,9 +43,28 @@ export async function signup(
     },
     body: JSON.stringify(payload),
   };
-
-  const response = await fetch(`${BACKEND_URL}/customers`, requestOptions);
+    const response = await fetch(`${BACKEND_URL}/customers`, requestOptions);
 
   // docs: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201
   return response;
+}
+
+export const updateCustomerInfo = async (token, updates) => {
+  console.log("Update customer info")
+  console.log(updates)
+
+  const requestOptions = {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(updates),
+  };
+
+const response = await fetch(
+    `${BACKEND_URL}/customer/updateCustomer`,
+    requestOptions
+  );
+return response;
 }
