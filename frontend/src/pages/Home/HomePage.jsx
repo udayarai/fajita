@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import { getRestaurants } from "../../services/restaurants";
 import { useEffect, useState } from "react";
 import RestaurantCard from "../../components/RestaurantCard";
+import "./HomePage.css"
 
 export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
@@ -24,17 +24,23 @@ export function HomePage() {
     ...new Set(restaurants.flatMap(r => r.labels || []))
   ];
 
+  const limitedLabels = allLabels.slice(0, 10);
+  //only shows the first 10 labels, need to find a way to show the first x amount
+  //and then display a 'show more' button that reveals more labels
+
+
   const filteredRestaurants = 
   label ? restaurants.filter(r => r.labels?.includes(label)): restaurants;
 
   return (
     <div>
-      <ul>
-        {allLabels.map(label => (
+      <ul className="whole-list">
+        {limitedLabels.map(label => (
           <li key={label}>
             <button onClick={() => setSelectLabel(label)}>{label}</button>
           </li>
         ))}
+        {/* <button>Show more</button> */}
       </ul>
       {filteredRestaurants.map((restaurant) => (
         <RestaurantCard key={restaurant._id} restaurant={restaurant} />

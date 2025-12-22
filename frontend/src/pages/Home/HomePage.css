@@ -2,3 +2,12 @@
   display: flex;
   flex-direction: column;
 }
+
+.whole-list {
+  list-style-type: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
