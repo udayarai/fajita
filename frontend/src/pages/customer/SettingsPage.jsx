@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getCustomerInfo, updateCustomerInfo } from "/Users/pedreis/Documents/GitHub/team-fajita-project/frontend/src/services/authentication.js";
+import { getCustomerInfo, updateCustomerInfo } from "../../services/authentication.js";
 
 export function SettingsPage() {
     const token = localStorage.getItem("customerToken");
