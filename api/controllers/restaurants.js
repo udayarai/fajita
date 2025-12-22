@@ -11,6 +11,7 @@ const create = async (req, res) => {
   const password = req.body.password;
   const confirmPassword = req.body.confirmPassword;
   const address = req.body.address && req.body.address.trim();
+  const labels = req.body.labels
 
   if (!companyName || !email || !password || !confirmPassword || !address) {
     return res.status(400).json({
@@ -41,6 +42,7 @@ const create = async (req, res) => {
     email,
     password,
     address,
+    labels
   });
 
   try {

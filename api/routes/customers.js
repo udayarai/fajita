@@ -1,4 +1,5 @@
 const express = require("express");
+const tokenChecker = require("../middleware/tokenChecker");
 
 const CustomerController = require("../controllers/customers");
 

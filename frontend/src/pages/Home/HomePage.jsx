@@ -5,11 +5,12 @@ import RestaurantCard from "../../components/RestaurantCard";
 
 export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
+  const [label, setSelectLabel] = useState(null)
 
   const loadRestaurants = async () => {
     try {
       const response = await getRestaurants();
-      setRestaurants(response?.data?.restaurants);
+      setRestaurants(response?.data?.restaurants || []);
     } catch (err) {
       console.error(err);
     }
@@ -19,9 +20,23 @@ export function HomePage() {
     loadRestaurants();
   }, []);
 
+  const allLabels = [
+    ...new Set(restaurants.flatMap(r => r.labels || []))
+  ];
+
+  const filteredRestaurants = 
+  label ? restaurants.filter(r => r.labels?.includes(label)): restaurants;
+
   return (
     <div>
-      {restaurants.map((restaurant) => (
+      <ul>
+        {allLabels.map(label => (
+          <li key={label}>
+            <button onClick={() => setSelectLabel(label)}>{label}</button>
+          </li>
+        ))}
+      </ul>
+      {filteredRestaurants.map((restaurant) => (
         <RestaurantCard key={restaurant._id} restaurant={restaurant} />
       ))}
     </div>

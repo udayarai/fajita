@@ -9,6 +9,7 @@ export const BusinessSignupPage = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [address, setAddress] = useState("");
+  const [labels, setLabels] = useState([]);
   const navigate = useNavigate();
 
   async function handleSubmit(event) {
@@ -19,7 +20,8 @@ export const BusinessSignupPage = () => {
         email,
         password,
         confirmPassword,
-        address
+        address,
+        labels.split(",")
       );
 
       if (!result.ok) {
@@ -48,11 +50,10 @@ export const BusinessSignupPage = () => {
         <div className="signUpForm">
           <h2 className="signupHeader">Create a business account:</h2>
           <form onSubmit={handleSubmit}>
-            <label htmlFor="companyName">Company Name:</label>
-
             <div className="name-fields">
               <input
                 className="signupInput"
+                placeholder="Company Name"
                 id="companyName"
                 type="text"
                 value={companyName}
@@ -60,17 +61,14 @@ export const BusinessSignupPage = () => {
               />
             </div>
 
-            <label htmlFor="email">Email:</label>
-
             <input
               className="signupInput"
+              placeholder="Email"
               id="email"
               type="text"
               value={email}
               onChange={(event) => handleChange(event, setEmail)}
             />
-
-            <label htmlFor="password">Password:</label>
 
             <input
               className="signupInput"
@@ -81,8 +79,6 @@ export const BusinessSignupPage = () => {
               onChange={(event) => handleChange(event, setPassword)}
             />
 
-            <label htmlFor="confirmPassword">Confirm Password:</label>
-
             <input
               className="signupInput"
               placeholder="Confirm Password"
@@ -92,8 +88,6 @@ export const BusinessSignupPage = () => {
               onChange={(event) => handleChange(event, setConfirmPassword)}
             />
 
-            <label htmlFor="address">Address:</label>
-
             <input
               className="signupInput"
               placeholder="Postcode"
@@ -101,6 +95,15 @@ export const BusinessSignupPage = () => {
               type="text"
               value={address}
               onChange={(event) => handleChange(event, setAddress)}
+            />
+
+            <input
+              className="signupInput"
+              placeholder="Labels: American, Chinese, Vegan, etc..."
+              id="labels"
+              type="text"
+              value={labels}
+              onChange={(event) => handleChange(event, setLabels)}
             />
 
             <input
