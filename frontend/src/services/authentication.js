@@ -71,21 +71,29 @@ const response = await fetch(
 return response;
 }
 
-export const getCustomerInfo = async (customerId, token) => {
-  console.log("Update customer info")
+const responseHandler = async (response) => {
+  const data = await response.json();
+  if (!response.ok) {
+    return {
+      ok: false,
+      status: response.status,
+      error: data.message ?? "An error has occurred", //?? means if data.message is null or undefined, it will use the string instead
+    };
+  }
+  return {
+    ok: true,
+    data
+  }
+}
 
-  const requestOptions = {
+const getData = async (token, endpoint) => {
+    const requestOptions = {
     method: "GET",
     headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(customerId),
+      "Authorization": `Bearer ${token}`,
+    }
   };
-
-const response = await fetch(
-    `${BACKEND_URL}/customer/getCustomerInfo`,
-    requestOptions
-  );
-  return response;
+  const response = await fetch(`${BACKEND_URL}${endpoint}`, requestOptions);
+  return responseHandler(response);
 }
+export const getCustomerInfo = (token) => getData(token, "/customers/info");

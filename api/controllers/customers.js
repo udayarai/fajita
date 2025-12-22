@@ -76,7 +76,7 @@ function getCustomerInfo(req, res) {
       console.error(err);
       res.status(500).json({ message: "Error retreiving customer" });
     });
-
+  }
 //checking if they've tried to update a field that doesn't exist
 const hasValidFields = (updates, validFields) =>
   Object.keys(updates).length > 0 &&
@@ -131,4 +131,4 @@ const CustomerController = {
 };
 
 module.exports = CustomerController;
-}
+
