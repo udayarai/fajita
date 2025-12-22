@@ -1,11 +1,12 @@
 const { generateToken } = require("../lib/token");
 const Customer = require("../models/customer");
 const { validFields } = require("../models/restaurant");
+const address = req.body.address && req.body.address.trim();
 
 async function create(req, res) {
   try {
-    const { firstName, lastName, email, password, confirmPassword } = req.body;
-    if (!firstName || !lastName || !email || !password || !confirmPassword) {
+    const { firstName, lastName, email, password, confirmPassword, address } = req.body;
+    if (!firstName || !lastName || !email || !password || !confirmPassword || !address) {
       return res.status(400).json({ message: "Missing required fields" });
     }
 
@@ -38,6 +39,7 @@ async function create(req, res) {
       email,
       password,
       confirmPassword,
+      address,
     });
     customer = await customer.save();
     const customerId = customer._id;

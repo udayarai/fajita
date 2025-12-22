@@ -26,7 +26,8 @@ export async function signup(
   lastName,
   email,
   password,
-  confirmPassword
+  confirmPassword,
+  address,
 ) {
   const payload = {
     firstName: firstName,
@@ -34,6 +35,7 @@ export async function signup(
     email: email,
     password: password,
     confirmPassword: confirmPassword,
+    address: address,
   };
 
   const requestOptions = {
