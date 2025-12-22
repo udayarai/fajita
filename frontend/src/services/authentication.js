@@ -51,7 +51,7 @@ export async function signup(
   return response;
 }
 
-export const updateCustomerInfo = async (token, updates) => {
+export const updateCustomerInfo = async (updates, token ) => {
   console.log("Update customer info")
   console.log(updates)
 
@@ -69,4 +69,23 @@ const response = await fetch(
     requestOptions
   );
 return response;
+}
+
+export const getCustomerInfo = async (customerId, token) => {
+  console.log("Update customer info")
+
+  const requestOptions = {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(customerId),
+  };
+
+const response = await fetch(
+    `${BACKEND_URL}/customer/getCustomerInfo`,
+    requestOptions
+  );
+  return response;
 }

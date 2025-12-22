@@ -1,7 +1,6 @@
 const { generateToken } = require("../lib/token");
 const Customer = require("../models/customer");
 const { validFields } = require("../models/restaurant");
-const address = req.body.address && req.body.address.trim();
 
 async function create(req, res) {
   try {
@@ -63,6 +62,21 @@ function list(req, res) {
     });
 }
 
+function getCustomerInfo(req, res) {
+  const customerId = req.userId;
+    Customer.findById(customerId)
+    .then((customer) => {
+      if (!customer) {
+        return res.status(404).json({ message: "Customer not found" });
+      }
+      const { firstName, lastName, email, password, address } = customer;
+      res.status(200).json({ firstName, lastName, email, password, address });
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).json({ message: "Error retreiving customer" });
+    });
+
 //checking if they've tried to update a field that doesn't exist
 const hasValidFields = (updates, validFields) =>
   Object.keys(updates).length > 0 &&
@@ -110,9 +124,11 @@ const updateCustomerInfo = async (req, res) => {
 };
 
 const CustomerController = {
+  getCustomerInfo: getCustomerInfo,
   create: create,
   list: list,
   updateCustomerInfo: updateCustomerInfo
 };
 
 module.exports = CustomerController;
+}

@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getCustomerInfo, updateCustomerInfo } from "../services/authentication";
+import { getCustomerInfo, updateCustomerInfo } from "/Users/pedreis/Documents/GitHub/team-fajita-project/frontend/src/services/authentication.js";
 
-export function CustomerAccountPage () {
+export function SettingsPage() {
     const token = localStorage.getItem("customerToken");
     const [customer, setCustomer] = useState("");
     const navigate = useNavigate();
 
     useEffect(() => {
         if (!token) {
-            navigate("/customer/login");
+            navigate("/account");
         }
     }, [token, navigate]);
 
@@ -17,7 +17,7 @@ export function CustomerAccountPage () {
         const CustomerInfo = async () => {
             const response = await getCustomerInfo(token);
             if (!response.ok) {
-                return <>Something went wrong!</>;
+                return "Something went wrong!";
             }
 
             const customer = {
@@ -92,7 +92,7 @@ export function CustomerAccountPage () {
 
             <h1>Update your Account</h1>
 
-            <h2>Update your Name @{customer.firstName} @{customer.lastName}</h2>
+            <h2>Name</h2>
             <form>
                 <label>Current First Name:</label>
                 <input
@@ -153,4 +153,4 @@ export function CustomerAccountPage () {
 
         </div>
     );
-}
+} 
