@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { getRestaurantMenuItems } from "../../services/restaurants";
 import { useNavigate } from "react-router-dom";
 import BusinessMenuItem from "./BusinessMenuItem";
+import "./BusinessMenu.css";
 
 
 function Menu({items, setItems, token, setToken, setMenuMessage, menuMessage}) {
@@ -38,10 +39,10 @@ function Menu({items, setItems, token, setToken, setMenuMessage, menuMessage}) {
   }
 
   return (
-    <div>
-    {items.map((item) => (
-      <BusinessMenuItem key={item._id} item={item}/> 
-      ))}
+    <div className="menu-items-container">
+      {items.map((item) => (
+        <BusinessMenuItem key={item._id} item={item}/> 
+        ))}
     </div>
   );
 }
