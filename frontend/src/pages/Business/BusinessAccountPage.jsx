@@ -25,7 +25,7 @@ export function BusinessAccountPage() {
         companyName: response.data.restaurant.companyName,
         email: response.data.restaurant.email,
         address: response.data.restaurant.address,
-        // labels: response.data.restaurant.labels,
+        labels: response.data.restaurant.labels.split(","),
         description: response.data.restaurant.description,
         password: response.data.restaurant.password,
       };

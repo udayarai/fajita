@@ -36,7 +36,8 @@ export const createRestaurant = async (
   email,
   password,
   confirmPassword,
-  address
+  address,
+  labels
 ) => {
   const payload = {
     companyName,
@@ -44,6 +45,7 @@ export const createRestaurant = async (
     password,
     confirmPassword,
     address,
+    labels
   };
 
   const requestOptions = {
