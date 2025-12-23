@@ -40,7 +40,10 @@ export const BusinessMenuForm = ({setItems, token, dialog}) => {
 
   return (
     <div className="menu-form-container">
-        <button onClick={() => dialog.current.close()}
+        <button onClick={() => {
+          dialog.current.close()
+          clearFields();
+        }}
           className="close-button">X</button>
       <h2 className="add-menu-item-title">Add Menu Item</h2>
       <form onSubmit={handleSubmit}>
