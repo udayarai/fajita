@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
+export const BusinessMenuForm = ({setItems, token, dialog}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
@@ -14,15 +14,25 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    dialog.current.close();
     try {
       const menuItem = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
+      clearFields();
       setItems(prevItems => [...prevItems, menuItem]);
-      setMenuMessage(null);
     } catch (err) {
       console.error(err);
       return navigate("/business/login");
     }
   }
+
+  const clearFields = () => {
+    setFoodName("");
+    setPrice("");
+    setDescription("");
+    setCategory("");
+    setImage("");
+    setIngredients("");
+  };
 
   const handleChange = (event, handler) => {
     handler(event.target.value)
@@ -30,7 +40,9 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
 
   return (
     <div className="menu-form-container">
-      <h2>Add Menu Item</h2>
+        <button onClick={() => dialog.current.close()}
+          className="close-button">X</button>
+      <h2 className="add-menu-item-title">Add Menu Item</h2>
       <form onSubmit={handleSubmit}>
         <label htmlFor="foodName">Food Name:</label>
         <input
@@ -80,7 +92,7 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
           onChange={(e) => handleChange(e, setIngredients)}
         />
 
-        <input type="submit" value="Submit" />
+        <input type="submit" value="Add" />
       </form>
     </div>
   );

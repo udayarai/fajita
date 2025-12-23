@@ -42,9 +42,14 @@ export const OrderHistory = ({token, setToken}) => {
         return (
           <div key={order._id} className="order-container">
             <div className="top-order-container">
-              <p className="order-time">{time}</p>
-              <p className="order-date">{date}</p>
-              <p className="order-total-price">£{order.total}</p>
+              <div className="top-order-container-first-row">
+                <p className="order-id">Order ID: {order._id}</p>
+              </div>
+              <div className="top-order-container-second-row">
+                <p className="order-time">{time}</p>
+                <p className="order-date">{date}</p>
+                <p className="order-total-price">£{order.total}</p>
+              </div>
             </div>
             <div className="bottom-order-container">
               <h4 className="items-title">Items:</h4>

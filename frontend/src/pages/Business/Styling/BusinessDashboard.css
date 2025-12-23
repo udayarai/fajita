@@ -33,3 +33,9 @@
 .manage-menu-button:hover {
   opacity: 0.8;
 }
+
+.dialog {
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+}
