@@ -18,9 +18,23 @@ export const BusinessMenu = ({token, setToken}) => {
         }}
       >Add Item</button>
       <dialog ref={dialog} className="dialog">
-        <BusinessMenuForm setItems={setItems} token={token} dialog={dialog} errorMessage={errorMessage} setErrorMessage={setErrorMessage} setMenuMessage={setMenuMessage}/>
+        <BusinessMenuForm 
+          setItems={setItems} 
+          token={token} 
+          dialog={dialog} 
+          errorMessage={errorMessage} 
+          setErrorMessage={setErrorMessage} 
+          setMenuMessage={setMenuMessage}
+        />
       </dialog>
-      <BusinessMenuGrid items={items} setItems={setItems} token={token} setToken={setToken} menuMessage={menuMessage} setMenuMessage={setMenuMessage}/>
+      <BusinessMenuGrid 
+        items={items} 
+        setItems={setItems} 
+        token={token} 
+        setToken={setToken} 
+        menuMessage={menuMessage} 
+        setMenuMessage={setMenuMessage}
+      />
     </>
              
   );
