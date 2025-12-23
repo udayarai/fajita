@@ -35,7 +35,7 @@ export const OrderHistory = ({token, setToken}) => {
     <div className="order-history-container">
       <h3>Order History</h3>
       {orderMessage ?
-        <h4>{orderMessage}</h4> 
+        <p>{orderMessage}</p> 
       :
       orderHistory && orderHistory.map(order => {
         const [date, time] = formatDateTimeString(order.createdAt);

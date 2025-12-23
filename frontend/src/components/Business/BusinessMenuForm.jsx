@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage}) => {
+export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage, setMenuMessage}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
@@ -22,6 +22,7 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
     dialog.current.close();
     clearFields();
     setItems(prevItems => [...prevItems, result.data.menuItem]);
+    setMenuMessage(null);
   }
 
   const clearFields = () => {

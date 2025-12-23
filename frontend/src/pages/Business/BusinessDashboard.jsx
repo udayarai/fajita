@@ -51,7 +51,7 @@ export const BusinessDashboard = () => {
         </div>
       </div>
       <dialog ref={dialog} className="dialog">
-        <BusinessMenuForm setItems={setItems} token={token} dialog={dialog} errorMessage={errorMessage} setErrorMessage={setErrorMessage}/>
+        <BusinessMenuForm setItems={setItems} token={token} dialog={dialog} errorMessage={errorMessage} setErrorMessage={setErrorMessage} setMenuMessage={setMenuMessage}/>
       </dialog>
     </>
   )

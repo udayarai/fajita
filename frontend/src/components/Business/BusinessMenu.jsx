@@ -39,9 +39,9 @@ function BusinessMenu({items, setItems, token, setToken, setMenuMessage, menuMes
 
   return (
     <div className="business-menu-container">
-    {items.map((item) => (
-      <BusinessMenuItem key={item._id} item={item}/> 
-      ))}
+      {items.map((item) => (
+        <BusinessMenuItem key={item._id} item={item}/> 
+        ))}
     </div>
   );
 }
