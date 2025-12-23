@@ -4,6 +4,7 @@ import "./App.css";
 import { HomePage } from "./pages/Home/HomePage";
 import { LoginPage } from "./pages/Login/LoginPage";
 import { SignupPage } from "./pages/Signup/SignupPage";
+import { SettingsPage } from "./pages/customer/SettingsPage";
 import { BusinessLoginPage } from "./pages/Business/BusinessLoginPage";
 import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
@@ -58,6 +59,13 @@ const router = createBrowserRouter([
       </NavigationBar>
   },
   {
+    path: "/account",
+    element:
+      <NavigationBar>
+        <SettingsPage />
+      </NavigationBar>
+  },
+  {
     path: "menuItem/:restaurantId",
     element: (
       <ProtectedRoute>
@@ -104,7 +112,7 @@ const router = createBrowserRouter([
     element: (
       // <ProtectedRoute tokenName="businessToken">
         <BusinessNavigationBar>
-         <BusinessAccountPage />
+        <BusinessAccountPage />
         </BusinessNavigationBar>
       // </ProtectedRoute>
     ),

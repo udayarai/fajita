@@ -8,5 +8,6 @@ const router = express.Router();
 router.post("/", CustomerController.create);
 router.get("/", CustomerController.list);
 router.patch("/updateCustomer", tokenChecker, CustomerController.updateCustomerInfo);
+router.get("/getCustomerInfo", tokenChecker, CustomerController.getCustomerInfo);
 
 module.exports = router;
