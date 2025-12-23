@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { getCustomerInfo, updateCustomerInfo } from "../../services/authentication.js";
 
 export function SettingsPage() {
-    const token = localStorage.getItem("customerToken");
+    const token = localStorage.getItem("token");
     const [customer, setCustomer] = useState("");
     const navigate = useNavigate();
 
@@ -19,7 +19,6 @@ export function SettingsPage() {
             if (!response.ok) {
                 return "Something went wrong!";
             }
-
             const customer = {
                 firstName: response.data.customer.firstName,
                 lastName: response.data.customer.lastName,

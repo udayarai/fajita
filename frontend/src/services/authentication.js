@@ -1,6 +1,21 @@
 // docs: https://vitejs.dev/guide/env-and-mode.html
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
+const responseHandler = async (response) => {
+  const data = await response.json();
+  if (!response.ok) {
+    return {
+      ok: false,
+      status: response.status,
+      error: data.message ?? "An error has occurred", //?? means if data.message is null or undefined, it will use the string instead
+    };
+  }
+  return {
+    ok: true,
+    data
+  }
+}
+
 export async function login(email, password) {
   const payload = {
     email: email,
@@ -27,7 +42,7 @@ export async function signup(
   email,
   password,
   confirmPassword,
-  address,
+  // address,
 ) {
   const payload = {
     firstName: firstName,
@@ -35,7 +50,7 @@ export async function signup(
     email: email,
     password: password,
     confirmPassword: confirmPassword,
-    address: address,
+    // address: address,
   };
 
   const requestOptions = {
@@ -51,7 +66,7 @@ export async function signup(
   return response;
 }
 
-export const updateCustomerInfo = async (updates, token ) => {
+export const updateCustomerInfo = async (token, updates) => {
   console.log("Update customer info")
   console.log(updates)
 
@@ -65,25 +80,11 @@ export const updateCustomerInfo = async (updates, token ) => {
   };
 
 const response = await fetch(
-    `${BACKEND_URL}/customer/updateCustomer`,
+    `${BACKEND_URL}/customers/updateCustomer`,
     requestOptions
   );
-return response;
-}
 
-const responseHandler = async (response) => {
-  const data = await response.json();
-  if (!response.ok) {
-    return {
-      ok: false,
-      status: response.status,
-      error: data.message ?? "An error has occurred", //?? means if data.message is null or undefined, it will use the string instead
-    };
-  }
-  return {
-    ok: true,
-    data
-  }
+return responseHandler(response);
 }
 
 const getData = async (token, endpoint) => {
@@ -96,4 +97,4 @@ const getData = async (token, endpoint) => {
   const response = await fetch(`${BACKEND_URL}${endpoint}`, requestOptions);
   return responseHandler(response);
 }
-export const getCustomerInfo = (token) => getData(token, "/customers/info");
+export const getCustomerInfo = (token) => getData(token, "/customers/getCustomerInfo");
