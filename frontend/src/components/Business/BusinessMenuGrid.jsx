@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { getRestaurantMenuItems } from "../../services/restaurants";
 import { useNavigate } from "react-router-dom";
 import BusinessMenuItem from "./BusinessMenuItem";
-import "./BusinessMenu.css";
+import "./BusinessMenuGrid.css";
 
-function BusinessMenu({items, setItems, token, setToken, setMenuMessage, menuMessage}) {
+function BusinessMenuGrid({items, setItems, token, setToken, setMenuMessage, menuMessage}) {
   const navigate = useNavigate();
   
   
@@ -46,4 +46,4 @@ function BusinessMenu({items, setItems, token, setToken, setMenuMessage, menuMes
   );
 }
 
-export default BusinessMenu;
+export default BusinessMenuGrid;

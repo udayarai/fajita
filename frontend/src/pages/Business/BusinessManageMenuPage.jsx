@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BusinessMenuForm from "../../components/Business/BusinessMenuForm";
-import BusinessMenu from "../../components/Business/BusinessMenu";
+import BusinessMenuGrid from "../../components/Business/BusinessMenuGrid";
 import "./Styling/BusinessManageMenuPage.css";
 
 export const BusinessManageMenuPage = () => {
@@ -27,7 +27,7 @@ export const BusinessManageMenuPage = () => {
       {/* </div> */}
       </div>
       <div className="menu-container">
-        <BusinessMenu items={items} setItems={setItems} token={token} setToken={setToken} menuMessage={menuMessage} setMenuMessage={setMenuMessage}/>
+        <BusinessMenuGrid items={items} setItems={setItems} token={token} setToken={setToken} menuMessage={menuMessage} setMenuMessage={setMenuMessage}/>
       </div>
     </>
 

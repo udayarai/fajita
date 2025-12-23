@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { RestaurantInfo } from "../../components/Business/RestaurantInfo";
 import { OrderHistory } from "../../components/Business/OrderHistory";
 import "./Styling/BusinessDashboard.css";
-import BusinessMenu from "../../components/Business/BusinessMenu";
+import BusinessMenuGrid from "../../components/Business/BusinessMenuGrid";
 import BusinessMenuForm from "../../components/Business/BusinessMenuForm";
 
 export const BusinessDashboard = () => {
@@ -47,7 +47,7 @@ export const BusinessDashboard = () => {
               dialog.current.showModal();
             }}
           >Add Item</button>
-          <BusinessMenu items={items} setItems={setItems} token={token} setToken={setToken} menuMessage={menuMessage} setMenuMessage={setMenuMessage}/>
+          <BusinessMenuGrid items={items} setItems={setItems} token={token} setToken={setToken} menuMessage={menuMessage} setMenuMessage={setMenuMessage}/>
         </div>
       </div>
       <dialog ref={dialog} className="dialog">
