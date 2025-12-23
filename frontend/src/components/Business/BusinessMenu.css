@@ -1,0 +1,19 @@
+.manage-menu-button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem;
+  color: black;
+  cursor: pointer;
+  background-color: #F25C54;
+  color: white;
+}
+
+.manage-menu-button:hover {
+  opacity: 0.8;
+}
+
+.dialog {
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+}

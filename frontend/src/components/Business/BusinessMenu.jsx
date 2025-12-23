@@ -1,0 +1,27 @@
+import { useRef, useState } from "react";
+import BusinessMenuForm from "./BusinessMenuForm";
+import BusinessMenuGrid from "./BusinessMenuGrid";
+
+export const BusinessMenu = ({token, setToken}) => {
+  const [items, setItems] = useState([]);
+  const [menuMessage, setMenuMessage] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
+  const dialog = useRef();
+  return (
+    <> 
+      <h3>Menu</h3>
+      <button 
+        className="manage-menu-button"
+        onClick={() => {
+          setErrorMessage("");
+          dialog.current.showModal();
+        }}
+      >Add Item</button>
+      <dialog ref={dialog} className="dialog">
+        <BusinessMenuForm setItems={setItems} token={token} dialog={dialog} errorMessage={errorMessage} setErrorMessage={setErrorMessage} setMenuMessage={setMenuMessage}/>
+      </dialog>
+      <BusinessMenuGrid items={items} setItems={setItems} token={token} setToken={setToken} menuMessage={menuMessage} setMenuMessage={setMenuMessage}/>
+    </>
+             
+  );
+}
