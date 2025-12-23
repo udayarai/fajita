@@ -11,6 +11,7 @@ export const BusinessDashboard = () => {
   const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const [menuMessage, setMenuMessage] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
   const dialog = useRef();
   const loggedIn = token !== null;
 
@@ -41,13 +42,16 @@ export const BusinessDashboard = () => {
           <h3>Menu</h3>
           <button 
             className="manage-menu-button"
-            onClick={() => dialog.current.showModal()}
+            onClick={() => {
+              setErrorMessage("");
+              dialog.current.showModal();
+            }}
           >Add Item</button>
           <BusinessMenu items={items} setItems={setItems} token={token} setToken={setToken} menuMessage={menuMessage} setMenuMessage={setMenuMessage}/>
         </div>
       </div>
       <dialog ref={dialog} className="dialog">
-        <BusinessMenuForm setItems={setItems} token={token} dialog={dialog}/>
+        <BusinessMenuForm setItems={setItems} token={token} dialog={dialog} errorMessage={errorMessage} setErrorMessage={setErrorMessage}/>
       </dialog>
     </>
   )

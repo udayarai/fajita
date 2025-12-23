@@ -1,28 +1,27 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-export const BusinessMenuForm = ({setItems, token, dialog}) => {
+export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
-  const navigate = useNavigate();
 
   async function handleSubmit(event) {
     event.preventDefault();
-    dialog.current.close();
-    try {
-      const menuItem = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
-      clearFields();
-      setItems(prevItems => [...prevItems, menuItem]);
-    } catch (err) {
-      console.error(err);
-      return navigate("/business/login");
+    const result = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
+
+    if (!result.ok) {
+      setErrorMessage(result.error);
+      return;
     }
+
+    dialog.current.close();
+    clearFields();
+    setItems(prevItems => [...prevItems, result.data.menuItem]);
   }
 
   const clearFields = () => {
@@ -53,6 +52,7 @@ export const BusinessMenuForm = ({setItems, token, dialog}) => {
           type="text"
           value={foodName}
           onChange={(e) => handleChange(e, setFoodName)}
+          required
         />
 
         <label htmlFor="price">Price:</label>
@@ -61,6 +61,7 @@ export const BusinessMenuForm = ({setItems, token, dialog}) => {
           type="number"
           value={price}
           onChange={(e) => handleChange(e, setPrice)}
+          required
         />
 
         <label htmlFor="description">Description:</label>
@@ -94,7 +95,7 @@ export const BusinessMenuForm = ({setItems, token, dialog}) => {
           value={ingredients}
           onChange={(e) => handleChange(e, setIngredients)}
         />
-
+        {errorMessage && <p style={{color: "red", marginTop: "0"}}>{errorMessage}</p>}
         <input type="submit" value="Add" />
       </form>
     </div>

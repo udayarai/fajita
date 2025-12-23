@@ -1,7 +1,7 @@
 // docs: https://vitejs.dev/guide/env-and-mode.html
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-const responseHandler = async (response) => {
+export const responseHandler = async (response) => {
   const data = await response.json();
 
   if (!response.ok) {
