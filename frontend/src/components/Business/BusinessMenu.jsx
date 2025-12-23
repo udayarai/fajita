@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import BusinessMenuForm from "./BusinessMenuForm";
 import BusinessMenuGrid from "./BusinessMenuGrid";
+import './BusinessMenu.css';
 
 export const BusinessMenu = ({token, setToken}) => {
   const [items, setItems] = useState([]);
