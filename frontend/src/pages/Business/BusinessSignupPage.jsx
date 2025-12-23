@@ -45,8 +45,8 @@ export const BusinessSignupPage = () => {
   return (
     <div className="signUpContainer">
       <div className="funShape"></div>
-      <section>
-        <h1> stuff</h1>
+      <section className="sectionLeft">
+        <h1>Sign up your business today!</h1>
         <div className="signUpForm">
           <h2 className="signupHeader">Create a business account:</h2>
           <form onSubmit={handleSubmit}>

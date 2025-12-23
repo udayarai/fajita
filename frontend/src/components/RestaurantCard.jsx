@@ -1,13 +1,15 @@
 import { Link } from "react-router-dom";
+import "../pages/Home/HomePage.css"
+
 function RestaurantCard ({ restaurant }) {
   return (
+    <div className="restaurantCard">
     <Link to={`/menuItem/${restaurant._id}`}>
-    <div>
-      <h1>{restaurant.companyName}</h1>
-      <p>{restaurant.description}</p>
-      <p>{restaurant.address}</p>
-    </div>
+      <h1 className="companyName">{restaurant.companyName}</h1>
+      <p className="companyDescription">{restaurant.description}</p>
+      <p className="companyAddress">{restaurant.address}</p>
     </Link>
+     </div>
   );
 }
 
