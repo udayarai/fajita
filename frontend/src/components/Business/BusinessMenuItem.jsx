@@ -6,7 +6,10 @@ function BusinessMenuItem({ item }) {
             <h4 className="food-title">{item.foodName}</h4>
             <p className="food-price">£{item.price}</p>
             {item.image && <img src={item.image} alt={item.foodName} />}
-            <button className="edit-button">Edit</button>
+            <div className="buttons-row">
+                <button className="edit-button">Edit</button>
+                <button className="remove-button">Remove</button>
+            </div>
         </div>
     )
 }

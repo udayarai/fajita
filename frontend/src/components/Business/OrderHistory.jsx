@@ -39,6 +39,7 @@ export const OrderHistory = ({token, setToken}) => {
       :
       orderHistory && orderHistory.map(order => {
         const [date, time] = formatDateTimeString(order.createdAt);
+        let missingCount = 0;
         return (
           <div key={order._id} className="order-container">
             <div className="top-order-container">
@@ -54,6 +55,10 @@ export const OrderHistory = ({token, setToken}) => {
             <div className="bottom-order-container">
               <h4 className="items-title">Items:</h4>
                 {order.itemsOrdered.map((orderItem) => {
+                  if (!orderItem.item) {
+                    missingCount++;
+                    return <p className="order-item" key={missingCount}>Item not found</p> //item has been deleted from database at some point since the order was placed :/
+                  }
                   const itemPrice = orderItem.quantity*orderItem.item.price;
                   return (
                     <p className="order-item" key={orderItem.item._id}>{orderItem.quantity}x {orderItem.item.foodName}: £{itemPrice}</p>
