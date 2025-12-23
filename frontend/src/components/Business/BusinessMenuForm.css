@@ -54,6 +54,7 @@
   cursor: pointer;
   font-size: 20px;
   padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+  user-select: none;
 }
 
 .add-menu-item-title {
