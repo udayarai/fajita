@@ -33,8 +33,11 @@ export function HomePage() {
   label ? restaurants.filter(r => r.labels?.includes(label)): restaurants;
 
   return (
-    <div>
-      <ul className="whole-list">
+    <div className="homeContainer">
+      {/* search bar */}
+      <div className="labelListCard">
+      <h3>Catergories</h3>
+      <ul className="uL">
         {limitedLabels.map(label => (
           <li key={label}>
             <button onClick={() => setSelectLabel(label)}>{label}</button>
@@ -42,9 +45,13 @@ export function HomePage() {
         ))}
         {/* <button>Show more</button> */}
       </ul>
+      {/* filter by rating maybe? */}
+      </div>
+      <div className="restaurantCards">
       {filteredRestaurants.map((restaurant) => (
         <RestaurantCard key={restaurant._id} restaurant={restaurant} />
       ))}
+      </div>
     </div>
   );
 }

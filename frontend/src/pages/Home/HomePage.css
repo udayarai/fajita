@@ -1,13 +1,31 @@
-.home {
+.homeContainer {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: center;
+  align-items: baseline;
 }
 
-.whole-list {
+.labelListCard {
+  display: block;
+  padding-left: 2%;
+  padding-right: 10%;
+  margin: auto;
+}
+
+.uL {
   list-style-type: none;
+}
+
+.restaurantCards {
   display: flex;
   flex-wrap: wrap;
+  flex-grow: 1;
   justify-content: space-evenly;
-  text-overflow: ellipsis;
-  white-space: normal;
+  flex-direction: row;
+  padding-right: 5%;
+  margin: auto;
+}
+
+.restauarantCard {
+  background-color: pink;
 }
