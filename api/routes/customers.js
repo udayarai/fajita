@@ -3,8 +3,6 @@ const tokenChecker = require("../middleware/tokenChecker");
 
 const CustomerController = require("../controllers/customers");
 
-const tokenChecker = require("../middleware/tokenChecker");
-
 const router = express.Router();
 
 router.post("/", CustomerController.create);
