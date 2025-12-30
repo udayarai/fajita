@@ -137,7 +137,7 @@ describe("/menuItem", () => {
     })
 
     describe("POST, when updating foodName, price, and description", () => {
-        test("the response code is 201", async () => {
+        test("the response code is 200", async () => {
             let menuItem = new MenuItem({
                 foodName: "Large Pizza with Chicken",
                 restaurantId,
@@ -159,11 +159,11 @@ describe("/menuItem", () => {
                     menuItemId: (menuItem._id)
                 });
 
-            expect(response.statusCode).toBe(201);
+            expect(response.statusCode).toBe(200);
             
         });
 
-        test("a menu item is created", async () => {
+        test("the menu item is updated", async () => {
             let menuItem = new MenuItem({
                 foodName: "Large Pizza with Chicken",
                 restaurantId,
@@ -191,7 +191,7 @@ describe("/menuItem", () => {
         })
     });
     
-    describe("POST, when updating name but menuItem doesn't exist", () => {
+    describe("POST, when updating info but menuItem doesn't exist", () => {
         test("a 400 response with appropriate error message", async () => {
             const menuItemId = new mongoose.Types.ObjectId();
             const response = await request(app)

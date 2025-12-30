@@ -73,7 +73,7 @@ const edit = async (req, res) => {
     }
 
     const token = generateToken(restaurantId);
-    return res.status(201).json({ message: "Menu item successfully updated", menuItem, token });
+    return res.status(200).json({ message: "Menu item successfully updated", menuItem, token });
 };
 
 //get all menu items for a restaurant
