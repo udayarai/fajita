@@ -104,11 +104,13 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
   return (
     <div className="menu-form-container">
         <button onClick={() => {
-          dialog.current.close()
-          clearFields();
+          dialog.current.close();
+          if (!existingItem) {
+            clearFields();
+          }
         }}
           className="close-button">X</button>
-      <h2 className="add-menu-item-title">Add Menu Item</h2>
+      <h2 className="add-menu-item-title">{existingItem ? "Edit" : "Add"} Menu Item</h2>
       <form onSubmit={handleSubmit}>
         <label htmlFor="foodName">Food Name:</label>
         <input
