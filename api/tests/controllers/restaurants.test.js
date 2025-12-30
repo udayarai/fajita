@@ -534,8 +534,6 @@ describe("GET Restaurants", () => {
 
     const response = await request(app).get("/restaurants");
 
-    console.log(response.body);
-
     expect(response.statusCode).toBe(200);
     expect(response.body).toHaveProperty("restaurants");
     expect(Array.isArray(response.body.restaurants)).toBe(true);

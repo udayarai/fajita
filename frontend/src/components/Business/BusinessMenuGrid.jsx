@@ -40,7 +40,6 @@ function BusinessMenuGrid({items, setItems, token, setToken, setMenuMessage, men
     <>
       <div className="business-menu-container">
         {items.map((item) => {
-          console.log(item);
           return (
             <BusinessMenuItem 
               key={item._id} 

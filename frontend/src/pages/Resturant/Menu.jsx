@@ -24,7 +24,6 @@ function Menu() {
         if (loggedIn) {
             getAllMenuItems(restaurantId, token)
                 .then((data) => {
-                    console.log(data)
                     setItems(data.menuItems);
                 }).catch((err) => {           //moved catch outside after promise
                     console.error(err);
