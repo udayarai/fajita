@@ -1,5 +1,6 @@
 const { get } = require("mongoose");
 const MenuItem = require("../models/menuItem");
+const { generateToken } = require("../lib/token");
 
 const create = async (req, res) => {
     const foodName = req.body.foodName;
@@ -33,6 +34,46 @@ const create = async (req, res) => {
         });
 };
 
+//checking if they've tried to send an empty string
+const hasEmptyValues = (updates) => {
+    console.log(updates);
+    return Object.values(updates).some((update) => {
+        if (update instanceof Array) {
+            return update.some(ing => ing.trim() === "") || update.length < 1;
+        }
+        if (update instanceof Number) {
+            return update === 0;
+        }
+
+        console.log(update);
+        return update.trim() === "";
+    });
+}
+
+const edit = async (req, res) => {
+    const updates = req.body.updates;
+    const menuItemId = req.body.menuItemId;
+    const restaurantId = req.user_id;
+    
+    if (hasEmptyValues(updates)) {
+        return res.status(400).json({
+            message:
+            "Values cannot be empty.",
+        });
+    }
+
+    let menuItem;
+    try {
+        menuItem = await MenuItem.findByIdAndUpdate(menuItemId, updates, {new: true});
+    } catch (err) {
+        console.error(err);
+        return res.status(400).json({ message: "Something went wrong" });
+    }
+
+    const token = generateToken(restaurantId);
+    return res.status(201).json({ message: "Menu Item successfully updated", menuItem, token });
+};
+
 //get all menu items for a restaurant
 const getAll = async (req, res) => {
     const restaurantId = req.params.restaurantId;
@@ -53,6 +94,7 @@ const getAll = async (req, res) => {
 
 const MenuItemController = {
     create: create,
-    getAll: getAll
+    getAll: getAll,
+    edit: edit
 };
 module.exports = MenuItemController;

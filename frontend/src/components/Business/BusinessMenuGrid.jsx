@@ -39,17 +39,20 @@ function BusinessMenuGrid({items, setItems, token, setToken, setMenuMessage, men
   return (
     <>
       <div className="business-menu-container">
-        {items.map((item) => (
-          <BusinessMenuItem 
-            key={item._id} 
-            item={item} 
-            setErrorMessage={setErrorMessage}
-            setItems={setItems} 
-            token={token}
-            errorMessage={errorMessage} 
-            setMenuMessage={setMenuMessage}
-          /> 
-        ))}
+        {items.map((item) => {
+          console.log(item);
+          return (
+            <BusinessMenuItem 
+              key={item._id} 
+              item={item} 
+              setErrorMessage={setErrorMessage}
+              setItems={setItems} 
+              token={token}
+              errorMessage={errorMessage} 
+              setMenuMessage={setMenuMessage}
+            /> 
+          )
+          })}
       </div>
     </>
   );

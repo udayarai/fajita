@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createMenu } from "../../services/menuItem";
+import { createMenu, editMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
 export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage, setMenuMessage, existingItem=null}) => {
@@ -21,13 +21,43 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
     } 
   }, [existingItem]);
 
+  const ingredientsEqual = () => {
+    for (let ingredient of ingredients) {
+      for (let existingIngredient of existingItem.ingredients) {
+        if (ingredient.toUpperCase() !== existingIngredient.toUpperCase()) {
+          return false;
+        }
+      }
+    }
+
+    return true;
+  };
+
+  const getUpdates = () => { //checks if values have changed, if so, are added to updates object for calling editMenu service
+    const updates = {};
+    if (foodName.toUpperCase() !== existingItem.foodName.toUpperCase()) 
+      updates.foodName = foodName;
+    if (price !== existingItem.price)
+      updates.price = price;
+    if (description.toUpperCase() !== existingItem.description.toUpperCase())
+      updates.description = description;
+    if (category.toUpperCase() !== existingItem.category.toUpperCase())
+      updates.category = category;
+    if (image.toUpperCase() !== existingItem.image.toUpperCase())
+      updates.image = image;
+    if (!ingredientsEqual())
+      updates.ingredients = ingredients;
+    return updates;
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
 
     let result;
 
     if (existingItem) { //edit menu item
-      result = [];
+      const updates = getUpdates();
+      result = await editMenu(updates, existingItem._id, token);
     } else { //add menu item
       result = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
     } 
@@ -39,7 +69,13 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
 
     dialog.current.close();
     clearFields();
-    setItems(prevItems => [...prevItems, result.data.menuItem]);
+    setItems(prevItems => {
+      const newItemsList = existingItem 
+        ? prevItems.filter(item => item._id !== existingItem._id) //remove the old pre-edited version
+        : [...prevItems]; 
+      newItemsList.push(result.data.menuItem); //add the new, edited version of the item
+      return newItemsList;
+    });
     setMenuMessage(null);
   }
 
