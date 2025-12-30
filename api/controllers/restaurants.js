@@ -152,7 +152,7 @@ const getRestaurantInfo = async (req, res) => {
   if (!restaurant) { //don't think it's even possible for this to occur but just incase
     return res.status(404).json({message: "Your restaurant details could not be found"});
   }
-
+  
   const token = generateToken(restaurantId);
   return res.status(200).json({restaurant, token});
 };
