@@ -1,16 +1,22 @@
 import { useEffect, useState } from "react";
 import { getRestaurantOrderHistory } from "../../services/restaurants";
 import "./OrderHistory.css"
+import { useNavigate } from "react-router-dom";
 
 export const OrderHistory = ({token, setToken}) => {
   const [orderHistory, setOrderHistory] = useState(null);
   const [orderMessage, setOrderMessage] = useState(null);
+  const navigate = useNavigate();
   
   useEffect(() => {
     const fetchOrderHistory = async () => {
       const result = await getRestaurantOrderHistory(token);
 
       if (!result.ok) {
+        if (result.status === 400) { //this is an auth error which likely means their session has timed out
+          return navigate("/business/login");
+        }
+        
         setOrderMessage(result.error);
         return;
       }

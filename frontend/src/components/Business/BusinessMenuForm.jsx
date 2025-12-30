@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createMenu, editMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
+import { useNavigate } from "react-router-dom";
 
 export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage, setMenuMessage, existingItem=null}) => {
   const [foodName, setFoodName] = useState("");
@@ -9,6 +10,7 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (existingItem) {
@@ -63,6 +65,10 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
     } 
     
     if (!result.ok) {
+      if (result.status === 400) { //this is an auth error which likely means their session has timed out
+        return navigate("/business/login");
+      }
+
       setErrorMessage(result.error);
       return;
     }
@@ -70,11 +76,13 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
     dialog.current.close();
     clearFields();
     setItems(prevItems => {
-      const newItemsList = existingItem 
-        ? prevItems.filter(item => item._id !== existingItem._id) //remove the old pre-edited version
-        : [...prevItems]; 
-      newItemsList.push(result.data.menuItem); //add the new, edited version of the item
-      return newItemsList;
+      if (existingItem) {
+        const newArray = [...prevItems]
+        const existingItemIndex = newArray.findIndex(item => item._id === existingItem._id);
+        newArray[existingItemIndex] = result.data.menuItem;
+        return newArray;
+      }
+      return [...prevItems, result.data.menuItem];
     });
     setMenuMessage(null);
   }

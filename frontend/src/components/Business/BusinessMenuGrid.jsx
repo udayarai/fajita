@@ -23,7 +23,7 @@ function BusinessMenuGrid({items, setItems, token, setToken, setMenuMessage, men
       }
 
       //if we've reached here it means fetching items has returned a bad response that is not 404
-      navigate("/business/login");
+      return navigate("/business/login");
 
     })
     .catch((err) => {

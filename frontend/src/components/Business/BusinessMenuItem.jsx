@@ -25,7 +25,11 @@ function BusinessMenuItem({
       <div className="menu-item">
         <h4 className="food-title">{item.foodName}</h4>
         <p className="food-price">£{item.price}</p>
-        {item.image && <img src={item.image} alt={item.foodName} />}
+        {item.image && (
+					<div className="image-container">
+						<img src={item.image} alt={item.foodName} />
+					</div>
+				)}
         <div className="buttons-row">
           <button className="edit-button" onClick={editItem}>
             Edit

@@ -10,7 +10,7 @@ export const BusinessMenu = ({token, setToken}) => {
   const dialog = useRef();
 
   return (
-    <> 
+    <div className="business-manage-menu"> 
       <h3>Menu</h3>
       <button 
         className="manage-menu-button"
@@ -38,7 +38,7 @@ export const BusinessMenu = ({token, setToken}) => {
         errorMessage={errorMessage}
         setErrorMessage={setErrorMessage}
       />
-    </>
+    </div>
              
   );
 }

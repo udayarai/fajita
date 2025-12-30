@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
 }
 
 .order-container {
@@ -11,6 +12,8 @@
   flex-direction: column;
   width: 70%;
   margin-bottom: 1rem;
+  min-width: 20rem;
+  max-width: 40rem;
 }
 
 .top-order-container {
@@ -52,6 +55,10 @@
   width: 33%;
 }
 
-.order-time, .order-date {
+.order-time {
   border-right: 1px solid black;
+}
+
+.order-total-price {
+  border-left: 1px solid black;
 }
