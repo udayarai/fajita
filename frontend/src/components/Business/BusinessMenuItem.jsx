@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import BusinessMenuForm from "./BusinessMenuForm";
 import "./BusinessMenuItem.css";
+import { removeMenuItem } from "../../services/menuItem";
 
 function BusinessMenuItem({
   item,
@@ -16,8 +17,16 @@ function BusinessMenuItem({
     dialog.current.showModal();
   };
 
-  const removeItem = () => {
-    //call function from services to remove menu item
+  const removeItem = async () => {
+		const result = await removeMenuItem(item._id, token);
+		if (result.ok) {
+			setItems(prevItems => {
+				const items = prevItems.filter(i => i._id !== item._id);
+				return items;
+			});
+		} else {
+			console.log(`Something went wrong: ${result.error}`);
+		}
   };
 
   return (

@@ -69,11 +69,31 @@ const edit = async (req, res) => {
     }
 
     if (!menuItem) {
-        return res.status(400).json({ message: "Menu item could not be found" });
+        return res.status(404).json({ message: "Menu item could not be found" });
     }
 
     const token = generateToken(restaurantId);
     return res.status(200).json({ message: "Menu item successfully updated", menuItem, token });
+};
+
+const remove = async (req, res) => {
+    const menuItemId = req.body.menuItemId;
+    const restaurantId = req.user_id;
+
+    let menuItem;
+    try {
+        menuItem = await MenuItem.findByIdAndDelete(menuItemId);
+    } catch (err) {
+        console.error(err);
+        return res.status(400).json({ message: "Something went wrong" });
+    }
+
+    if (!menuItem) {
+        return res.status(404).json({ message: "Menu item could not be found" });
+    }
+
+    const token = generateToken(restaurantId);
+    return res.status(200).json({ message: "Menu item successfully deleted", token });
 };
 
 //get all menu items for a restaurant
@@ -95,8 +115,9 @@ const getAll = async (req, res) => {
 
 
 const MenuItemController = {
-    create: create,
-    getAll: getAll,
-    edit: edit
+    create,
+    getAll,
+    edit,
+    remove
 };
 module.exports = MenuItemController;

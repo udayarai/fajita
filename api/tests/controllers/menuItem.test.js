@@ -192,7 +192,7 @@ describe("/menuItem", () => {
     });
     
     describe("POST, when updating info but menuItem doesn't exist", () => {
-        test("a 400 response with appropriate error message", async () => {
+        test("a 404 response with appropriate error message", async () => {
             const menuItemId = new mongoose.Types.ObjectId();
             const response = await request(app)
                 .post("/menuItem/edit")
@@ -206,7 +206,61 @@ describe("/menuItem", () => {
                     menuItemId
                 });
 
-            expect(response.statusCode).toBe(400);
+            expect(response.statusCode).toBe(404);
+            expect(response.body.message).toBe("Menu item could not be found");
+        });
+    });
+
+    describe("DELETE, when removing an existing Menu Item", () => {
+        test("a 200 response with success message", async () => {
+            let menuItem = new MenuItem({
+                foodName: "Large Pizza with Chicken",
+                restaurantId,
+                price: 12,
+                description: "A large cheesy pizza with Chicken"
+            })
+
+            menuItem = await menuItem.save();
+
+            const response = await request(app)
+                .delete("/menuItem/remove")
+                .set("Authorization", `Bearer ${token}`)
+                .send({menuItemId: menuItem._id});
+
+            expect(response.statusCode).toBe(200);
+            expect(response.body.message).toBe("Menu item successfully deleted");
+        });
+
+        test("the menu item is deleted", async () => {
+            let menuItem = new MenuItem({
+                foodName: "Large Pizza with Chicken",
+                restaurantId,
+                price: 12,
+                description: "A large cheesy pizza with Chicken"
+            })
+
+            menuItem = await menuItem.save();
+
+            const response = await request(app)
+                .delete("/menuItem/remove")
+                .set("Authorization", `Bearer ${token}`)
+                .send({menuItemId: menuItem._id});
+
+            const allItems = await MenuItem.find({});
+            expect(allItems.length).toBe(0);
+        });
+    });
+
+    describe("DELETE, when removing a Menu Item that doesn't exist", () => {
+        test("a 404 response with appropriate error message", async () => {
+            const menuItemId = new mongoose.Types.ObjectId();
+
+            const response = await request(app)
+                .delete("/menuItem/remove")
+                .set("Authorization", `Bearer ${token}`)
+                .send({menuItemId});
+
+            expect(response.statusCode).toBe(404);
             expect(response.body.message).toBe("Menu item could not be found");
         });
     });

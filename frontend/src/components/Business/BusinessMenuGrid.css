@@ -13,15 +13,15 @@
   border-radius: 8px;
 }
 
-@media (max-width: 1386px) {
+@media (min-width: 1936px) {
   .business-menu-container {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-@media (min-width: 1860px) {
+@media (max-width: 1386px) {
   .business-menu-container {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

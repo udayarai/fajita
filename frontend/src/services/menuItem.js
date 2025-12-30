@@ -36,7 +36,10 @@ export async function createMenu(
 }
 
 export async function editMenu(updates, menuItemId, token) {
-  const payload = {updates, menuItemId};
+  const payload = {
+    updates, 
+    menuItemId
+  };
 
   const requestOptions = {
     method: "POST",
@@ -48,6 +51,25 @@ export async function editMenu(updates, menuItemId, token) {
   };
 
   const response = await fetch(`${BACKEND_URL}/menuItem/edit`, requestOptions);
+
+  return responseHandler(response);
+}
+
+export async function removeMenuItem(menuItemId, token) {
+  const payload = {
+    menuItemId
+  };
+
+  const requestOptions = {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  };
+
+  const response = await fetch(`${BACKEND_URL}/menuItem/remove`, requestOptions);
 
   return responseHandler(response);
 }
