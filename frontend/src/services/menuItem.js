@@ -1,6 +1,8 @@
 // docs: https://vitejs.dev/guide/env-and-mode.html
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
+import { responseHandler } from "./restaurants";
+
 export async function createMenu(foodName, price, description, category, image, ingredients, token) {
     const payload = {
         foodName: foodName,
@@ -21,13 +23,8 @@ export async function createMenu(foodName, price, description, category, image, 
     };
 
     const response = await fetch(`${BACKEND_URL}/menuItem`, requestOptions);
-
-    if (response.status !== 201) {
-        throw new Error(`Failed to create menu item. Status code: ${response.status}`);
-    }
-
-    const responseData = await response.json();
-    return responseData.menuItem;  //return the created menu item (single object)
+    
+    return responseHandler(response);
 }
 
 export async function getAllMenuItems(restaurantId, token) {

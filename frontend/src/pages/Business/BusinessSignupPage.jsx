@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createRestaurant } from "../../services/restaurants";
-import "../Business/Styling/businessSignUp.css";
+import "../Business/Styling/BusinessSignUp.css";
 
 export const BusinessSignupPage = () => {
   const [companyName, setCompanyName] = useState("");

@@ -1,0 +1,20 @@
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+}
+
+.left-column, .middle-column, .right-column {
+  width: 33.33%;
+}
+
+.left-column {
+  background-color: #FCDDBC;
+}
+
+.middle-column {
+  background-color: #BC4749;
+}
+
+.right-column {
+  background-color: #FCDDBC;
+}

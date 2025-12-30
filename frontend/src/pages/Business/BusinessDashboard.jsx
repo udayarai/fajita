@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { RestaurantInfo } from "../../components/Business/RestaurantInfo";
 import { OrderHistory } from "../../components/Business/OrderHistory";
+import "./Styling/BusinessDashboard.css";
+import { BusinessMenu } from "../../components/Business/BusinessMenu";
 
 export const BusinessDashboard = () => {
   const [token, setToken] = useState(localStorage.getItem("businessToken"));
@@ -23,10 +25,18 @@ export const BusinessDashboard = () => {
 
   return (
     <>
-      <h2>This is the Business Dashboard</h2>
-      <RestaurantInfo token={token} setToken={setToken}/>
-      <OrderHistory token={token} setToken={setToken}/>
-      <Link to="/business/manage"><button>Manage Menu</button></Link>
+      <h2>Business Dashboard</h2>
+      <div className="dashboard-container">
+        <div className="left-column">
+          <RestaurantInfo token={token} setToken={setToken}/>
+        </div>
+        <div className="middle-column">
+          <OrderHistory token={token} setToken={setToken}/>
+        </div>
+        <div className="right-column">  
+        <BusinessMenu token={token} setToken={setToken} />
+        </div>
+      </div>
     </>
   )
 };

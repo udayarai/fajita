@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getRestaurantOrderHistory } from "../../services/restaurants";
+import "./OrderHistory.css"
 
 export const OrderHistory = ({token, setToken}) => {
   const [orderHistory, setOrderHistory] = useState(null);
@@ -27,25 +28,43 @@ export const OrderHistory = ({token, setToken}) => {
     const [date, time] = dateTimeString.split("T");
     const [year, month, day] = date.split("-");
     const [hour, minutes] = time.split(":");
-    return `${day}/${month}/${year} at ${hour}:${minutes}`;
+    return [`${day}/${month}/${year}`, `${hour}:${minutes}`];
   }
 
   return (
-    <div>
+    <div className="order-history-container">
       <h3>Order History</h3>
       {orderMessage ?
-        <h4>{orderMessage}</h4> 
+        <p>{orderMessage}</p> 
       :
       orderHistory && orderHistory.map(order => {
-        return (<div key={order._id}>
-          <p>{formatDateTimeString(order.createdAt)}</p>
-          <p>Total Price: £{order.total}</p>
-          <h4>Items:</h4>
-          {order.itemsOrdered.map((orderItem) => {
-            return (
-              <p key={orderItem.item._id}>{orderItem.quantity}x {orderItem.item.foodName}: £{orderItem.item.price}</p>
-            );
-          })}
+        const [date, time] = formatDateTimeString(order.createdAt);
+        let missingCount = 0;
+        return (
+          <div key={order._id} className="order-container">
+            <div className="top-order-container">
+              <div className="top-order-container-first-row">
+                <p className="order-id">Order ID: {order._id}</p>
+              </div>
+              <div className="top-order-container-second-row">
+                <p className="order-time">{time}</p>
+                <p className="order-date">{date}</p>
+                <p className="order-total-price">£{order.total}</p>
+              </div>
+            </div>
+            <div className="bottom-order-container">
+              <h4 className="items-title">Items:</h4>
+                {order.itemsOrdered.map((orderItem) => {
+                  if (!orderItem.item) {
+                    missingCount++;
+                    return <p className="order-item" key={missingCount}>Item not found</p> //item has been deleted from database at some point since the order was placed :/
+                  }
+                  const itemPrice = orderItem.quantity*orderItem.item.price;
+                  return (
+                    <p className="order-item" key={orderItem.item._id}>{orderItem.quantity}x {orderItem.item.foodName}: £{itemPrice}</p>
+                  );
+                })}
+            </div>
         </div>);
       })}
     </div>

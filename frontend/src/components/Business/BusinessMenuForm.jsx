@@ -1,28 +1,38 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
+export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage, setMenuMessage}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
-  const navigate = useNavigate();
 
   async function handleSubmit(event) {
     event.preventDefault();
-    try {
-      const menuItem = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
-      setItems(prevItems => [...prevItems, menuItem]);
-      setMenuMessage(null);
-    } catch (err) {
-      console.error(err);
-      return navigate("/business/login");
+    const result = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
+
+    if (!result.ok) {
+      setErrorMessage(result.error);
+      return;
     }
+
+    dialog.current.close();
+    clearFields();
+    setItems(prevItems => [...prevItems, result.data.menuItem]);
+    setMenuMessage(null);
   }
+
+  const clearFields = () => {
+    setFoodName("");
+    setPrice("");
+    setDescription("");
+    setCategory("");
+    setImage("");
+    setIngredients("");
+  };
 
   const handleChange = (event, handler) => {
     handler(event.target.value)
@@ -30,7 +40,12 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
 
   return (
     <div className="menu-form-container">
-      <h2>Add Menu Item</h2>
+        <button onClick={() => {
+          dialog.current.close()
+          clearFields();
+        }}
+          className="close-button">X</button>
+      <h2 className="add-menu-item-title">Add Menu Item</h2>
       <form onSubmit={handleSubmit}>
         <label htmlFor="foodName">Food Name:</label>
         <input
@@ -38,6 +53,7 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
           type="text"
           value={foodName}
           onChange={(e) => handleChange(e, setFoodName)}
+          required
         />
 
         <label htmlFor="price">Price:</label>
@@ -46,6 +62,7 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
           type="number"
           value={price}
           onChange={(e) => handleChange(e, setPrice)}
+          required
         />
 
         <label htmlFor="description">Description:</label>
@@ -79,8 +96,8 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
           value={ingredients}
           onChange={(e) => handleChange(e, setIngredients)}
         />
-
-        <input type="submit" value="Submit" />
+        {errorMessage && <p style={{color: "red", marginTop: "0"}}>{errorMessage}</p>}
+        <input type="submit" value="Add" />
       </form>
     </div>
   );
