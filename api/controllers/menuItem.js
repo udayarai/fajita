@@ -36,16 +36,14 @@ const create = async (req, res) => {
 
 //checking if they've tried to send an empty string
 const hasEmptyValues = (updates) => {
-    console.log(updates);
     return Object.values(updates).some((update) => {
         if (update instanceof Array) {
             return update.some(ing => ing.trim() === "") || update.length < 1;
         }
-        if (update instanceof Number) {
+        if (typeof update === "number") {
             return update === 0;
         }
 
-        console.log(update);
         return update.trim() === "";
     });
 }
@@ -70,8 +68,12 @@ const edit = async (req, res) => {
         return res.status(400).json({ message: "Something went wrong" });
     }
 
+    if (!menuItem) {
+        return res.status(400).json({ message: "Menu item could not be found" });
+    }
+
     const token = generateToken(restaurantId);
-    return res.status(201).json({ message: "Menu Item successfully updated", menuItem, token });
+    return res.status(201).json({ message: "Menu item successfully updated", menuItem, token });
 };
 
 //get all menu items for a restaurant

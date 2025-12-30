@@ -8,8 +8,10 @@ const { generateToken } = require("../../lib/token");
 
 require("../mongodb_helper");
 
-describe("/menuItems", () => { 
-    const addTestRestaurant = async () => {
+describe("/menuItem", () => { 
+    let token;
+    let restaurantId;
+    beforeAll(async () => {
         let restaurant = new Restaurant({
             email: "burgerking@gmail.com",
             password: "BurgerKing!23",
@@ -19,13 +21,9 @@ describe("/menuItems", () => {
         })
 
         restaurant = await restaurant.save();
-        return restaurant._id;
-    }
-
-    addTestRestaurant().then(id => {
-        token = generateToken(id);
+        restaurantId = restaurant._id;
+        token = generateToken(restaurantId);
     });
-    
 
     //deletes all menu items before each test so tests do not interfere with each other
     beforeEach(async () => {
@@ -137,4 +135,79 @@ describe("/menuItems", () => {
             expect(response.statusCode).toBe(400);
         })
     })
+
+    describe("POST, when updating foodName, price, and description", () => {
+        test("the response code is 201", async () => {
+            let menuItem = new MenuItem({
+                foodName: "Large Pizza with Chicken",
+                restaurantId,
+                price: 12,
+                description: "A large cheesy pizza with Chicken"
+            })
+
+            menuItem = await menuItem.save();
+
+            const response = await request(app)
+                .post("/menuItem/edit")
+                .set("Authorization", `Bearer ${token}`)
+                .send({
+                    updates: {
+                        foodName: "Medium Pizza with Bacon",
+                        price: 11,
+                        description: "A medium cheesy pizza with Bacon"
+                    }, 
+                    menuItemId: (menuItem._id)
+                });
+
+            expect(response.statusCode).toBe(201);
+            
+        });
+
+        test("a menu item is created", async () => {
+            let menuItem = new MenuItem({
+                foodName: "Large Pizza with Chicken",
+                restaurantId,
+                price: 12,
+                description: "A large cheesy pizza with Chicken"
+            })
+
+            menuItem = await menuItem.save();
+
+            const response = await request(app)
+                .post("/menuItem/edit")
+                .set("Authorization", `Bearer ${token}`)
+                .send({
+                    updates: {
+                        foodName: "Medium Pizza with Bacon",
+                        price: 11,
+                        description: "A medium cheesy pizza with Bacon"
+                    }, 
+                    menuItemId: String(menuItem._id)
+                });
+
+            expect(response.body.menuItem.foodName).toBe("Medium Pizza with Bacon");
+            expect(response.body.menuItem.price).toBe(11);
+            expect(response.body.menuItem.description).toBe("A medium cheesy pizza with Bacon");
+        })
+    });
+    
+    describe("POST, when updating name but menuItem doesn't exist", () => {
+        test("a 400 response with appropriate error message", async () => {
+            const menuItemId = new mongoose.Types.ObjectId();
+            const response = await request(app)
+                .post("/menuItem/edit")
+                .set("Authorization", `Bearer ${token}`)
+                .send({
+                    updates: {
+                        foodName: "Medium Pizza with Bacon",
+                        price: 11,
+                        description: "A medium cheesy pizza with Bacon"
+                    }, 
+                    menuItemId
+                });
+
+            expect(response.statusCode).toBe(400);
+            expect(response.body.message).toBe("Menu item could not be found");
+        });
+    });
 });
