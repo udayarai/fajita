@@ -10,7 +10,6 @@ import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
 import Order from "./pages/Resturant/Order";
-import { BusinessManageMenuPage } from "./pages/Business/BusinessManageMenuPage";
 import { BusinessAccountPage } from "./pages/Business/BusinessAccountPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import BusinessNavBar from "./components/Business/BusinessNavBar";
@@ -96,16 +95,6 @@ const router = createBrowserRouter([
   {
     path: "/menuItem/order-summary",
     element: <Order />
-  },
-  {
-    path: "/business/manage",
-    element: (
-      <ProtectedRoute tokenName="businessToken">
-        <BusinessNavigationBar>
-          <BusinessManageMenuPage />
-        </BusinessNavigationBar>
-      </ProtectedRoute>
-    ),
   },
   {
     path: "/business/account",
