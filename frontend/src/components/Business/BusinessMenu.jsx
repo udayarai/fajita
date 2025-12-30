@@ -8,13 +8,13 @@ export const BusinessMenu = ({token, setToken}) => {
   const [menuMessage, setMenuMessage] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
   const dialog = useRef();
+
   return (
     <> 
       <h3>Menu</h3>
       <button 
         className="manage-menu-button"
         onClick={() => {
-          setErrorMessage("");
           dialog.current.showModal();
         }}
       >Add Item</button>
@@ -35,6 +35,8 @@ export const BusinessMenu = ({token, setToken}) => {
         setToken={setToken} 
         menuMessage={menuMessage} 
         setMenuMessage={setMenuMessage}
+        errorMessage={errorMessage}
+        setErrorMessage={setErrorMessage}
       />
     </>
              

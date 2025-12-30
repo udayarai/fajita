@@ -34,7 +34,7 @@ export const BusinessDashboard = () => {
           <OrderHistory token={token} setToken={setToken}/>
         </div>
         <div className="right-column">  
-        <BusinessMenu token={token} setToken={setToken} />
+          <BusinessMenu token={token} setToken={setToken} />
         </div>
       </div>
     </>

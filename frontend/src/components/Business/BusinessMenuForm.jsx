@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage, setMenuMessage}) => {
+export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage, setMenuMessage, existingItem=null}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
@@ -10,10 +10,28 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const result = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
+  useEffect(() => {
+    if (existingItem) {
+      setFoodName(existingItem.foodName);
+      setPrice(existingItem.price);
+      setDescription(existingItem.description);
+      setCategory(existingItem.category);
+      setImage(existingItem.image);
+      setIngredients(existingItem.ingredients);
+    } 
+  }, [existingItem]);
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    let result;
+
+    if (existingItem) { //edit menu item
+      result = [];
+    } else { //add menu item
+      result = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
+    } 
+    
     if (!result.ok) {
       setErrorMessage(result.error);
       return;
@@ -32,6 +50,7 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
     setCategory("");
     setImage("");
     setIngredients("");
+    setErrorMessage("");
   };
 
   const handleChange = (event, handler) => {
@@ -97,7 +116,9 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
           onChange={(e) => handleChange(e, setIngredients)}
         />
         {errorMessage && <p style={{color: "red", marginTop: "0"}}>{errorMessage}</p>}
-        <input type="submit" value="Add" />
+        <input type="submit" value={
+          existingItem ? "Edit" : "Add"
+        } />
       </form>
     </div>
   );
