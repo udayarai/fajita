@@ -56,6 +56,7 @@ function Order() {
             localStorage.removeItem("restaurantId");
             //can navigate to other pages like checkout 
             alert("You have successfully placed an order");
+            return navigate("/");
         } catch (err) {
             console.error(err);
             alert("Failed to place order")
