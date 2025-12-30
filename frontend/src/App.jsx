@@ -110,11 +110,11 @@ const router = createBrowserRouter([
   {
     path: "/business/account",
     element: (
-      // <ProtectedRoute tokenName="businessToken">
+      <ProtectedRoute tokenName="businessToken">
         <BusinessNavigationBar>
         <BusinessAccountPage />
         </BusinessNavigationBar>
-      // </ProtectedRoute>
+      </ProtectedRoute>
     ),
   }
 ]);
