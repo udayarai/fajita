@@ -23,7 +23,7 @@ function BusinessMenuItem({
   return (
     <>
       <div className="menu-item">
-        <h4 className="food-title">{item.foodName}</h4>
+        <h4 className="food-title" title={item.foodName}>{item.foodName}</h4>
         <p className="food-price">£{item.price}</p>
         {item.image && (
 					<div className="image-container">
