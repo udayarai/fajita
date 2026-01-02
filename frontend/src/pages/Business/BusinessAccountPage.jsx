@@ -7,7 +7,8 @@ import "./Styling/BusinessAccount.css";
 export function BusinessAccountPage() {
   const [token, setToken] = useState(localStorage.getItem("businessToken"));
   const [errorMessage, setErrorMessage] = useState(null);
-  const [restaurant, setRestaurant] = useState({});
+  const [restaurantInfo, setRestaurantInfo] = useState({});
+  const [password, setPassword] = useState(""); //password works differently because it's not fetched from info
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -31,23 +32,28 @@ export function BusinessAccountPage() {
       restaurantDetails.labels = restaurantDetails.labels.join(",");
       delete restaurantDetails.rating; //rating can't be changed so don't need it
 
-      setRestaurant(restaurantDetails);
+      setRestaurantInfo(restaurantDetails);
     };
 
     fetchRestaurantInfo();
   }, [token]);
 
   const updateInfo = (event, item) => {
-    const newRestaurantDetails = {...restaurant};
+    const newRestaurantDetails = {...restaurantInfo};
     newRestaurantDetails[item] = event.target.value;
-    setRestaurant(newRestaurantDetails);
+    setRestaurantInfo(newRestaurantDetails);
   };
 
   const handleUpdateAccount = async (e) => {
     e.preventDefault();
     setErrorMessage(null);
+    let fullRestaurantInfo = {...restaurantInfo};
 
-    const response = await updateRestaurantInfo(token, restaurant);
+    if (password) {
+      fullRestaurantInfo = {...restaurantInfo, password}
+    }
+
+    const response = await updateRestaurantInfo(token, fullRestaurantInfo);
 
     if (!response.ok) {
       if (response.status === 401) { //JWT token has expired
@@ -60,12 +66,7 @@ export function BusinessAccountPage() {
       return setErrorMessage("No changes were made");
     }
 
-    setRestaurant(prevInfo => {
-      const newInfo = {...prevInfo};
-      delete newInfo.password;
-      return newInfo;
-    });
-    
+    setPassword("");
     alert("Your account was updated!");
   };
 
@@ -77,7 +78,7 @@ export function BusinessAccountPage() {
         <input
           id="companyName"
           type="text"
-          value={restaurant.companyName || ""}
+          value={restaurantInfo.companyName || ""}
           onChange={e => updateInfo(e, "companyName")}
         />
         <h2>Email</h2>
@@ -85,7 +86,7 @@ export function BusinessAccountPage() {
         <input
           id="email"
           type="email"
-          value={restaurant.email || ""}
+          value={restaurantInfo.email || ""}
           onChange={e => updateInfo(e, "email")}
         />
         <h2>Password</h2>
@@ -93,9 +94,9 @@ export function BusinessAccountPage() {
         <input
           id="password"
           type="password"
-          value={restaurant.password || ""}
+          value={password}
           placeholder="Update password"
-          onChange={e => updateInfo(e, "password")}
+          onChange={e => setPassword(e.target.value)}
           autoComplete="new-password"
         />
         <h2>Address</h2>
@@ -103,7 +104,7 @@ export function BusinessAccountPage() {
         <input
           id="address"
           type="text"
-          value={restaurant.address || ""}
+          value={restaurantInfo.address || ""}
           onChange={e => updateInfo(e, "address")}
         />
         <h2>Description</h2>
@@ -111,7 +112,7 @@ export function BusinessAccountPage() {
         <input
           id="description"
           type="text"
-          value={restaurant.description || ""}
+          value={restaurantInfo.description || ""}
           onChange={e => updateInfo(e, "description")}
         />
         <h2>Labels</h2>
@@ -119,7 +120,7 @@ export function BusinessAccountPage() {
         <input
           id="labels"
           type="text"
-          value={restaurant.labels || ""}
+          value={restaurantInfo.labels || ""}
           onChange={e => updateInfo(e, "labels")}
         />
         {errorMessage && <p className="error-message">{errorMessage}</p>}
