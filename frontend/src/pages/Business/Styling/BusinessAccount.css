@@ -7,3 +7,8 @@
 .update-submit-button {
   margin-top: 1rem;
 }
+
+.error-message {
+  color: red;
+  margin-bottom: 0;
+}

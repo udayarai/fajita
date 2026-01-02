@@ -56,9 +56,17 @@ export function BusinessAccountPage() {
       return setErrorMessage(response.error);
     }
 
-    if (response.status === 201) { //backend sends 200 if no changes are made, so this makes sure changes were actually made
-      alert("Your account was updated!");
+    if (response.status === 200) { //backend sends 200 if no changes are made, and 201 if changes were made
+      return setErrorMessage("No changes were made");
     }
+
+    setRestaurant(prevInfo => {
+      const newInfo = {...prevInfo};
+      delete newInfo.password;
+      return newInfo;
+    });
+    
+    alert("Your account was updated!");
   };
 
   return (
