@@ -2,6 +2,7 @@ import { useRef } from "react";
 import BusinessMenuForm from "./BusinessMenuForm";
 import "./BusinessMenuItem.css";
 import { removeMenuItem } from "../../services/menuItem";
+import { useNavigate } from "react-router-dom";
 
 function BusinessMenuItem({
   item,
@@ -12,6 +13,7 @@ function BusinessMenuItem({
   setMenuMessage,
 }) {
   const dialog = useRef();
+	const navigate = useNavigate();
 
   const editItem = () => {
     dialog.current.showModal();
@@ -26,6 +28,7 @@ function BusinessMenuItem({
 			});
 		} else {
 			console.log(`Something went wrong: ${result.error}`);
+			return navigate("/business/login");
 		}
   };
 

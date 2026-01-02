@@ -13,12 +13,12 @@ export const OrderHistory = ({token, setToken}) => {
       const result = await getRestaurantOrderHistory(token);
 
       if (!result.ok) {
-        if (result.status === 400) { //this is an auth error which likely means their session has timed out
-          return navigate("/business/login");
+        if (result.status === 404) { //this is okay, just means there are no orders
+          setOrderMessage(result.error);
+          return;
         }
-        
-        setOrderMessage(result.error);
-        return;
+
+        return navigate("/business/login");
       }
 
       const newToken = result.data.token;

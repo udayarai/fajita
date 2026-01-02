@@ -26,7 +26,7 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
   const ingredientsEqual = () => {
     for (let ingredient of ingredients) {
       for (let existingIngredient of existingItem.ingredients) {
-        if (ingredient.toUpperCase() !== existingIngredient.toUpperCase()) {
+        if (ingredient !== existingIngredient) {
           return false;
         }
       }
@@ -37,15 +37,15 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
 
   const getUpdates = () => { //checks if values have changed, if so, are added to updates object for calling editMenu service
     const updates = {};
-    if (foodName.toUpperCase() !== existingItem.foodName.toUpperCase()) 
+    if (foodName !== existingItem.foodName) 
       updates.foodName = foodName;
     if (price !== existingItem.price)
       updates.price = price;
-    if (description.toUpperCase() !== existingItem.description.toUpperCase())
+    if (description !== existingItem.description)
       updates.description = description;
-    if (category.toUpperCase() !== existingItem.category.toUpperCase())
+    if (category !== existingItem.category)
       updates.category = category;
-    if (image.toUpperCase() !== existingItem.image.toUpperCase())
+    if (image !== existingItem.image)
       updates.image = image;
     if (!ingredientsEqual())
       updates.ingredients = ingredients;
@@ -65,7 +65,7 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
     } 
     
     if (!result.ok) {
-      if (result.status === 400) { //this is an auth error which likely means their session has timed out
+      if (result.status === 401) { //this is an auth error which likely means their session has timed out
         return navigate("/business/login");
       }
 
