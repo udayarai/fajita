@@ -3,7 +3,6 @@ const { generateToken } = require("../lib/token");
 const isValid = require("../utilities/isValid");
 const Order = require("../models/order");
 const menuItem = require("../models/menuItem");
-const mongoose = require("mongoose");
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
@@ -91,32 +90,42 @@ const logIn = async (req, res) => {
   return res.status(201).json({ message: "Logged in successfully", token });
 }
 
-//checking if they've tried to update a field that doesn't exist
-const hasValidFields = (updates, validFields) =>
-  Object.keys(updates).length > 0 &&
-  Object.keys(updates).every((item) => validFields.includes(item));
-
 //checking if they've tried to send an empty string
-const hasEmptyValues = (updates) =>
+const hasEmptyValues = (updates) => 
   Object.values(updates).some((update) => update.trim() === "");
 
 //checking if they want to update their password
 const isUpdatingPassword = (updates) =>
   Object.keys(updates).includes("password");
 
+const getChanges = async (updates, restaurantId) => {
+  const changes = {};
+  const currentDetails = await Restaurant.findById(restaurantId);
+  if (updates.labels) {
+    updates.labels = updates.labels.split(",");
+  }
+  Object.keys(updates).forEach(item => {
+    if (currentDetails[item] && String(updates[item]) !== String(currentDetails[item])) {
+      changes[item] = updates[item];
+    }
+  });
+
+  if (Object.keys(changes).length === 0) {
+    return false;
+  }
+
+  return changes;
+};
+
 //after researching, it seems it's better to have a central function to handle all account changes, but obvs with appropriate validation
 const updateRestaurantInfo = async (req, res) => {
   const updates = req.body;
   const restaurantId = req.user_id; //req.user_id is coming directly from the tokenChecker middleware
 
-  if (
-    !hasValidFields(updates, validFields) ||
-    hasEmptyValues(updates) ||
-    !updates
-  ) {
+  if (hasEmptyValues(updates) || !updates) {
     return res.status(400).json({
       message:
-        "Body must contain at least one of: companyName, description, password, labels, address",
+        "Values cannot be empty",
     });
   }
 
@@ -127,8 +136,15 @@ const updateRestaurantInfo = async (req, res) => {
     });
   }
 
+  const changes = await getChanges(updates, restaurantId);
+
+  if (!changes) {
+    const token = generateToken(restaurantId);
+    return res.status(200).json({ message: "No changes made", token });
+  }
+
   try {
-    await Restaurant.findByIdAndUpdate(restaurantId, updates);
+    await Restaurant.findByIdAndUpdate(restaurantId, changes);
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
@@ -143,7 +159,7 @@ const getRestaurantInfo = async (req, res) => {
   let restaurant;
 
   try {
-    restaurant = await Restaurant.findById(restaurantId, "companyName email address rating labels");
+    restaurant = await Restaurant.findById(restaurantId, "companyName email address description rating labels");
   } catch (err) {
     console.error(err);
     return res.status(400).json({message: "Something went wrong"});

@@ -2,158 +2,120 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getRestaurantInfo } from "../../services/restaurants";
 import { updateRestaurantInfo } from "../../services/restaurants";
+import "./Styling/BusinessAccount.css";
 
 export function BusinessAccountPage() {
-  const token = localStorage.getItem("businessToken");
-  const [restaurant, setRestaurant] = useState("");
+  const [token, setToken] = useState(localStorage.getItem("businessToken"));
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [restaurant, setRestaurant] = useState({});
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!token) {
+    if (token) {
+      localStorage.setItem("businessToken", token);
+    } else {
+      localStorage.removeItem("businessToken");
       return navigate("/business/login");
     }
   }, [token, navigate]);
 
   useEffect(() => {
-    const RestaurantInfo = async () => {
+    const fetchRestaurantInfo = async () => {
       const response = await getRestaurantInfo(token);
+
       if (!response.ok) {
-        return <>Something went wrong!</>;
+        return setToken(null);
       }
 
-      const restaurant = {
-        companyName: response.data.restaurant.companyName,
-        email: response.data.restaurant.email,
-        address: response.data.restaurant.address,
-        labels: response.data.restaurant.labels.split(","),
-        description: response.data.restaurant.description,
-        password: response.data.restaurant.password,
-      };
+      const restaurantDetails = response.data.restaurant;
+      restaurantDetails.labels = restaurantDetails.labels.join(",");
+      delete restaurantDetails.rating; //rating can't be changed so don't need it
 
-      setRestaurant(restaurant);
+      setRestaurant(restaurantDetails);
     };
 
-    if (!restaurant) {
-      RestaurantInfo();
-    }
-  });
+    fetchRestaurantInfo();
+  }, [token]);
 
-  const updateCompanyNameChange = (event) => {
-    setRestaurant({
-      ...restaurant,
-      companyName: event.target.value,
-    });
-  };
-
-  const updateEmailChange = (event) => {
-    setRestaurant({
-      ...restaurant,
-      email: event.target.value,
-    });
-  };
-  const updatePasswordChange = (event) => {
-    setRestaurant({
-      ...restaurant,
-      password: event.target.value,
-    });
-  };
-  const updateAddressChange = (event) => {
-    setRestaurant({
-      ...restaurant,
-      address: event.target.value,
-    });
-  };
-  const updateDescriptionChange = (event) => {
-    setRestaurant({
-      ...restaurant,
-      description: event.target.value,
-    });
-  };
-
-  const updateLabelsChange = (event) => {
-    setRestaurant({
-      ...restaurant,
-      labels: event.target.value,
-    });
+  const updateInfo = (event, item) => {
+    const newRestaurantDetails = {...restaurant};
+    newRestaurantDetails[item] = event.target.value;
+    setRestaurant(newRestaurantDetails);
   };
 
   const handleUpdateAccount = async (e) => {
     e.preventDefault();
-    try {
-      const response = await updateRestaurantInfo(token, restaurant);
+    setErrorMessage(null);
 
-      if (response.ok) {
-        // to trigger a refresh
-        setRestaurant(restaurant);
-        alert("Your account was updated!");
-      }
-    } catch (error) {
-      console.error("Update failed:", error);
-      alert("Could not update your account details.");
+    const response = await updateRestaurantInfo(token, restaurant);
+
+    if (!response.ok) {
+      if (response.status === 401) { //JWT token has expired
+        return setToken(null);
+      } 
+      return setErrorMessage(response.error);
+    }
+
+    if (response.status === 201) { //backend sends 200 if no changes are made, so this makes sure changes were actually made
+      alert("Your account was updated!");
     }
   };
+
   return (
     <div>
-      <h2>Update your account @{restaurant.companyName}</h2>
-      <form>
-        <label>Current Company Name:</label>
+      <h2>Update Account</h2>
+      <form autoComplete="off" className="update-form" onSubmit={handleUpdateAccount}>
+        <label htmlFor="companyName">Company Name: </label>
         <input
           id="companyName"
           type="text"
-          value={restaurant.companyName}
-          onChange={updateCompanyNameChange}
+          value={restaurant.companyName || ""}
+          onChange={e => updateInfo(e, "companyName")}
         />
-        <button onClick={handleUpdateAccount}>Update Company Name</button>
-      </form>
-      <h2>Email</h2>
-      <form>
-        <label>Current Email:</label>
+        <h2>Email</h2>
+        <label htmlFor="email">Email: </label>
         <input
           id="email"
-          type="text"
-          value={restaurant.email}
-          onChange={updateEmailChange}
+          type="email"
+          value={restaurant.email || ""}
+          onChange={e => updateInfo(e, "email")}
         />
-      </form>
-      <h2>Password</h2>
-      <form>
-        <label>Current Password:</label>
+        <h2>Password</h2>
+        <label htmlFor="password">Password: </label>
         <input
           id="password"
           type="password"
-          value={restaurant.password}
-          onChange={updatePasswordChange}
+          value={restaurant.password || ""}
+          placeholder="Update password"
+          onChange={e => updateInfo(e, "password")}
+          autoComplete="new-password"
         />
-      </form>
-      <h2>Address</h2>
-      <form>
-        <label>Current Address:</label>
+        <h2>Address</h2>
+        <label htmlFor="address">Address: </label>
         <input
           id="address"
           type="text"
-          value={restaurant.address}
-          onChange={updateAddressChange}
+          value={restaurant.address || ""}
+          onChange={e => updateInfo(e, "address")}
         />
-      </form>
-      <h2>Description</h2>
-      <form>
-        <label>Current Description:</label>
+        <h2>Description</h2>
+        <label htmlFor="description">Description: </label>
         <input
           id="description"
           type="text"
-          value={restaurant.description}
-          onChange={updateDescriptionChange}
+          value={restaurant.description || ""}
+          onChange={e => updateInfo(e, "description")}
         />
-      </form>
-      <h2>Labels</h2>
-      <form>
-        <label>Current Labels:</label>
+        <h2>Labels</h2>
+        <label htmlFor="labels">Labels: </label>
         <input
           id="labels"
           type="text"
-          value={restaurant.labels}
-          onChange={updateLabelsChange}
+          value={restaurant.labels || ""}
+          onChange={e => updateInfo(e, "labels")}
         />
+        {errorMessage && <p className="error-message">{errorMessage}</p>}
+        <input type="submit" value="Update Account" className="update-submit-button"/>
       </form>
     </div>
   );

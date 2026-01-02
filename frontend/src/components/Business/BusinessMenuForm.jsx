@@ -1,16 +1,14 @@
 import { useEffect, useState } from "react";
 import { createMenu, editMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
-import { useNavigate } from "react-router-dom";
 
-export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErrorMessage, setMenuMessage, existingItem=null}) => {
+export const BusinessMenuForm = ({setItems, token, setToken, dialog, errorMessage, setErrorMessage, setMenuMessage, existingItem=null}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (existingItem) {
@@ -66,11 +64,10 @@ export const BusinessMenuForm = ({setItems, token, dialog, errorMessage, setErro
     
     if (!result.ok) {
       if (result.status === 401) { //this is an auth error which likely means their session has timed out
-        return navigate("/business/login");
+        return setToken(null);
       }
 
-      setErrorMessage(result.error);
-      return;
+      return setErrorMessage(result.error);
     }
 
     dialog.current.close();

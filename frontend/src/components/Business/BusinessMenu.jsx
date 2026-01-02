@@ -22,6 +22,7 @@ export const BusinessMenu = ({token, setToken}) => {
         <BusinessMenuForm 
           setItems={setItems} 
           token={token} 
+          setToken={setToken}
           dialog={dialog} 
           errorMessage={errorMessage} 
           setErrorMessage={setErrorMessage} 

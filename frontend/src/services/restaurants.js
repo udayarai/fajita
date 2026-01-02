@@ -14,6 +14,7 @@ export const responseHandler = async (response) => {
 
   return {
     ok: true,
+    status: response.status,
     data
   }
 }
@@ -86,21 +87,14 @@ export const logInRestaurant = async (email, password) => {
   return responseHandler(response);
 };
 
-export const updateRestaurantInfo = async (token, updates) => {
-  // const payload = {
-  //   updates,
-  // };
-
-  console.log("=======updateRestaurantInfo=====")
-  console.log(updates)
-  
+export const updateRestaurantInfo = async (token, payload) => {
   const requestOptions = {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify(updates),
+    body: JSON.stringify(payload),
   };
 
   const response = await fetch(

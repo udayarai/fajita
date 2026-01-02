@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { RestaurantInfo } from "../../components/Business/RestaurantInfo";
 import { OrderHistory } from "../../components/Business/OrderHistory";
-import "./Styling/BusinessDashboard.css";
 import { BusinessMenu } from "../../components/Business/BusinessMenu";
+import { useNavigate } from "react-router-dom";
+import "./Styling/BusinessDashboard.css";
 
 export const BusinessDashboard = () => {
   const [token, setToken] = useState(localStorage.getItem("businessToken"));
   const navigate = useNavigate();
-  const loggedIn = token !== null;
 
   useEffect(() => {
     if (token) {
@@ -18,10 +17,6 @@ export const BusinessDashboard = () => {
       return navigate("/business/login");
     }
   }, [token, navigate]);
-
-  if (!loggedIn) {
-    return navigate("/business/login");
-  }
 
   return (
     <>

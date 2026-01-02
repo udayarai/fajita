@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import { getRestaurantOrderHistory } from "../../services/restaurants";
 import "./OrderHistory.css"
-import { useNavigate } from "react-router-dom";
 
 export const OrderHistory = ({token, setToken}) => {
   const [orderHistory, setOrderHistory] = useState(null);
   const [orderMessage, setOrderMessage] = useState(null);
-  const navigate = useNavigate();
   
   useEffect(() => {
     const fetchOrderHistory = async () => {
@@ -14,11 +12,10 @@ export const OrderHistory = ({token, setToken}) => {
 
       if (!result.ok) {
         if (result.status === 404) { //this is okay, just means there are no orders
-          setOrderMessage(result.error);
-          return;
+          return setOrderMessage(result.error);
         }
 
-        return navigate("/business/login");
+        return setToken(null); //removes token and redirects to login
       }
 
       const newToken = result.data.token;
@@ -28,7 +25,7 @@ export const OrderHistory = ({token, setToken}) => {
     };
 
     fetchOrderHistory();
-  }, []);
+  }, [token, setToken]);
 
   const formatDateTimeString = (dateTimeString) => { //expecting the format: 2025-12-18T17:18:36.396Z
     const [date, time] = dateTimeString.split("T");

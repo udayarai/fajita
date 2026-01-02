@@ -8,29 +8,25 @@ function BusinessMenuGrid({items, setItems, token, setToken, setMenuMessage, men
   const navigate = useNavigate();
   
   useEffect(() => {
-    getRestaurantMenuItems(token)
-    .then((data) => {
-      if (data.ok) {
-        setMenuMessage(null);
-        setItems(data.data.menuItems)
-        setToken(data.data.token);
-        return;
+    const fetchRestaurantMenu = async () => {
+      const result = await getRestaurantMenuItems(token);
+
+      if (!result.ok) {
+        if (result.status === 404) { //404 is okay, we don't need to redirect cause it just means they have no menu items yet
+          return setMenuMessage("No menu items found");
+        }
+
+        //if we've reached here it means fetching items has returned a bad response that is not 404
+        return setToken(null);
       }
 
-      if (data.status === 404) { //404 is okay, we don't need to redirect cause it just means they have no menu items yet
-        setMenuMessage("No menu items found");
-        return;
-      }
+      setMenuMessage(null);
+      setItems(result.data.menuItems)
+      setToken(result.data.token);
+    };
 
-      //if we've reached here it means fetching items has returned a bad response that is not 404
-      return navigate("/business/login");
-
-    })
-    .catch((err) => {
-      console.error(err);
-      navigate("/business/login");
-    })
-  }, [navigate]);
+    fetchRestaurantMenu();
+  }, [token, navigate, setItems, setMenuMessage, setToken]);
 
   if (menuMessage || !items) {
     return <p>{menuMessage}</p>

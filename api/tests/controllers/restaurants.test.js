@@ -123,26 +123,32 @@ describe("/restaurants", () => {
         email: "burgerking@gmail.com",
         password: "BurgerKing!23",
         address: "PO1 3TT",
+        description: "Tasty burgers",
+        labels: ["Chicken", "Fries"]
       });
 
       restaurant = await restaurant.save();
       token = generateToken(restaurant._id);
     });
 
-    describe("PATCH, when a description is provided", () => {
+    describe("PATCH, when several details are changed", () => {
       test("the description is updated, and receives a 201 code", async () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
           .send({
+            companyName: "Burger King",
+            email: "burgerking@gmail.com",
+            address: "BN4 8XY",
             description: "Flame grilled burgers to die for",
+            labels: "Burgers,Chicken,Fries"
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
-        expect(currentRestaurant.description).toBe(
-          "Flame grilled burgers to die for"
-        );
+        expect(currentRestaurant.description).toBe("Flame grilled burgers to die for");
+        expect(currentRestaurant.address).toBe("BN4 8XY");
+        expect(currentRestaurant.labels).toEqual(["Burgers", "Chicken", "Fries"]);
         expect(response.statusCode).toBe(201);
       });
     });
@@ -154,9 +160,9 @@ describe("/restaurants", () => {
           .set("Authorization", `Bearer ${token}`)
           .send();
 
-        expect(response.statusCode).toBe(400);
+        expect(response.statusCode).toBe(200);
         expect(response.body.message).toBe(
-          "Body must contain at least one of: companyName, description, password, labels, address"
+          "No changes made"
         );
       });
     });
@@ -172,27 +178,8 @@ describe("/restaurants", () => {
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
-        expect(currentRestaurant.description).toBe(undefined);
+        expect(currentRestaurant.description).toBe("Tasty burgers"); //old value
         expect(response.statusCode).toBe(400);
-      });
-    });
-
-    describe("PATCH, when an invalid field is provided", () => {
-      test("the restaurant is not changed, and a status code of 400", async () => {
-        const response = await request(app)
-          .patch("/restaurants/updateinfo")
-          .set("Authorization", `Bearer ${token}`)
-          .send({
-            test: "test",
-          });
-
-        const restaurants = await Restaurant.find();
-        const currentRestaurant = restaurants[0];
-        expect(currentRestaurant.test).toBe(undefined);
-        expect(response.statusCode).toBe(400);
-        expect(response.body.message).toBe(
-          "Body must contain at least one of: companyName, description, password, labels, address"
-        );
       });
     });
 

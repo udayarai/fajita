@@ -6,12 +6,17 @@ const BusinessNavBar = () => {
             <NavLink
                 to="/business"
                 className={({ isActive, isPending }) =>
-                    isPending ? "pending nav-item nav-link" : isActive ? "active nav-item nav-link" : "nav-item nav-link"
-            }>
+                    isPending ? "pending nav-item nav-link" : isActive ? "active nav-item nav-link" : "nav-item nav-link"}>
                 Dashboard
             </NavLink>
+            <NavLink
+                to="/business/account"
+                className={({ isActive, isPending }) =>
+                    isPending ? "pending nav-item nav-link" : isActive ? "active nav-item nav-link" : "nav-item nav-link"}>
+                Account
+            </NavLink>
             <NavLink 
-                 to="/business/login"
+                to="/business/login"
                 onClick={() => localStorage.removeItem("businessToken")}
                 className="nav-item nav-link">
                 Log Out
