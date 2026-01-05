@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { createOrder } from "../../services/order";
 import { getUserIdFromToken } from "../../services/authentication";
+import "./Order.css";
 
 //display order information
 //total the sum of the order - possibly done in the menuitem ccomponent?
@@ -74,7 +75,8 @@ function Order() {
   }
 
   return (
-    <div>
+    <div className="order-page">
+    <div className="receipt">
       <h1>Order Summary</h1>
       {order.map((item) => (
         <div key={item.item}>
@@ -88,6 +90,7 @@ function Order() {
 
       <button onClick={() => navigate(-1)}>Edit Order</button>
       <button onClick={handlePlaceOrder}>Place Order</button>
+      </div>
     </div>
   );
 }

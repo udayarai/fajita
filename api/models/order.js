@@ -3,6 +3,8 @@ const mongoose = require("mongoose");
 const OrderSchema = new mongoose.Schema({
   itemsOrdered:  [{
         item: { type: mongoose.Schema.Types.ObjectId, ref: "MenuItem", required: true },
+        foodName: {type: String, required: true},
+        price: {type: Number, required: true},
         quantity: { type: Number, required: true, min: 1 },
         _id: false
     }],

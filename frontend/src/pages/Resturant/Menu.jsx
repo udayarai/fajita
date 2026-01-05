@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom"; //useParams needed to
 import { createOrder } from "../../services/order";
 import { getUserIdFromToken } from "../../services/authentication";
 import MenuItem from "../../components/MenuItem";
+import "./Menu.css";
 
 function Menu() {
     const navigate = useNavigate();
@@ -74,9 +75,10 @@ function Menu() {
     }
 
     return (
-        <div>
+        <div className="menu-page">
             {/* <button onClick={handlePlaceOrder}>Place order</button> */}
             <button
+                className="review-order-btn"
                 onClick={() =>
                     navigate("/menuItem/order-summary", {
                         state: { order, restaurantId } //passing data from one route to another
@@ -85,7 +87,7 @@ function Menu() {
             >
                 Review Order
             </button>
-            <div>
+            <div className="menu-items">
                 {items.map((item) => (
                     <MenuItem
                         key={item._id}

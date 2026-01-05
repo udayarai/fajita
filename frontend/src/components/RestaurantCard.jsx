@@ -4,7 +4,7 @@ import "../pages/Home/HomePage.css"
 function RestaurantCard ({ restaurant }) {
   return (
     <div className="restaurantCard">
-    <Link to={`/menuItem/${restaurant._id}`}>
+    <Link to={`/menuItem/${restaurant._id}`} style={{width: "100%"}}>
       <h1 className="companyName">{restaurant.companyName}</h1>
       <p className="companyDescription">{restaurant.description}</p>
       <p className="companyAddress">{restaurant.address}</p>

@@ -94,7 +94,10 @@ const router = createBrowserRouter([
   },
   {
     path: "/menuItem/order-summary",
-    element: <Order />
+    element: 
+    <NavigationBar>
+      <Order />
+      </NavigationBar>
   },
   {
     path: "/business/account",

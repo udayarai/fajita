@@ -45,6 +45,7 @@ function BusinessMenuGrid({items, setItems, token, setToken, setMenuMessage, men
               token={token}
               errorMessage={errorMessage} 
               setMenuMessage={setMenuMessage}
+              setToken={setToken}
             /> 
           )
           })}

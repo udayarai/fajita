@@ -178,7 +178,7 @@ const getRestaurantOrderHistory = async (req, res) => {
   let orders;
 
   try {
-    orders = await Order.find({restaurantId}).populate("itemsOrdered.item", "-__v");
+    orders = await Order.find({restaurantId});
     
   } catch (err) {
     console.error(err);

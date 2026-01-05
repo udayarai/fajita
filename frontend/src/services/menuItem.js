@@ -96,3 +96,23 @@ export async function getAllMenuItems(restaurantId, token) {
   const responseData = await response.json();
   return responseData; //this is array of menu items
 }
+
+
+export async function changeItemAvailability(token, menuItemId, toggleStatus) {
+  const payload = {
+    menuItemId,
+    toggleStatus
+  };
+
+  const requestOptions = {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  };
+
+  const response = await fetch(`${BACKEND_URL}/menuItem`, requestOptions);
+  return responseHandler(response);
+}
