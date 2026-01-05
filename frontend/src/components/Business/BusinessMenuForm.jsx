@@ -1,28 +1,98 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { createMenu } from "../../services/menuItem";
+import { useEffect, useState } from "react";
+import { createMenu, editMenu } from "../../services/menuItem";
 import "./BusinessMenuForm.css";
 
-export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
+export const BusinessMenuForm = ({setItems, token, setToken, dialog, errorMessage, setErrorMessage, setMenuMessage, existingItem=null}) => {
   const [foodName, setFoodName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [image, setImage] = useState(""); 
   const [ingredients, setIngredients] = useState(""); 
-  const navigate = useNavigate();
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    try {
-      const menuItem = await createMenu(foodName, price, description, category, image, ingredients, token);
-      setItems(prevItems => [...prevItems, menuItem]);
-      setMenuMessage(null);
-    } catch (err) {
-      console.error(err);
-      return navigate("/business/login");
+  useEffect(() => {
+    if (existingItem) {
+      setFoodName(existingItem.foodName);
+      setPrice(existingItem.price);
+      setDescription(existingItem.description);
+      setCategory(existingItem.category);
+      setImage(existingItem.image);
+      setIngredients(existingItem.ingredients);
+    } 
+  }, [existingItem]);
+
+  const ingredientsEqual = () => {
+    for (let ingredient of ingredients) {
+      for (let existingIngredient of existingItem.ingredients) {
+        if (ingredient !== existingIngredient) {
+          return false;
+        }
+      }
     }
+
+    return true;
+  };
+
+  const getUpdates = () => { //checks if values have changed, if so, are added to updates object for calling editMenu service
+    const updates = {};
+    if (foodName !== existingItem.foodName) 
+      updates.foodName = foodName;
+    if (price !== existingItem.price)
+      updates.price = price;
+    if (description !== existingItem.description)
+      updates.description = description;
+    if (category !== existingItem.category)
+      updates.category = category;
+    if (image !== existingItem.image)
+      updates.image = image;
+    if (!ingredientsEqual())
+      updates.ingredients = ingredients;
+    return updates;
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    let result;
+
+    if (existingItem) { //edit menu item
+      const updates = getUpdates();
+      result = await editMenu(updates, existingItem._id, token);
+    } else { //add menu item
+      result = await createMenu(foodName, price, description, category, image, ingredients.split(","), token);
+    } 
+    
+    if (!result.ok) {
+      if (result.status === 401) { //this is an auth error which likely means their session has timed out
+        return setToken(null);
+      }
+
+      return setErrorMessage(result.error);
+    }
+
+    dialog.current.close();
+    clearFields();
+    setItems(prevItems => {
+      if (existingItem) {
+        const newArray = [...prevItems]
+        const existingItemIndex = newArray.findIndex(item => item._id === existingItem._id);
+        newArray[existingItemIndex] = result.data.menuItem;
+        return newArray;
+      }
+      return [...prevItems, result.data.menuItem];
+    });
+    setMenuMessage(null);
   }
+
+  const clearFields = () => {
+    setFoodName("");
+    setPrice("");
+    setDescription("");
+    setCategory("");
+    setImage("");
+    setIngredients("");
+    setErrorMessage("");
+  };
 
   const handleChange = (event, handler) => {
     handler(event.target.value)
@@ -30,7 +100,14 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
 
   return (
     <div className="menu-form-container">
-      <h2>Add Menu Item</h2>
+        <button onClick={() => {
+          dialog.current.close();
+          if (!existingItem) {
+            clearFields();
+          }
+        }}
+          className="close-button">X</button>
+      <h2 className="add-menu-item-title">{existingItem ? "Edit" : "Add"} Menu Item</h2>
       <form onSubmit={handleSubmit}>
         <label htmlFor="foodName">Food Name:</label>
         <input
@@ -38,6 +115,7 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
           type="text"
           value={foodName}
           onChange={(e) => handleChange(e, setFoodName)}
+          required
         />
 
         <label htmlFor="price">Price:</label>
@@ -46,6 +124,7 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
           type="number"
           value={price}
           onChange={(e) => handleChange(e, setPrice)}
+          required
         />
 
         <label htmlFor="description">Description:</label>
@@ -79,8 +158,10 @@ export const BusinessMenuForm = ({setItems, token, setMenuMessage}) => {
           value={ingredients}
           onChange={(e) => handleChange(e, setIngredients)}
         />
-
-        <input type="submit" value="Submit" />
+        {errorMessage && <p style={{color: "red", marginTop: "0"}}>{errorMessage}</p>}
+        <input type="submit" value={
+          existingItem ? "Edit" : "Add"
+        } />
       </form>
     </div>
   );

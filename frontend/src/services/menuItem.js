@@ -1,33 +1,77 @@
 // docs: https://vitejs.dev/guide/env-and-mode.html
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-export async function createMenu(foodName, price, description, category, image, ingredients, token) {
-    const payload = {
-        foodName: foodName,
-        price: price,
-        description: description,
-        category: category,
-        image: image,
-        ingredients: ingredients,
-    };
+import { responseHandler } from "./restaurants";
 
-    const requestOptions = {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify(payload),
-    };
+export async function createMenu(
+  foodName,
+  price,
+  description,
+  category,
+  image,
+  ingredients,
+  token
+) {
+  const payload = {
+    foodName: foodName,
+    price: price,
+    description: description,
+    category: category,
+    image: image,
+    ingredients: ingredients,
+  };
 
-    const response = await fetch(`${BACKEND_URL}/menuItem`, requestOptions);
+  const requestOptions = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  };
 
-    if (response.status !== 201) {
-        throw new Error(`Failed to create menu item. Status code: ${response.status}`);
-    }
+  const response = await fetch(`${BACKEND_URL}/menuItem`, requestOptions);
 
-    const responseData = await response.json();
-    return responseData.menuItem;  //return the created menu item (single object)
+  return responseHandler(response);
+}
+
+export async function editMenu(updates, menuItemId, token) {
+  const payload = {
+    updates, 
+    menuItemId
+  };
+
+  const requestOptions = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  };
+
+  const response = await fetch(`${BACKEND_URL}/menuItem/edit`, requestOptions);
+
+  return responseHandler(response);
+}
+
+export async function removeMenuItem(menuItemId, token) {
+  const payload = {
+    menuItemId
+  };
+
+  const requestOptions = {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  };
+
+  const response = await fetch(`${BACKEND_URL}/menuItem/remove`, requestOptions);
+
+  return responseHandler(response);
 }
 
 export async function getAllMenuItems(restaurantId, token) {

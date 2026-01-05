@@ -1,19 +1,20 @@
 body {
-    background-color: #ffffff;}
+    background-color: #ffffff;
+}
 
 .signUpContainer {
     display: flex;
-    margin: 140px auto 0;
+    margin: 0 auto;
     justify-content: space-between;
     align-items: center;
     max-width: 900px;
+    height: 100vh;
 }
 
 .signupHeader {
-    margin-bottom: 1rem;
     font-weight: 400;
-    color:#F4442E;
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+    color:#463f3a;
+    margin: 0;
 }
 
 .signUpForm {
@@ -66,7 +67,7 @@ body {
 
 
 .signupButton {
-    background-image: linear-gradient(to bottom right, #FC9E4F, #F4442E);
+    background-color: #f25c54;
     color: white;
     padding: 0.5rem;
     margin: 15px 0;
@@ -93,6 +94,15 @@ body {
     right: 0;
     width: 100%;
     clip-path: polygon(100% 0%, 100% 50%, 100% 100%, 41% 100%, 71% 50%, 41% 0);
-    background-color: #eab072;
+    background-image: linear-gradient(to bottom right, #f25c54, #fcddbc);
     z-index: -1;
+}
+
+.sectionLeft {
+    display: block;
+    color: #463f3a;
+
+    h1 {
+        margin: 0 0 20px;
+    }
 }

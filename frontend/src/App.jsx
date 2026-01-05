@@ -4,12 +4,13 @@ import "./App.css";
 import { HomePage } from "./pages/Home/HomePage";
 import { LoginPage } from "./pages/Login/LoginPage";
 import { SignupPage } from "./pages/Signup/SignupPage";
+import { SettingsPage } from "./pages/customer/SettingsPage";
 import { BusinessLoginPage } from "./pages/Business/BusinessLoginPage";
 import { BusinessSignupPage } from "./pages/Business/BusinessSignupPage";
 import { BusinessDashboard } from "./pages/Business/BusinessDashboard";
 import Menu from "./pages/Resturant/Menu";
 import Order from "./pages/Resturant/Order";
-import { BusinessMenuPage } from "./pages/Business/BusinessMenuPage";
+import { BusinessAccountPage } from "./pages/Business/BusinessAccountPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import BusinessNavBar from "./components/Business/BusinessNavBar";
 import NavBar from "./components/NavBar";
@@ -57,6 +58,13 @@ const router = createBrowserRouter([
       </NavigationBar>
   },
   {
+    path: "/account",
+    element:
+      <NavigationBar>
+        <SettingsPage />
+      </NavigationBar>
+  },
+  {
     path: "menuItem/:restaurantId",
     element: (
       <ProtectedRoute>
@@ -89,15 +97,15 @@ const router = createBrowserRouter([
     element: <Order />
   },
   {
-    path: "/business/manage",
+    path: "/business/account",
     element: (
       <ProtectedRoute tokenName="businessToken">
         <BusinessNavigationBar>
-          <BusinessMenuPage />
+        <BusinessAccountPage />
         </BusinessNavigationBar>
       </ProtectedRoute>
     ),
-  },
+  }
 ]);
 
 function App() {

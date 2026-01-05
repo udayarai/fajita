@@ -1,7 +1,7 @@
 // docs: https://vitejs.dev/guide/env-and-mode.html
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-const responseHandler = async (response) => {
+export const responseHandler = async (response) => {
   const data = await response.json();
 
   if (!response.ok) {
@@ -14,6 +14,7 @@ const responseHandler = async (response) => {
 
   return {
     ok: true,
+    status: response.status,
     data
   }
 }
@@ -36,7 +37,8 @@ export const createRestaurant = async (
   email,
   password,
   confirmPassword,
-  address
+  address,
+  labels
 ) => {
   const payload = {
     companyName,
@@ -44,6 +46,7 @@ export const createRestaurant = async (
     password,
     confirmPassword,
     address,
+    labels
   };
 
   const requestOptions = {
@@ -84,12 +87,9 @@ export const logInRestaurant = async (email, password) => {
   return responseHandler(response);
 };
 
-export const updateRestaurantInfo = async (token, updates) => {
-  const payload = {
-    updates,
-  };
+export const updateRestaurantInfo = async (token, payload) => {
   const requestOptions = {
-    method: "POST",
+    method: "PATCH",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,

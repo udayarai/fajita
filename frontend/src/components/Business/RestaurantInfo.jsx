@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { getRestaurantInfo } from "../../services/restaurants";
 
 export const RestaurantInfo = ({token, setToken}) => {
   const [restaurantInfo, setRestaurantInfo] = useState(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchRestaurantInfo = async () => {
       const result = await getRestaurantInfo(token);
 
       if (!result.ok) {
-        return navigate("/business/login");
+        return setToken(null); //removes token and redirects to login
       }
 
       const newToken = result.data.token;
@@ -20,7 +18,7 @@ export const RestaurantInfo = ({token, setToken}) => {
     };
 
     fetchRestaurantInfo();
-  }, []);
+  }, [token, setToken]);
 
   if (restaurantInfo) {
     return (
@@ -30,7 +28,7 @@ export const RestaurantInfo = ({token, setToken}) => {
         <p>Email: {restaurantInfo.email}</p>
         <p>Address: {restaurantInfo.address}</p>
         <p>Rating: {restaurantInfo.rating || "No rating yet"}</p>
-        <p>Labels: {restaurantInfo.labels.length > 0 ? restaurantInfo.labels : "No labels"}</p>
+        <p>Labels: {restaurantInfo.labels.length > 0 ? restaurantInfo.labels.join(", ") : "No labels"}</p>
       </div>
     )
   }

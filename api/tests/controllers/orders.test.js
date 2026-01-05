@@ -19,7 +19,6 @@ describe("/orders", () => {
   });
 
   describe("POST, creates an order when all fields are filled", () => {
-    console.log("test starting");
     test("the response code is 201", async () => {
       const restaurantId = new mongoose.Types.ObjectId();
       const itemId = new mongoose.Types.ObjectId();

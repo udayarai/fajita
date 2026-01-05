@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
 import { RestaurantInfo } from "../../components/Business/RestaurantInfo";
 import { OrderHistory } from "../../components/Business/OrderHistory";
+import { BusinessMenu } from "../../components/Business/BusinessMenu";
+import { useNavigate } from "react-router-dom";
+import "./Styling/BusinessDashboard.css";
 
 export const BusinessDashboard = () => {
   const [token, setToken] = useState(localStorage.getItem("businessToken"));
   const navigate = useNavigate();
-  const loggedIn = token !== null;
 
   useEffect(() => {
     if (token) {
@@ -17,16 +18,20 @@ export const BusinessDashboard = () => {
     }
   }, [token, navigate]);
 
-  if (!loggedIn) {
-    return navigate("/business/login");
-  }
-
   return (
     <>
-      <h2>This is the Business Dashboard</h2>
-      <RestaurantInfo token={token} setToken={setToken}/>
-      <OrderHistory token={token} setToken={setToken}/>
-      <Link to="/business/manage"><button>Manage Menu</button></Link>
+      <h2>Business Dashboard</h2>
+      <div className="dashboard-container">
+        <div className="left-column">
+          <RestaurantInfo token={token} setToken={setToken}/>
+        </div>
+        <div className="middle-column">
+          <OrderHistory token={token} setToken={setToken}/>
+        </div>
+        <div className="right-column">  
+          <BusinessMenu token={token} setToken={setToken} />
+        </div>
+      </div>
     </>
   )
 };

@@ -1,49 +1,45 @@
-import { useEffect } from "react";
-import { getRestaurantMenuItems } from "../../services/restaurants";
-import { useNavigate } from "react-router-dom";
-import BusinessMenuItem from "./BusinessMenuItem";
+import { useRef, useState } from "react";
+import BusinessMenuForm from "./BusinessMenuForm";
+import BusinessMenuGrid from "./BusinessMenuGrid";
+import './BusinessMenu.css';
 
-
-function Menu({items, setItems, token, setToken, setMenuMessage, menuMessage}) {
-  const navigate = useNavigate();
-  
-  
-  useEffect(() => {
-    getRestaurantMenuItems(token)
-    .then((data) => {
-      if (data.ok) {
-        setMenuMessage(null);
-        setItems(data.data.menuItems)
-        setToken(data.data.token);
-        return;
-      }
-
-      if (data.status === 404) { //404 is okay, we don't need to redirect cause it just means they have no menu items yet
-        setMenuMessage("No menu items found");
-        return;
-      }
-
-      //if we've reached here it means fetching items has returned a bad response that is not 404
-      navigate("/business/login");
-
-    })
-    .catch((err) => {
-      console.error(err);
-      navigate("/business/login");
-    })
-  }, [navigate]);
-
-  if (menuMessage || !items) {
-    return <p>{menuMessage}</p>
-  }
+export const BusinessMenu = ({token, setToken}) => {
+  const [items, setItems] = useState([]);
+  const [menuMessage, setMenuMessage] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
+  const dialog = useRef();
 
   return (
-    <div>
-    {items.map((item) => (
-      <BusinessMenuItem key={item._id} item={item}/> 
-      ))}
+    <div className="business-manage-menu"> 
+      <h3>Menu</h3>
+      <button 
+        className="manage-menu-button"
+        onClick={() => {
+          dialog.current.showModal();
+        }}
+      >Add Item</button>
+      <dialog ref={dialog} className="dialog">
+        <BusinessMenuForm 
+          setItems={setItems} 
+          token={token} 
+          setToken={setToken}
+          dialog={dialog} 
+          errorMessage={errorMessage} 
+          setErrorMessage={setErrorMessage} 
+          setMenuMessage={setMenuMessage}
+        />
+      </dialog>
+      <BusinessMenuGrid 
+        items={items} 
+        setItems={setItems} 
+        token={token} 
+        setToken={setToken} 
+        menuMessage={menuMessage} 
+        setMenuMessage={setMenuMessage}
+        errorMessage={errorMessage}
+        setErrorMessage={setErrorMessage}
+      />
     </div>
+             
   );
 }
-
-export default Menu;

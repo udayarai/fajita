@@ -39,7 +39,7 @@ const seed = async () => {
         address: "TW153AE",
         description: "Best fast food restaurant in town",
         rating: 3,
-        labels: ["burger", "fries"],
+        labels: ["Burger", "Fries", "Fast food"],
       },
       {
         _id: restaurant2Id,
@@ -49,7 +49,7 @@ const seed = async () => {
         address: "TW152AE",
         description: "Experience fast food like a king",
         rating: 3,
-        labels: ["burger", "fries"],
+        labels: ["Burger", "Fries", "Fast food"],
       },
     ];
 

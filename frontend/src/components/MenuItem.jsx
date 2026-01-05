@@ -17,15 +17,20 @@ function MenuItem({ item, order, setOrder }) {
                 onChange={e => setQuantity(Number(e.target.value))}
                 />
             <button onClick={ () => {
-                setOrder([
-                    ...order,
-                    {
-                        item: item._id,
-                        foodName: item.foodName,
-                        price: item.price,
-                        quantity: quantity
-                    }
-                ]);
+                const currentItem = order.find(i => i.item === item._id);
+                if (currentItem) {
+                    currentItem.quantity += quantity;
+                } else {
+                    setOrder([
+                        ...order,
+                        {
+                            item: item._id,
+                            foodName: item.foodName,
+                            price: item.price,
+                            quantity: quantity
+                        }
+                    ]);
+                }
             }}> Add to order </button>
         </div>
     )
