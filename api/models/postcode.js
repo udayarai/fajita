@@ -5,6 +5,7 @@ const PostcodeSchema = new mongoose.Schema({
   postcode: { type: String, required: true, trim: true, uppercase: true },
   location: {
     type: LocationSchema,
+    required: true,
   },
 });
 
