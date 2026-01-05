@@ -3,19 +3,21 @@ const { generateToken } = require("../lib/token");
 const isValid = require("../utilities/isValid");
 const Order = require("../models/order");
 const menuItem = require("../models/menuItem");
+const { getOrCreatePostcode } = require("../services/postcode");
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
   const email = req.body.email && req.body.email.trim();
   const password = req.body.password;
   const confirmPassword = req.body.confirmPassword;
-  const address = req.body.address && req.body.address.trim();
-  const labels = req.body.labels
+  // const address = req.body.address && req.body.address.trim();
+  const postcode = req.body.postcode && req.body.postcode.trim().toUpperCase(); // changing it to postcode will manage frontend, we can then start adding further address lines later to the model for location precision.
+  const labels = req.body.labels;
 
-  if (!companyName || !email || !password || !confirmPassword || !address) {
+  if (!companyName || !email || !password || !confirmPassword || !postcode) {
     return res.status(400).json({
       message:
-        "Body must contain: companyName, email, password, confirmPassword, address",
+        "Body must contain: companyName, email, password, confirmPassword, postcode",
     });
   }
 
@@ -36,12 +38,15 @@ const create = async (req, res) => {
     });
   }
 
+  const postcodeData = getOrCreatePostcode(postcode);
+
   let restaurant = new Restaurant({
     companyName,
     email,
     password,
-    address,
-    labels
+    address: { postcode: postcodeData.postcode },
+    location: postcodeData.location,
+    labels,
   });
 
   try {
@@ -88,10 +93,10 @@ const logIn = async (req, res) => {
 
   const token = generateToken(restaurant._id);
   return res.status(201).json({ message: "Logged in successfully", token });
-}
+};
 
 //checking if they've tried to send an empty string
-const hasEmptyValues = (updates) => 
+const hasEmptyValues = (updates) =>
   Object.values(updates).some((update) => update.trim() === "");
 
 //checking if they want to update their password
@@ -104,8 +109,11 @@ const getChanges = async (updates, restaurantId) => {
   if (updates.labels) {
     updates.labels = updates.labels.split(",");
   }
-  Object.keys(updates).forEach(item => {
-    if (currentDetails[item] && String(updates[item]) !== String(currentDetails[item])) {
+  Object.keys(updates).forEach((item) => {
+    if (
+      currentDetails[item] &&
+      String(updates[item]) !== String(currentDetails[item])
+    ) {
       changes[item] = updates[item];
     }
   });
@@ -124,8 +132,7 @@ const updateRestaurantInfo = async (req, res) => {
 
   if (hasEmptyValues(updates) || !updates) {
     return res.status(400).json({
-      message:
-        "Values cannot be empty",
+      message: "Values cannot be empty",
     });
   }
 
@@ -151,7 +158,9 @@ const updateRestaurantInfo = async (req, res) => {
   }
 
   const token = generateToken(restaurantId);
-  return res.status(201).json({ message: "Restaurant successfully updated", token });
+  return res
+    .status(201)
+    .json({ message: "Restaurant successfully updated", token });
 };
 
 const getRestaurantInfo = async (req, res) => {
@@ -159,18 +168,24 @@ const getRestaurantInfo = async (req, res) => {
   let restaurant;
 
   try {
-    restaurant = await Restaurant.findById(restaurantId, "companyName email address description rating labels");
+    restaurant = await Restaurant.findById(
+      restaurantId,
+      "companyName email postcode description rating labels"
+    );
   } catch (err) {
     console.error(err);
-    return res.status(400).json({message: "Something went wrong"});
+    return res.status(400).json({ message: "Something went wrong" });
   }
-  
-  if (!restaurant) { //don't think it's even possible for this to occur but just incase
-    return res.status(404).json({message: "Your restaurant details could not be found"});
+
+  if (!restaurant) {
+    //don't think it's even possible for this to occur but just incase
+    return res
+      .status(404)
+      .json({ message: "Your restaurant details could not be found" });
   }
-  
+
   const token = generateToken(restaurantId);
-  return res.status(200).json({restaurant, token});
+  return res.status(200).json({ restaurant, token });
 };
 
 const getRestaurantOrderHistory = async (req, res) => {
@@ -178,8 +193,10 @@ const getRestaurantOrderHistory = async (req, res) => {
   let orders;
 
   try {
-    orders = await Order.find({restaurantId}).populate("itemsOrdered.item", "-__v");
-    
+    orders = await Order.find({ restaurantId }).populate(
+      "itemsOrdered.item",
+      "-__v"
+    );
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
