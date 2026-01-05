@@ -106,10 +106,24 @@ const isUpdatingPassword = (updates) =>
 const getChanges = async (updates, restaurantId) => {
   const changes = {};
   const currentDetails = await Restaurant.findById(restaurantId);
+
+  if (updates.postcode) {
+    const postcode = updates.postcode.trim().toUpperCase();
+    const postcodeData = await getOrCreatePostcode(postcode);
+
+    if (!postcodeData) {
+      throw new Error("INVALID_POSTCODE");
+    }
+    changes.address = { postcode: postcodeData.postcode };
+    changes.location = postcodeData.location;
+  }
+
   if (updates.labels) {
     updates.labels = updates.labels.split(",");
   }
   Object.keys(updates).forEach((item) => {
+    if (item === "postcode") return;
+
     if (
       currentDetails[item] &&
       String(updates[item]) !== String(currentDetails[item])
