@@ -36,7 +36,7 @@ const seed = async () => {
         companyName: "McDonalds",
         email: "mcdonalds@email.com",
         password: "example123",
-        address: "TW153AE",
+        address: { postcode: "TW153AE" },
         description: "Best fast food restaurant in town",
         rating: 3,
         labels: ["Burger", "Fries", "Fast food"],
@@ -46,7 +46,7 @@ const seed = async () => {
         companyName: "Burger King",
         email: "burgerking@email.com",
         password: "example123",
-        address: "TW152AE",
+        address: { postcode: "TW152AE" },
         description: "Experience fast food like a king",
         rating: 3,
         labels: ["Burger", "Fries", "Fast food"],
@@ -157,7 +157,7 @@ const seed = async () => {
         email: "alicewonderland@email.com",
         phone: "123456",
         password: "example123",
-        address: "123 avenue",
+        address: { postcode: "W34J6" },
         bankDetails: [
           {
             nameOnCard: "Alice Wonderland",
