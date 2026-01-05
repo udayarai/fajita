@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { logInRestaurant } from "../../services/restaurants";
+import "./Styling/businessSignUp.css";
 
 export const BusinessLoginPage = () => {
   const [email, setEmail] = useState("");
@@ -35,27 +36,35 @@ export const BusinessLoginPage = () => {
   }
 
   return (
-    <>
-      <h2>Business Login</h2>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="email">Email:</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={handleEmailChange}
-        />
-        <label htmlFor="password">Password:</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={handlePasswordChange}
-        />
-        <input role="submit-button" id="submit" type="submit" value="Login" />
-      </form>
-      <Link to="/business/signup">{"Don't have a business account?"}</Link>
-    </>
+    <div className="signUpContainer">
+      <div className="funShape"></div>
+      <section className="sectionLeft">
+        <h1>Login to your business account!</h1>
+        <div className="signUpForm">
+          <h2 className="signupHeader">Login</h2>
+          <form onSubmit={handleSubmit}>
+            <input
+              className="signupInput"
+              placeholder="Email"
+              id="email"
+              type="email"
+              value={email}
+              onChange={handleEmailChange}
+            />
+            <input
+              className="signupInput"
+              placeholder="Password"
+              id="password"
+              type="password"
+              value={password}
+              onChange={handlePasswordChange}
+            />
+            <button type="submit" className="signupButton">Login</button>
+          </form>
+          <p>Don&apos;t have a business account? <Link to="/business/signup">Sign up</Link></p>
+        </div>
+      </section>
+    </div>
   );
 };
 
