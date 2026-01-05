@@ -34,6 +34,24 @@ export function HomePage() {
   return (
     <div className="homeContainer">
 
+    {/* <section className="searchBar">
+              <input
+                type="text"
+                className="input"
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search Restaurants..."
+              />
+              <ul>
+                {restaurants
+                  .filter((restaurant) => restaurant.toLowerCase().includes(search.toLowerCase()))
+                  .map((item, options) => (
+                    <li key={options}>
+                      {item}{" "}
+                    </li>
+                  ))}
+              </ul>
+            </section> */}
+
       <div className="labelColumn">
       <h3 className="labelTitle">Catergories</h3>
       <div className="labelListCard">
