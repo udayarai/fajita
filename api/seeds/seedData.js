@@ -48,7 +48,6 @@ const seed = async () => {
         email: "burgerking@email.com",
         password: "example123",
         address: { postcode: "TW152AE" },
-        address: { postcode: "TW153AE" },
         location: { type: "Point", coordinates: [-0.45557, 51.42999] },
         description: "Experience fast food like a king",
         rating: 3,

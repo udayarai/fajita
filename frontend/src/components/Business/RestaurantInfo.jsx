@@ -26,7 +26,7 @@ export const RestaurantInfo = ({token, setToken}) => {
         <h3>Restaurant Details</h3>
         <p>Name: {restaurantInfo.companyName}</p>
         <p>Email: {restaurantInfo.email}</p>
-        <p>Address: {restaurantInfo.address}</p>
+        <p>Postcode: {restaurantInfo.address.postcode}</p>
         <p>Rating: {restaurantInfo.rating || "No rating yet"}</p>
         <p>Labels: {restaurantInfo.labels.length > 0 ? restaurantInfo.labels.join(", ") : "No labels"}</p>
       </div>

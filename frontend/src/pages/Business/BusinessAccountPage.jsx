@@ -99,13 +99,13 @@ export function BusinessAccountPage() {
           onChange={e => setPassword(e.target.value)}
           autoComplete="new-password"
         />
-        <h2>Address</h2>
-        <label htmlFor="address">Address: </label>
+        <h2>Postcode</h2>
+        <label htmlFor="postcode">Postcode: </label>
         <input
-          id="address"
+          id="postcode"
           type="text"
-          value={restaurantInfo.address || ""}
-          onChange={e => updateInfo(e, "address")}
+          value={restaurantInfo.postcode || ""}
+          onChange={e => updateInfo(e, "postcode")}
         />
         <h2>Description</h2>
         <label htmlFor="description">Description: </label>

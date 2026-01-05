@@ -7,7 +7,7 @@ function RestaurantCard ({ restaurant }) {
     <Link to={`/menuItem/${restaurant._id}`}>
       <h1 className="companyName">{restaurant.companyName}</h1>
       <p className="companyDescription">{restaurant.description}</p>
-      <p className="companyAddress">{restaurant.address}</p>
+      <p className="companyPostcode">{restaurant.postcode}</p>
     </Link>
      </div>
   );

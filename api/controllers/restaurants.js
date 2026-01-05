@@ -10,7 +10,6 @@ const create = async (req, res) => {
   const email = req.body.email && req.body.email.trim();
   const password = req.body.password;
   const confirmPassword = req.body.confirmPassword;
-  // const address = req.body.address && req.body.address.trim();
   const postcode = req.body.postcode && req.body.postcode.trim().toUpperCase(); // changing it to postcode will manage frontend, we can then start adding further address lines later to the model for location precision.
   const labels = req.body.labels;
 
