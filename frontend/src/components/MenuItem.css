@@ -1,0 +1,64 @@
+.menu-item {
+    background-color: #FCDDBC;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.menu-item h2 {
+    font-size: 1.2rem;
+}
+
+.menu-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+}
+
+.menu-item-price {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.menu-item-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.menu-item-actions input {
+    width: 60px;
+    padding: 0.4rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+.menu-item-actions button {
+    flex: 1;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background-color: #BC4749;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.menu-item-actions button:hover {
+    background-color: #813132;
+}
+
+.menu-item-actions button:active {
+    transform: scale(0.97);
+}

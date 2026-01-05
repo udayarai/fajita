@@ -2,13 +2,19 @@ import { useState, useEffect } from "react";
 import { getAllMenuItems } from "../../services/menuItem";
 import { useNavigate, useParams } from "react-router-dom"; //useParams needed to extract query parameter for restaurantId
 import { createOrder } from "../../services/order";
+import { getUserIdFromToken } from "../../services/authentication";
 import MenuItem from "../../components/MenuItem";
+import "./Menu.css";
 
 function Menu() {
     const navigate = useNavigate();
     const [items, setItems] = useState([]);
     const [order, setOrder] = useState(() => {
-        const saved = localStorage.getItem("order"); //get order from local storage if there is one
+        const token = localStorage.getItem("token");
+        const userId = getUserIdFromToken(token);
+        if (!userId) return [];
+
+        const saved = localStorage.getItem(`order_${userId}`); //get order from local storage if there is one
         return saved ? JSON.parse(saved) : []
     });
     const { restaurantId } = useParams();      //get the restaurantId parameter from restaurant page when it forwards to menu
@@ -31,6 +37,17 @@ function Menu() {
                 });
         }
     }, [navigate, restaurantId]); //added dependency restaurantId
+
+    //persists changes to order when it updates
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        const userId = getUserIdFromToken(token);
+        if (!userId) return;
+
+        localStorage.setItem(`order_${userId}`, JSON.stringify(order));
+        localStorage.setItem(`restaurant_${userId}`, restaurantId);
+    }, [order, restaurantId]);
+
 
 
     //calculate total - required for order - order is an array
@@ -58,9 +75,10 @@ function Menu() {
     }
 
     return (
-        <div>
+        <div className="menu-page">
             {/* <button onClick={handlePlaceOrder}>Place order</button> */}
             <button
+                className="review-order-btn"
                 onClick={() =>
                     navigate("/menuItem/order-summary", {
                         state: { order, restaurantId } //passing data from one route to another
@@ -69,7 +87,7 @@ function Menu() {
             >
                 Review Order
             </button>
-            <div>
+            <div className="menu-items">
                 {items.map((item) => (
                     <MenuItem
                         key={item._id}

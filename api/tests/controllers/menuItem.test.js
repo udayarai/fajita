@@ -268,4 +268,84 @@ describe("/menuItem", () => {
       expect(response.body.message).toBe("Menu item could not be found");
     });
   });
+
+  describe("PATCH, when changing a Menu Item to not available", () => {
+    test("a 200 response and availability changes", async () => {
+      const restaurantId = new mongoose.Types.ObjectId();
+
+      let menuItem = new MenuItem({
+        foodName: "Whopper Burger",
+        restaurantId,
+        price: 7.99,
+      });
+
+      menuItem = await menuItem.save();
+
+      const response = await request(app)
+        .patch("/menuItem")
+        .set("Authorization", `Bearer ${token}`)
+        .send({ menuItemId: menuItem._id, toggleStatus: false });
+
+      expect(response.statusCode).toBe(200);
+
+      menuItem = await MenuItem.findById(menuItem._id);
+      expect(menuItem.available).toBe(false);
+    });
+  });
+
+  describe("PATCH, when changing a Menu Item to not available, then available again", () => {
+    test("a 200 response and availability changes", async () => {
+      const restaurantId = new mongoose.Types.ObjectId();
+
+      let menuItem = new MenuItem({
+        foodName: "Whopper Burger",
+        restaurantId,
+        price: 7.99,
+      });
+
+      menuItem = await menuItem.save();
+
+      let response = await request(app)
+        .patch("/menuItem")
+        .set("Authorization", `Bearer ${token}`)
+        .send({ menuItemId: menuItem._id, toggleStatus: false });
+
+      expect(response.statusCode).toBe(200);
+
+      menuItem = await MenuItem.findById(menuItem._id);
+      expect(menuItem.available).toBe(false);
+
+      response = await request(app)
+        .patch("/menuItem")
+        .set("Authorization", `Bearer ${token}`)
+        .send({ menuItemId: menuItem._id, toggleStatus: true });
+
+      expect(response.statusCode).toBe(200);
+
+      menuItem = await MenuItem.findById(menuItem._id);
+      expect(menuItem.available).toBe(true);
+    });
+  });
+
+  describe("PATCH, when no menuItemId provided", () => {
+    test("", async () => {
+      const restaurantId = new mongoose.Types.ObjectId();
+
+      let menuItem = new MenuItem({
+        foodName: "Whopper Burger",
+        restaurantId,
+        price: 7.99,
+      });
+
+      menuItem = await menuItem.save();
+
+      let response = await request(app)
+        .patch("/menuItem")
+        .set("Authorization", `Bearer ${token}`)
+        .send();
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.message).toBe("Missing menuItemId or toggleStatus");
+    });
+  });
 });

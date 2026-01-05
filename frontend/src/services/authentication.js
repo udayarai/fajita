@@ -97,3 +97,21 @@ const getData = async (token, endpoint) => {
 };
 export const getCustomerInfo = (token) =>
   getData(token, "/customers/getCustomerInfo");
+
+//get user id from token
+export const getUserIdFromToken = (token) => {
+  if (!token) return null;
+
+  try {
+    // Standard JWT decoding: split by '.' and grab the second part (payload)
+    const base64Url = token.split(".")[1]; //token is split into three parts by ., [1] is payload
+    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/"); //convert base64Url into base64 replace all - with + and _ with /
+    const payload = JSON.parse(window.atob(base64)); //decodes base64 to plain text resulting in string
+
+    // .sub is the user mongodb id so we are returning this
+    return payload.sub;
+  } catch (error) {
+    console.error("Error decoding token:", error);
+    return null;
+  }
+};

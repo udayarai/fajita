@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { createOrder } from "../../services/order";
+import { getUserIdFromToken } from "../../services/authentication";
+import "./Order.css";
 
 //display order information
 //total the sum of the order - possibly done in the menuitem ccomponent?
@@ -15,66 +17,80 @@ function Order() {
 
   //Load order from state or localStorage
   useEffect(() => {
-    if (state && state.order && state.restaurantId) { 
-      setOrder(state.order);     //extract the order and restaurantId from the data snapshot
-      setRestaurantId(state.restaurantId);
+    const token = localStorage.getItem("token");
+    const userId = getUserIdFromToken(token);
 
-      // Save to localStorage for persistence
-      localStorage.setItem("order", JSON.stringify(state.order));
-      localStorage.setItem("restaurantId", state.restaurantId);
+    if (!userId) {
+      navigate("/login");
+      return;
+    }
+
+    const orderKey = `order_${userId}`;
+    const restaurantKey = `restaurant_${userId}`;
+
+    if (state?.order && state?.restaurantId) {
+      setOrder(state.order);
+      setRestaurantId(state.restaurantId);
     } else {
-      // Try to load from localStorage if user refreshed
-      const savedOrder = localStorage.getItem("order");
-      const savedRestaurant = localStorage.getItem("restaurantId");
+      const savedOrder = localStorage.getItem(orderKey);
+      const savedRestaurant = localStorage.getItem(restaurantKey);
+
       if (savedOrder && savedRestaurant) {
         setOrder(JSON.parse(savedOrder));
         setRestaurantId(savedRestaurant);
       } else {
-        // No order found, redirect to menu
-        navigate(`/menuItem/${restaurantId}`);
+        navigate("/restaurants"); // safe fallback
       }
     }
-  }, [state, navigate, restaurantId]);
+  }, []); //[] means only run it once, once page loads we do not need this to update
+
+
 
   //calculate total - required for order - order is an array
   const total = order.reduce((sum, item) => sum + item.price * item.quantity, 0); //sum is the accumulator with initial value of 0
-  
-  //place order function
-    const handlePlaceOrder = async () => {
-        const token = localStorage.getItem("token");
-        // if (!token) {
-        //     navigate("/login");
-        //     return;
-        // }
 
-        //send data from front end to backend using frontend order service
-        try {
-            const response = await createOrder(order, total, restaurantId, new Date(), token);
-            console.log("order created", response.orderId);
-            setOrder([]); //clear cart order
-            localStorage.removeItem("order");
-            localStorage.removeItem("restaurantId");
-            //can navigate to other pages like checkout 
-            alert("You have successfully placed an order");
-            return navigate("/");
-        } catch (err) {
-            console.error(err);
-            alert("Failed to place order")
-        }
+  //place order function
+  const handlePlaceOrder = async () => {
+    const token = localStorage.getItem("token");
+    const userId = getUserIdFromToken(token)
+    // if (!token) {
+    //     navigate("/login");
+    //     return;
+    // }
+
+    //send data from front end to backend using frontend order service
+    try {
+      const response = await createOrder(order, total, restaurantId, new Date(), token);
+      console.log("order created", response.orderId);
+      setOrder([]); //clear cart order
+      localStorage.removeItem(`order_${userId}`);
+      localStorage.removeItem(`restaurant_${userId}`);
+      //can navigate to other pages like checkout 
+      alert("You have successfully placed an order");
+      return navigate("/");
+    } catch (err) {
+      console.error(err);
+      alert("Failed to place order")
     }
-  
+  }
+
   return (
-    <div>
+    <div className="order-page">
+    <div className="receipt">
       <h1>Order Summary</h1>
       {order.map((item) => (
         <div key={item.item}>
-          <p>Item: {item.item}</p>
+          <p>Item: {item.foodName}</p>
+          <p>Price: {item.price}</p>
           <p>Quantity: {item.quantity}</p>
         </div>
       ))}
 
+      <h2>Total: £{total.toFixed(2)}</h2>
+
       <button onClick={() => navigate(-1)}>Edit Order</button>
       <button onClick={handlePlaceOrder}>Place Order</button>
+      </div>
     </div>
   );
 }

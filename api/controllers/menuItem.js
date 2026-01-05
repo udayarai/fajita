@@ -105,7 +105,7 @@ const getAll = async (req, res) => {
     }
 
     try {
-        const menuItems = await MenuItem.find({ restaurantId: restaurantId });
+        const menuItems = await MenuItem.find({ restaurantId: restaurantId, available: true });
         res.status(200).json({ menuItems: menuItems });
     } catch (err) {
         console.error(err);
@@ -113,11 +113,28 @@ const getAll = async (req, res) => {
     }
 };
 
+const toggleAvailable = async (req, res) => {
+    const menuItemId = req.body.menuItemId;
+    const availableStatus = req.body.toggleStatus;
+
+    if (!menuItemId || typeof availableStatus !== "boolean") {
+        return res.status(400).json({message: "Missing menuItemId or toggleStatus"});
+    }
+
+    try {
+        await MenuItem.findByIdAndUpdate(menuItemId, {available: availableStatus});
+        return res.status(200).json({ message: "Available status successfully updated"});
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ message: "Something went wrong" }); //server error 500
+    }
+};
 
 const MenuItemController = {
     create,
     getAll,
     edit,
-    remove
+    remove,
+    toggleAvailable
 };
 module.exports = MenuItemController;

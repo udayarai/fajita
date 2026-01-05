@@ -150,6 +150,7 @@ const seed = async () => {
     const aliceCustomerId = new mongoose.Types.ObjectId();
     const aliceOrderId1 = new mongoose.Types.ObjectId(); //orderIds to reference in orders section of customers
     const aliceOrderId2 = new mongoose.Types.ObjectId();
+    const aliceOrderId3 = new mongoose.Types.ObjectId();
 
     const customers = [
       {
@@ -170,7 +171,7 @@ const seed = async () => {
             expiryYear: 2027,
           },
         ],
-        orders: [aliceOrderId1, aliceOrderId2],
+        orders: [aliceOrderId1, aliceOrderId2, aliceOrderId3],
       },
     ];
 
@@ -182,8 +183,8 @@ const seed = async () => {
       {
         _id: aliceOrderId1,
         itemsOrdered: [
-          { item: menuItem1Id, quantity: 1 },
-          { item: menuItem2Id, quantity: 1 },
+          { item: menuItem1Id, quantity: 1, foodName: "Cheese burger", price: 6 },
+          { item: menuItem2Id, quantity: 1, foodName: "McChicken", price: 5 },
         ],
         total: 11, //price = menuItem1 + menuItem2
         restaurantId: restaurant1Id,
@@ -193,13 +194,23 @@ const seed = async () => {
       {
         _id: aliceOrderId2,
         itemsOrdered: [
-          { item: menuItem3Id, quantity: 2 },
-          { item: menuItem6Id, quantity: 1 },
+          { item: menuItem3Id, quantity: 2, foodName: "Big Mac", price: 7 }
         ],
         total: 20, // price = menuItem3*2 + menuItem6
         restaurantId: restaurant1Id, // or restaurant2Id depending on menu items
         customerId: aliceCustomerId,
         serviceRating: 4,
+      },
+      {
+        _id: aliceOrderId3,
+        itemsOrdered: [
+          { item: menuItem5Id, quantity: 2, foodName: "Double whopper", price: 7 },
+          { item: menuItem6Id, quantity: 2, foodName: "Veggie Burger", price: 6 },
+        ],
+        total: 26, 
+        restaurantId: restaurant2Id, 
+        customerId: aliceCustomerId,
+        serviceRating: 5,
       },
     ];
 

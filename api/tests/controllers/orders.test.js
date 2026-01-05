@@ -34,6 +34,8 @@ describe("/orders", () => {
         itemsOrdered: [
           {
             item: itemId.toString(),
+            foodName: "Burger",
+            price: 5,
             quantity: 1,
           },
         ],
@@ -79,7 +81,7 @@ describe("/orders", () => {
       await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ item:itemId, quantity: 1 }],
+      itemsOrdered: [{ item:itemId, quantity: 1, foodName: "burger", price: 5 }],
       total: 5,
       createdAt: new Date("2025-01-01"),
       });
@@ -95,6 +97,8 @@ describe("/orders", () => {
           orderId: expect.any(String),
           itemsOrdered: [{
             item: itemId.toString(),
+            foodName: "burger",
+            price: 5,
             quantity: 1}],
           total: 5,
           restaurantId: restaurantId.toString(), 
@@ -112,7 +116,7 @@ describe("/orders", () => {
   //     await Order.create({
   //     customerId: "6941f7da2ac531be7315ebe3",
   //     restaurantId,
-  //     itemsOrdered: [{ item:itemId, quantity: 1 }],
+  //     itemsOrdered: [{ item:itemId, quantity: 1, foodName: "burger", price: 5 }],
   //     total: 5,
   //     createdAt: new Date("2025-01-01"),
   //     });
@@ -120,7 +124,7 @@ describe("/orders", () => {
   //     await Order.create({
   //     customerId: "6941f7da2ac531be7315ebe3",
   //     restaurantId,
-  //     itemsOrdered: [{ item:itemId, quantity: 2 }],
+  //     itemsOrdered: [{ item:itemId, quantity: 2, foodName: "chicken burger", price: 5 }],
   //     total: 8,
   //     createdAt: new Date("2025-01-02"),
   //     });
@@ -136,6 +140,8 @@ describe("/orders", () => {
   //         orderId: expect.any(String),
   //         itemsOrdered: [{
   //           item: itemId.toString(),
+  //.          foodName: "chicken burger",
+  //           price: 5
   //           quantity: 1}],
   //         total: 5,
   //         restaurantId: restaurantId.toString(), 
@@ -146,6 +152,8 @@ describe("/orders", () => {
   //         orderId: expect.any(String),
   //           itemsOrdered: [{
   //             item: itemId.toString(),
+  //             foodName: "chicken burger",
+  //             price: 5,
   //             quantity: 2}],
   //           total: 8,
   //           restaurantId: restaurantId.toString(), 
@@ -163,7 +171,7 @@ describe("/orders", () => {
       await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ item:itemId, quantity: 1 }],
+      itemsOrdered: [{ item:itemId, quantity: 1, foodName: "burger", price: 5 }],
       total: 5,
       createdAt: new Date("2025-01-01"),
       });
@@ -171,7 +179,7 @@ describe("/orders", () => {
       orderToFind = await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ item:itemId, quantity: 2 }],
+      itemsOrdered: [{ item:itemId, quantity: 2, foodName: "chicken burger", price: 5 }],
       total: 8,
       createdAt: new Date("2025-01-02"),
       });
@@ -187,6 +195,8 @@ describe("/orders", () => {
         {orderId: expect.any(String),
           itemsOrdered: [{
             item: itemId.toString(),
+            foodName: "chicken burger",
+            price: 5,
             quantity: 2}],
           total: 8,
           restaurantId: restaurantId.toString(), 
@@ -204,7 +214,7 @@ describe("/orders", () => {
       await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ item:itemId, quantity: 1 }],
+      itemsOrdered: [{ item:itemId, quantity: 1, foodName: "burger", price: 5 }],
       total: 5,
       createdAt: new Date("2025-01-01"),
       });
@@ -212,7 +222,7 @@ describe("/orders", () => {
       secondOrder = await Order.create({
       customerId: "6941f7da2ac531be7315ebe3",
       restaurantId,
-      itemsOrdered: [{ item:itemId, quantity: 2 }],
+      itemsOrdered: [{ item:itemId, quantity: 2, foodName: "chicken burger", price: 5 }],
       total: 8,
       createdAt: new Date("2025-01-02"),
       });
@@ -221,19 +231,8 @@ describe("/orders", () => {
         .delete(`/orders/${secondOrder._id.toString()}`)
         .send();
 
-      const data = response.body
-
       expect(response.status).toBe(200);
-      expect(response.body).toEqual(
-        // {orderId: expect.any(String),
-        //   itemsOrdered: [{
-        //     item: itemId.toString(),
-        //     quantity: 1}],
-        //   total: 5,
-        //   restaurantId: restaurantId.toString(), 
-        //   customerId: "6941f7da2ac531be7315ebe3",
-        //   createdAt: "2025-01-01"}
-        {message: "Order deleted successfully"});
+      expect(response.body.message).toBe("Order deleted successfully");
     });
   });
 });
