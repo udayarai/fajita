@@ -170,7 +170,7 @@ const getRestaurantInfo = async (req, res) => {
   try {
     restaurant = await Restaurant.findById(
       restaurantId,
-      "companyName email postcode description rating labels"
+      "companyName email address.postcode location description rating labels"
     );
   } catch (err) {
     console.error(err);
