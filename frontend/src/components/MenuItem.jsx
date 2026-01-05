@@ -32,6 +32,27 @@ function MenuItem({ item, order, setOrder }) {
                     ]);
                 }
             }}> Add to order </button>
+
+            <button onClick={() => {
+                const currentItem = order.find(i => i.item === item._id);
+                if (currentItem) {
+                    currentItem.quantity -= quantity;
+                    if (currentItem.quantity <= 0){
+                        const updatedOrder = order.filter(i => i.item !== item._id); 
+                        setOrder(updatedOrder)
+                    }
+                }
+            }
+            }> Remove from order </button>
+
+            {/* <button onClick={() => {
+                const currentItem = order.find(i => i.item === item._id);
+                if (currentItem) {
+                    const updatedOrder = order.filter(i => i.item !== item._id); 
+                    setOrder(updatedOrder)
+                }
+            }
+            }>Remove</button> */}
         </div>
     )
 }
