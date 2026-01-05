@@ -105,7 +105,7 @@ const getAll = async (req, res) => {
     }
 
     try {
-        const menuItems = await MenuItem.find({ restaurantId: restaurantId });
+        const menuItems = await MenuItem.find({ restaurantId: restaurantId, available: true });
         res.status(200).json({ menuItems: menuItems });
     } catch (err) {
         console.error(err);
