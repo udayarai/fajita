@@ -78,7 +78,7 @@ function Order() {
       <h1>Order Summary</h1>
       {order.map((item) => (
         <div key={item.item}>
-          <p>Item: {item.item}</p>
+          <p>Item: {item.foodName}</p>
           <p>Price: {item.price}</p>
           <p>Quantity: {item.quantity}</p>
         </div>
