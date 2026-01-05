@@ -60,7 +60,7 @@ export const OrderHistory = ({token, setToken}) => {
                 {order.itemsOrdered.map((orderItem) => {
                   const itemPrice = orderItem.quantity*orderItem.price;
                   return (
-                    <p className="order-item" key={orderItem.item._id}>{orderItem.quantity}x {orderItem.foodName}: £{itemPrice}</p>
+                    <p className="order-item" key={orderItem.item}>{orderItem.quantity}x {orderItem.foodName}: £{itemPrice}</p>
                   );
                 })}
             </div>
