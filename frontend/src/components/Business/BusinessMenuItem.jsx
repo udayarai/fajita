@@ -1,8 +1,9 @@
 import { useRef } from "react";
 import BusinessMenuForm from "./BusinessMenuForm";
 import "./BusinessMenuItem.css";
-import { removeMenuItem } from "../../services/menuItem";
-import { useNavigate } from "react-router-dom";
+import { removeMenuItem, changeItemAvailability } from "../../services/menuItem";
+import { useState } from "react";
+import ToggleSlider from "../ToggleSlider";
 
 function BusinessMenuItem({
   item,
@@ -11,9 +12,10 @@ function BusinessMenuItem({
   token,
   errorMessage,
   setMenuMessage,
+  setToken
 }) {
+  const [available, setAvailable] = useState(item.available);
   const dialog = useRef();
-	const navigate = useNavigate();
 
   const editItem = () => {
     dialog.current.showModal();
@@ -21,27 +23,49 @@ function BusinessMenuItem({
 
   const removeItem = async () => {
 		const result = await removeMenuItem(item._id, token);
-		if (result.ok) {
+    
+    dealWithResponse(result, () => {
 			setItems(prevItems => {
 				const items = prevItems.filter(i => i._id !== item._id);
 				return items;
 			});
-		} else {
-			console.log(`Something went wrong: ${result.error}`);
-			return navigate("/business/login");
-		}
+    });
+  };
+
+  const changeAvailability = async () => {
+    const newStatus = !available;
+    const result = await changeItemAvailability(token, item._id, newStatus);
+
+    dealWithResponse(result, () => {
+      setAvailable(newStatus);
+    });
+  };
+
+  const dealWithResponse = (result, next) => {
+    if (!result.ok) {
+      if (result.status === 401) { //token has expired
+        return setToken(null);
+      }
+
+      console.log(`An error has occured: ${result.status} ${result.error}`);
+      return;
+    }
+    return next();
   };
 
   return (
     <>
       <div className="menu-item">
+        <div className="available-box">
+          <ToggleSlider checked={available} onChange={changeAvailability} />
+        </div>
 				<div className="text-container">
 					<h4 className="food-title" title={item.foodName}>{item.foodName}</h4>
 				</div>
         <p className="food-price">£{item.price}</p>
         {item.image && (
 					<div className="image-container">
-						<img src={item.image} alt={item.foodName} />
+						<img className={available ? "menu-item-image" : "menu-item-image-unavailable"} src={item.image} alt={item.foodName} />
 					</div>
 				)}
         <div className="buttons-row">
