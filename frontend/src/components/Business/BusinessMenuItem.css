@@ -1,4 +1,4 @@
-.menu-item {
+.business-menu-item {
   border-radius: 3px;
   font-family: Arial, sans-serif;
   display: flex;           
@@ -18,19 +18,19 @@
   margin-bottom: 0.3rem;
 }
 
-.menu-item-image, .menu-item-image-unavailable {
+.business-menu-item-image, .business-menu-item-image-unavailable {
   border-radius: 4px;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.menu-item-image-unavailable {
+.business-menu-item-image-unavailable {
   transition: 0.4s;
   filter: grayscale(100%);
 }
 
-.text-container, .food-price, .menu-item img{
+.text-container, .food-price, .business-menu-item img{
   margin: 0 0 0.3rem 0;
 }
 

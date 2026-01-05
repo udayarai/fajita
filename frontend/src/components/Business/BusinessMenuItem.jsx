@@ -55,7 +55,7 @@ function BusinessMenuItem({
 
   return (
     <>
-      <div className="menu-item">
+      <div className="business-menu-item">
         <div className="available-box">
           <ToggleSlider checked={available} onChange={changeAvailability} />
         </div>
@@ -65,7 +65,7 @@ function BusinessMenuItem({
         <p className="food-price">£{item.price}</p>
         {item.image && (
 					<div className="image-container">
-						<img className={available ? "menu-item-image" : "menu-item-image-unavailable"} src={item.image} alt={item.foodName} />
+						<img className={available ? "business-menu-item-image" : "business-menu-item-image-unavailable"} src={item.image} alt={item.foodName} />
 					</div>
 				)}
         <div className="buttons-row">
