@@ -5,7 +5,7 @@ const LocationSchema = new mongoose.Schema(
     type: { type: String, enum: ["Point"], required: true },
     coordinates: { type: [Number], required: true },
   },
-  { id: false }
+  { _id: false }
 );
 
 module.exports = LocationSchema;
