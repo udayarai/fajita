@@ -1,0 +1,33 @@
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+}
+
+.left-column, .middle-column, .right-column {
+  width: 33.33%;
+  min-width: 0;
+}
+
+.left-column {
+  background-color: #FCDDBC;
+}
+
+.middle-column {
+  background-color: #BC4749;
+}
+
+.right-column {
+  background-color: #FCDDBC;
+}
+
+@media (max-width: 992px) {
+  .dashboard-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left-column, .middle-column, .right-column {
+    width: 100%;
+  }
+}

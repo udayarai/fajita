@@ -2,8 +2,10 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 
-const usersRouter = require("./routes/users");
-const postsRouter = require("./routes/posts");
+const customerRouter = require("./routes/customers");
+const menuItemRouter = require("./routes/menuItem");
+const restaurantRouter = require("./routes/restaurants");
+const orderRouter = require("./routes/orders");
 const authenticationRouter = require("./routes/authentication");
 const tokenChecker = require("./middleware/tokenChecker");
 
@@ -18,8 +20,10 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // API Routes
-app.use("/users", usersRouter);
-app.use("/posts", tokenChecker, postsRouter);
+app.use("/customers", customerRouter);
+app.use("/menuItem", menuItemRouter);
+app.use("/restaurants", restaurantRouter);
+app.use("/orders", tokenChecker, orderRouter);
 app.use("/tokens", authenticationRouter);
 
 // 404 Handler
