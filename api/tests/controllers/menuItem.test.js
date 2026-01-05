@@ -19,8 +19,8 @@ describe("/menuItem", () => {
       companyName: "Burger King",
       address: { postcode: "PO1 3TT" },
       location: {
-        coordinates: [-0.35, 51.53],
         type: "Point",
+        coordinates: [-0.35, 51.53],
       },
     });
 

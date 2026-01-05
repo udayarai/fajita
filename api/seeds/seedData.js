@@ -37,6 +37,7 @@ const seed = async () => {
         email: "mcdonalds@email.com",
         password: "example123",
         address: { postcode: "TW153AE" },
+        location: { type: "Point", coordinates: [51.4419, -0.47652] },
         description: "Best fast food restaurant in town",
         rating: 3,
         labels: ["Burger", "Fries", "Fast food"],
