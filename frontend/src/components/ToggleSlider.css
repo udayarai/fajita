@@ -1,7 +1,7 @@
 .switch {
   position: relative;
   display: inline-block;
-  width: 30px;
+  width: 34px;
   height: 17px;
 }
 
@@ -40,5 +40,5 @@ input:checked + .slider {
 }
 
 input:checked + .slider:before {
-  transform: translateX(13px);
+  transform: translateX(17px);
 }
