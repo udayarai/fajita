@@ -1,6 +1,14 @@
-async function getPostcode(postcode) {
-  res = fetch(`https://api.postcodes.io/postcodes/${postcode}`);
-  data = res.json();
+const Postcode = require("../models/postcode");
+
+function normalizePostcode(postcode) {
+  return postcode.replace(/\s+/g, "").toUpperCase();
+}
+
+async function fetchPostcodeFromAPI(rawPostcode) {
+  const postcode = normalizePostcode(rawPostcode);
+
+  res = await fetch(`https://api.postcodes.io/postcodes/${postcode}`);
+  data = await res.json();
 
   if (!data.result) return null;
 
@@ -11,8 +19,20 @@ async function getPostcode(postcode) {
   };
 }
 
+async function getOrCreatePostcode(rawPostcode) {
+  const postcode = normalizePostcode(rawPostcode);
+
+  let record = await Postcode.findOne({ postcode });
+  if (record) return record;
+
+  const geo = await fetchPostcodeFromAPI(postcode);
+  if (!geo) return null;
+
+  return postcode.create(geo);
+}
+
 const PostcodeService = {
-  getPostcode,
+  getOrCreatePostcode,
 };
 
 module.exports = PostcodeService;
