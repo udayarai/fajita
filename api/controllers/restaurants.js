@@ -38,7 +38,7 @@ const create = async (req, res) => {
     });
   }
 
-  const postcodeData = getOrCreatePostcode(postcode);
+  const postcodeData = await getOrCreatePostcode(postcode);
 
   let restaurant = new Restaurant({
     companyName,

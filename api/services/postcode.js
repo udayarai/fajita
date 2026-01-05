@@ -30,7 +30,7 @@ async function getOrCreatePostcode(rawPostcode) {
   const geo = await fetchPostcodeFromAPI(postcode);
   if (!geo) return null;
 
-  return postcode.create(geo);
+  return await Postcode.create(geo);
 }
 
 const PostcodeService = {
