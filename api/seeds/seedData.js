@@ -37,7 +37,7 @@ const seed = async () => {
         email: "mcdonalds@email.com",
         password: "example123",
         address: { postcode: "TW153AE" },
-        location: { type: "Point", coordinates: [51.4419, -0.47652] },
+        location: { type: "Point", coordinates: [-0.47652, 51.4419] },
         description: "Best fast food restaurant in town",
         rating: 3,
         labels: ["Burger", "Fries", "Fast food"],
@@ -48,6 +48,8 @@ const seed = async () => {
         email: "burgerking@email.com",
         password: "example123",
         address: { postcode: "TW152AE" },
+        address: { postcode: "TW153AE" },
+        location: { type: "Point", coordinates: [-0.45557, 51.42999] },
         description: "Experience fast food like a king",
         rating: 3,
         labels: ["Burger", "Fries", "Fast food"],
@@ -158,7 +160,8 @@ const seed = async () => {
         email: "alicewonderland@email.com",
         phone: "123456",
         password: "example123",
-        address: { postcode: "W34J6" },
+        address: { postcode: "W3 7RG" },
+        location: { type: "Point", coordinates: [-0.2676, 51.5107] },
         bankDetails: [
           {
             nameOnCard: "Alice Wonderland",
