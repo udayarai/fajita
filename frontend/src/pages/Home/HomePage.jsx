@@ -6,6 +6,7 @@ import "./HomePage.css";
 export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
   const [label, setSelectLabel] = useState(null);
+  const [search, setSearch] = useState(``)
 
   const loadRestaurants = async () => {
     try {
@@ -32,7 +33,6 @@ export function HomePage() {
 
   return (
     <div className="homeContainer">
-      {/* search bar */}
 
       <div className="labelColumn">
       <h3 className="labelTitle">Catergories</h3>
