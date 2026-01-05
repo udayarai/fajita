@@ -2,7 +2,6 @@ import { useRef } from "react";
 import BusinessMenuForm from "./BusinessMenuForm";
 import "./BusinessMenuItem.css";
 import { removeMenuItem, changeItemAvailability } from "../../services/menuItem";
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import ToggleSlider from "../ToggleSlider";
 
@@ -13,10 +12,10 @@ function BusinessMenuItem({
   token,
   errorMessage,
   setMenuMessage,
+  setToken
 }) {
   const [available, setAvailable] = useState(item.available);
   const dialog = useRef();
-	const navigate = useNavigate();
 
   const editItem = () => {
     dialog.current.showModal();
@@ -24,28 +23,34 @@ function BusinessMenuItem({
 
   const removeItem = async () => {
 		const result = await removeMenuItem(item._id, token);
-		if (result.ok) {
+    
+    dealWithResponse(result, () => {
 			setItems(prevItems => {
 				const items = prevItems.filter(i => i._id !== item._id);
 				return items;
 			});
-		} else {
-			console.log(`Something went wrong: ${result.error}`);
-			return navigate("/business/login");
-		}
+    });
   };
 
   const changeAvailability = async () => {
     const newStatus = !available;
     const result = await changeItemAvailability(token, item._id, newStatus);
 
+    dealWithResponse(result, () => {
+      setAvailable(newStatus);
+    });
+  };
+
+  const dealWithResponse = (result, next) => {
     if (!result.ok) {
-      console.log(result);
+      if (result.status === 401) { //token has expired
+        return setToken(null);
+      }
+
       console.log(`An error has occured: ${result.status} ${result.error}`);
       return;
     }
-
-    setAvailable(newStatus);
+    return next();
   };
 
   return (
