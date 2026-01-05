@@ -4,6 +4,7 @@ import "./BusinessMenuItem.css";
 import { removeMenuItem, changeItemAvailability } from "../../services/menuItem";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import ToggleSlider from "../ToggleSlider";
 
 function BusinessMenuItem({
   item,
@@ -50,13 +51,16 @@ function BusinessMenuItem({
   return (
     <>
       <div className="menu-item">
+        <div className="available-box">
+          <ToggleSlider checked={available} onChange={changeAvailability} />
+        </div>
 				<div className="text-container">
 					<h4 className="food-title" title={item.foodName}>{item.foodName}</h4>
 				</div>
         <p className="food-price">£{item.price}</p>
         {item.image && (
 					<div className="image-container">
-						<img src={item.image} alt={item.foodName} />
+						<img className={available ? "menu-item-image" : "menu-item-image-unavailable"} src={item.image} alt={item.foodName} />
 					</div>
 				)}
         <div className="buttons-row">
@@ -66,10 +70,6 @@ function BusinessMenuItem({
           <button className="remove-button" onClick={removeItem}>
             Remove
           </button>
-        </div>
-        <div className="available-box">
-          Available:
-          <input type="checkbox" checked={available} onChange={changeAvailability} />
         </div>
       </div>
       <dialog ref={dialog} className="dialog">
