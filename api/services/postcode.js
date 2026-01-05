@@ -14,8 +14,10 @@ async function fetchPostcodeFromAPI(rawPostcode) {
 
   return {
     postcode: data.result.postcode,
-    lat: data.result.latitude,
-    lng: data.result.longitude,
+    location: {
+      type: "Point",
+      coordinates: [data.result.longitude, data.result.latitude],
+    },
   };
 }
 
