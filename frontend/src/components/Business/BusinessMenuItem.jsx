@@ -1,8 +1,9 @@
 import { useRef } from "react";
 import BusinessMenuForm from "./BusinessMenuForm";
 import "./BusinessMenuItem.css";
-import { removeMenuItem } from "../../services/menuItem";
+import { removeMenuItem, changeItemAvailability } from "../../services/menuItem";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function BusinessMenuItem({
   item,
@@ -12,6 +13,7 @@ function BusinessMenuItem({
   errorMessage,
   setMenuMessage,
 }) {
+  const [available, setAvailable] = useState(item.available);
   const dialog = useRef();
 	const navigate = useNavigate();
 
@@ -30,6 +32,19 @@ function BusinessMenuItem({
 			console.log(`Something went wrong: ${result.error}`);
 			return navigate("/business/login");
 		}
+  };
+
+  const changeAvailability = async () => {
+    const newStatus = !available;
+    const result = await changeItemAvailability(token, item._id, newStatus);
+
+    if (!result.ok) {
+      console.log(result);
+      console.log(`An error has occured: ${result.status} ${result.error}`);
+      return;
+    }
+
+    setAvailable(newStatus);
   };
 
   return (
@@ -51,6 +66,10 @@ function BusinessMenuItem({
           <button className="remove-button" onClick={removeItem}>
             Remove
           </button>
+        </div>
+        <div className="available-box">
+          Available:
+          <input type="checkbox" checked={available} onChange={changeAvailability} />
         </div>
       </div>
       <dialog ref={dialog} className="dialog">

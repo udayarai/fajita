@@ -52,6 +52,7 @@
   display: flex;
   width: 100%;
   gap: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .edit-button,
@@ -64,4 +65,10 @@
   flex: 1;
   display: flex;
   align-items: center;
+}
+
+.available-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
