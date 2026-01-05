@@ -80,6 +80,16 @@
     align-items: center;
 }
 
+.business {
+    color:#FEF5EC;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 /* .active {
    svg {
     color: black;

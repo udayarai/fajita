@@ -99,6 +99,25 @@ const NavBar = () => {
             </NavLink>
           </div>
 
+              {/* redirects to business */}
+          <div className="links">
+            <NavLink
+              to="/business/signup"
+              className={({ isActive, isPending }) =>
+                isPending
+                  ? "pending nav-item nav-link"
+                  : isActive
+                    ? "active nav-item nav-link"
+                    : "nav-item nav-link"
+              }
+            >
+              <FontAwesomeIcon
+                className="business"
+                icon="fa-solid fa-briefcase"
+              />
+            </NavLink>
+          </div>
+
           {/* logs out user */}
           <div className="links">
           <NavLink

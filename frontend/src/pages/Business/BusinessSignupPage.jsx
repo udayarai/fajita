@@ -22,7 +22,7 @@ export const BusinessSignupPage = () => {
     hasLowerCase: false,
     hasNumber: false,
     hasSpecialChar: false,
-    passwordsMatch: false
+    passwordsMatch: false,
   });
   const navigate = useNavigate();
 
@@ -32,7 +32,7 @@ export const BusinessSignupPage = () => {
     const hasLowerCase = /[a-z]/.test(password);
     const hasNumber = /\d/.test(password);
     const hasSpecialChar = /[!@#$%^&*()_+]/.test(password);
-    const passwordsMatch = password === confirmPassword && password !== '';
+    const passwordsMatch = password === confirmPassword && password !== "";
 
     setPasswordChecks({
       hasMinLength,
@@ -40,12 +40,18 @@ export const BusinessSignupPage = () => {
       hasLowerCase,
       hasNumber,
       hasSpecialChar,
-      passwordsMatch
+      passwordsMatch,
     });
   }, [password, confirmPassword]);
 
   function validationCheck() {
-    if (companyName.trim() === '' || email.trim() === '' || password.trim() === '' || confirmPassword === '' || address.trim() === '') {
+    if (
+      companyName.trim() === "" ||
+      email.trim() === "" ||
+      password.trim() === "" ||
+      confirmPassword === "" ||
+      address.trim() === ""
+    ) {
       setErrorMessage("All fields must be filled");
       return false;
     }
@@ -56,7 +62,9 @@ export const BusinessSignupPage = () => {
     }
 
     if (!isValid(password)) {
-      setErrorMessage("Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+");
+      setErrorMessage(
+        "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+"
+      );
       return false;
     }
 
@@ -65,7 +73,7 @@ export const BusinessSignupPage = () => {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    
+
     const inputsAreValid = validationCheck();
     if (!inputsAreValid) return;
 
@@ -81,7 +89,9 @@ export const BusinessSignupPage = () => {
 
       if (!result.ok) {
         const errorData = await result.json();
-        setErrorMessage(errorData.message || "Signup failed. Please try again.");
+        setErrorMessage(
+          errorData.message || "Signup failed. Please try again."
+        );
         return;
       }
 
@@ -99,15 +109,15 @@ export const BusinessSignupPage = () => {
   };
 
   return (
-    <div className="signUpContainer">
+    <div className="signUpContainer businessSignupContainer">
       <div className="funShape"></div>
       <section className="sectionLeft">
-        <h1>Sign up your business today!</h1>
+        <h1>Sign up your business:</h1>
         <div className="signUpForm">
-          <h2 className="signupHeader">Create a business account:</h2>
-          {errorMessage && <p style={{color: "red"}}>{errorMessage}</p>}
+          {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
+
           <form onSubmit={handleSubmit}>
-            <div className="name-fields">
+            <div>
               <input
                 className="signupInput"
                 placeholder="Company Name"
@@ -141,12 +151,12 @@ export const BusinessSignupPage = () => {
                 type="button"
                 className="toggle-password"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                <img 
-                  src={showPassword ? eye : hidden} 
-                  alt={showPassword ? 'Hide password' : 'Show password'}
-                  style={{ width: '15px', height: '15px' }} 
+                <img
+                  src={showPassword ? eye : hidden}
+                  alt={showPassword ? "Hide password" : "Show password"}
+                  style={{ width: "15px", height: "15px" }}
                 />
               </button>
             </div>
@@ -154,22 +164,36 @@ export const BusinessSignupPage = () => {
             <div className="password-req">
               <p>Password must contain:</p>
               <ul>
-                <li className={passwordChecks.hasUpperCase ? 'valid' : 'invalid'}>
+                <li
+                  className={passwordChecks.hasUpperCase ? "valid" : "invalid"}
+                >
                   1 uppercase letter
                 </li>
-                <li className={passwordChecks.hasLowerCase ? 'valid' : 'invalid'}>
+                <li
+                  className={passwordChecks.hasLowerCase ? "valid" : "invalid"}
+                >
                   1 lowercase letter
                 </li>
-                <li className={passwordChecks.hasNumber ? 'valid' : 'invalid'}>
+                <li className={passwordChecks.hasNumber ? "valid" : "invalid"}>
                   1 number
                 </li>
-                <li className={passwordChecks.hasSpecialChar ? 'valid' : 'invalid'}>
+                <li
+                  className={
+                    passwordChecks.hasSpecialChar ? "valid" : "invalid"
+                  }
+                >
                   1 special character: !@#$%^&*()_+
                 </li>
-                <li className={passwordChecks.hasMinLength ? 'valid' : 'invalid'}>
+                <li
+                  className={passwordChecks.hasMinLength ? "valid" : "invalid"}
+                >
                   8 characters or more
                 </li>
-                <li className={passwordChecks.passwordsMatch ? 'valid' : 'invalid'}>
+                <li
+                  className={
+                    passwordChecks.passwordsMatch ? "valid" : "invalid"
+                  }
+                >
                   Passwords match
                 </li>
               </ul>
@@ -189,12 +213,14 @@ export const BusinessSignupPage = () => {
                 type="button"
                 className="toggle-password"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                aria-label={
+                  showConfirmPassword ? "Hide password" : "Show password"
+                }
               >
-                <img 
-                  src={showConfirmPassword ? eye : hidden} 
-                  alt={showConfirmPassword ? 'Hide password' : 'Show password'}
-                  style={{ width: '15px', height: '15px' }} 
+                <img
+                  src={showConfirmPassword ? eye : hidden}
+                  alt={showConfirmPassword ? "Hide password" : "Show password"}
+                  style={{ width: "15px", height: "15px" }}
                 />
               </button>
             </div>
@@ -225,7 +251,8 @@ export const BusinessSignupPage = () => {
               value="Submit"
             />
           </form>
-          <Link to="/business/login">Already have an account?</Link>
+          <Link to="/business/login">Already have a business account?</Link>
+          <Link to="/">Log in as customer</Link>
         </div>
       </section>
 
