@@ -405,10 +405,14 @@ describe("/restaurants", () => {
         const order = new Order({
           itemsOrdered: [{
             item: item1._id,
-            quantity: 2
+            quantity: 2,
+            foodName: "Bacon Double Cheese XL",
+            price: 10.99
             }, {
             item: item2._id,
-            quantity: 1
+            quantity: 1,
+            foodName: "Chicken Burger",
+            price: 8.99
           }],
           total: 30.97,
           restaurantId,
