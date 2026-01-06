@@ -1,5 +1,5 @@
 body {
-  background-color: #ffffff;
+  background-color: var(--colour-white);
 }
 
 .businessSignupContainer {
@@ -130,7 +130,7 @@ body {
   }
 
   .signupButton:hover {
-    background-color: #f25c54;
+    background-color: var(--colour-red);
   }
 
   .phoneImage {
@@ -162,7 +162,7 @@ body {
 .redirectText {
   font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   font-size: large;
-  color:#463f3a;
+  color:var(--colour-brown);
 
   &:hover {
     color:#B44143;

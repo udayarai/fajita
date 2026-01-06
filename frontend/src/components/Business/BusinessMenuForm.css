@@ -50,7 +50,7 @@
 .close-button {
   border: none;
   font-weight: 700;
-  color: white;
+  color: var(--colour-white);
   background-color: var(--colour-red);
   border-radius: 4px;
   cursor: pointer;

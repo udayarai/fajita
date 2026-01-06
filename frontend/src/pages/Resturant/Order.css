@@ -1,11 +1,11 @@
 .order-page {
     padding: 2rem;
-    background-color: #f9f3ed;
+    background-color: var(--colour-white);
     min-height: 100vh;
 }
 
 .receipt {
-    background-color: white;
+    background-color: var(--colour-white);
     max-width: 400px;
     margin: 0 auto;
     padding: 1rem;
@@ -28,6 +28,6 @@
 .receipt button {
     width: 100%;
     margin-top: 0.5rem;
-    background-color: #F25C54;
+    background-color: var(--colour-red);
     padding: 0.5rem;
 }
