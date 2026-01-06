@@ -251,8 +251,9 @@ export const BusinessSignupPage = () => {
               value="Submit"
             />
           </form>
-          <Link to="/business/login">Already have a business account?</Link>
-          <Link to="/">Log in as customer</Link>
+          <Link to="/business/login" className="redirectText">Already have a business account?</Link>
+          -
+          <Link to="/" className="redirectText">Log in as customer</Link>
         </div>
       </section>
 

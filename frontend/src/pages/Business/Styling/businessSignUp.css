@@ -127,7 +127,7 @@ body {
   }
 
   .signupButton:hover {
-    opacity: 0.8;
+    background-color: #f25c54;
   }
 
   .phoneImage {
@@ -153,5 +153,15 @@ body {
     h1 {
       margin: 0 0 20px;
     }
+  }
+}
+
+.redirectText {
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: large;
+  color:#463f3a;
+
+  &:hover {
+    color:#B44143;
   }
 }
