@@ -1,17 +1,16 @@
 .business-menu-item {
-  font-family: Arial, sans-serif;
   display: flex;           
   flex-direction: column;
   align-items: center;   
   padding: clamp(0.2rem, 1vw, 0.5rem);
   min-width: 0;
   width: 100%;
-  background-color: var(--colour-white);
+  background-color: var(--business-component-bg-colour);
   transition: 0.4s;
   border: 1px solid #dddfe2;
   border-radius: 0.5rem;
   box-shadow: 0 2px 4px #0000001a, 0 8px 16px #0000001a;
-  color: var(--colour-brown);
+  color: var(--colour-white);
 }
 
 .image-container {
@@ -53,12 +52,15 @@
   cursor: pointer;
 }
 
-.edit-button {
-  background-color: #28a745;
+.edit-button, .remove-button {
+  background-color: var(--colour-white);
+  color: var(--colour-brown);
+  transition: all .4s;
 }
 
-.remove-button {
-  background-color: red;
+.edit-button:hover, .remove-button:hover {
+  background-color: var(--colour-red);
+  color: var(--colour-white);
 }
 
 .buttons-row {

@@ -9,10 +9,16 @@
   border: none;
   border-radius: 10px;
   padding: 0.5rem;
-  color: var(--colour-brown);
+  color: var(--colour-white);
   cursor: pointer;
-  background-color: var(--colour-white);
+  background-color: var(--business-component-bg-colour);
   font-size: 18px;
+  transition: all .4s;
+}
+
+.manage-menu-button:hover {
+  background-color: var(--colour-red);
+  color: var(--colour-white);
 }
 
 .manage-menu-button:hover {
@@ -23,4 +29,8 @@
   padding: 0;
   border: none;
   border-radius: 8px;
+}
+
+.business-menu-title {
+  font-family: var(--business-title-font);
 }

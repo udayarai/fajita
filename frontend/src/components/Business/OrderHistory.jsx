@@ -36,7 +36,7 @@ export const OrderHistory = ({token, setToken}) => {
 
   return (
     <div className="order-history-container">
-      <h2>Order History</h2>
+      <h2 className="order-history-title">Order History</h2>
       {orderMessage ?
         <p>{orderMessage}</p> 
       :
