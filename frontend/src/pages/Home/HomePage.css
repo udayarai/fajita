@@ -84,6 +84,10 @@
   border-radius: 15px;
   box-shadow: 0 2px 4px #0000001a, 0 8px 16px #0000001a;
   background-color: white;
+
+  .companyImage {
+   width: 100%;
+}
 }
 
 .restaurantCard:hover {
