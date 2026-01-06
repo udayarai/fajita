@@ -6,7 +6,7 @@ const isValid = require("../utilities/isValid");
 async function create(req, res) {
   try {
     const { firstName, lastName, email, password, confirmPassword } = req.body;
-    if (!firstName || !lastName || !email || !password || !confirmPassword ) {
+    if (!firstName || !lastName || !email || !password || !confirmPassword) {
       return res.status(400).json({ message: "Missing required fields" });
     }
 
@@ -39,12 +39,11 @@ async function create(req, res) {
       email,
       password,
       confirmPassword,
-      // address,
     });
     customer = await customer.save();
     const customerId = customer._id;
     const token = generateToken(customerId);
-    return res.status(201).json({ message: "OK", token:token });
+    return res.status(201).json({ message: "OK", token: token });
   } catch (err) {
     console.log(err);
     return res.status(400).json({ message: "Something went wrong" });
@@ -65,14 +64,14 @@ function list(req, res) {
 
 // function getCustomerInfo(req, res) {
 //   const customerId = req.userId;
-//     let customer 
+//     let customer
 //     customer = Customer.findById(customerId)
 //     .then((customer) => {
 //       if (!customer) {
 //         return res.status(404).json({ message: "Customer not found" });
 //       }
-//       const { firstName, lastName, email, password, address } = customer;
-//       res.status(200).json({ firstName, lastName, email, password, address });
+//       const { firstName, lastName, email, password } = customer;
+//       res.status(200).json({ firstName, lastName, email, password });
 //     })
 //     .catch((err) => {
 //       console.error(err);
@@ -88,21 +87,23 @@ const getCustomerInfo = async (req, res) => {
     customer = await Customer.findById(customerId);
   } catch (err) {
     console.error(err);
-    return res.status(400).json({message: "Something went wrong"});
+    return res.status(400).json({ message: "Something went wrong" });
   }
-  
-  if (!customer) { //don't think it's even possible for this to occur but just incase
-    return res.status(404).json({message: "Your customer details could not be found"});
+
+  if (!customer) {
+    //don't think it's even possible for this to occur but just incase
+    return res
+      .status(404)
+      .json({ message: "Your customer details could not be found" });
   }
 
   const token = generateToken(customerId);
-  return res.status(200).json({customer, token});
+  return res.status(200).json({ customer, token });
 };
 
 //checking if they've tried to update a field that doesn't exist
-const hasValidFields = (updates) =>
-  Object.keys(updates).length > 0 
-  // Object.keys(updates).every((item) => validFields.includes(item));
+const hasValidFields = (updates) => Object.keys(updates).length > 0;
+// Object.keys(updates).every((item) => validFields.includes(item));
 
 //checking if they've tried to send an empty string
 const hasEmptyValues = (updates) =>
@@ -116,17 +117,17 @@ const updateCustomerInfo = async (req, res) => {
   const updates = req.body;
   const userId = req.user_id;
 
-  if (
-    !hasValidFields(updates) || hasEmptyValues(updates) || !updates
-  ) {
+  if (!hasValidFields(updates) || hasEmptyValues(updates) || !updates) {
     return res.status(400).json({
-      message: "Body must contain at least one of: firstName, lastName, email, phone, password, address or bank details."
+      message:
+        "Body must contain at least one of: firstName, lastName, email, phone, password, postcode or bank details.",
     });
   }
 
   if (isUpdatingPassword(updates) && !isValid(updates.password)) {
     return res.status(400).json({
-      message: "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+"
+      message:
+        "Password must be at least 8 characters long and include: 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character: !@#$%^&*()_+",
     });
   }
 
@@ -135,14 +136,15 @@ const updateCustomerInfo = async (req, res) => {
   } catch (err) {
     console.log(err);
     return res.status(400).json({
-      message: "something went wrong"
+      message: "something went wrong",
     });
   }
 
   const token = generateToken(userId);
   return res.status(201).json({
-    message: "Details successfully updated", token
-  })
+    message: "Details successfully updated",
+    token,
+  });
 };
 
 const CustomerController = {
@@ -153,4 +155,3 @@ const CustomerController = {
 };
 
 module.exports = CustomerController;
-
