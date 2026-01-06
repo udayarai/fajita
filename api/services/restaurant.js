@@ -1,4 +1,4 @@
-const Restaurant = require("../models/restaurant");
+const {Restaurant} = require("../models/restaurant");
 
 async function getRestaurantsInProximity({ origin, maxDistance = 17000 }) {
   return Restaurant.aggregate( [
