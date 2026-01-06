@@ -120,6 +120,6 @@ export const getRestaurants = async () => {
 
 
 export const getNearbyRestaurants = async(postcode) => {
-  const response = await fetch(`${BACKEND_URL}/${postcode}`)
+  const response = await fetch(`${BACKEND_URL}/restaurants/${postcode}`)
   return responseHandler(response);
 }

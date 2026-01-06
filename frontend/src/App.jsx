@@ -38,14 +38,14 @@ const NavigationBar = ({ children }) => {
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: "/restaurants/:postcode",
     element:
       <NavigationBar>
         <HomePage />
       </NavigationBar>
   },
     {
-    path: "/find",
+    path: "/",
     element:
       <NavigationBar>
         <FindPage />
