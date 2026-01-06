@@ -102,32 +102,43 @@ const hasEmptyValues = (updates) =>
 const isUpdatingPassword = (updates) =>
   Object.keys(updates).includes("password");
 
+const getPostcode = async (postcodeString) => {
+  const postcode = postcodeString.trim().toUpperCase();
+  const postcodeData = await getOrCreatePostcode(postcode);
+
+  if (!postcodeData) {
+    return false //invalid postcode
+  }
+  
+  return {
+    address: { postcode: postcodeData.postcode },
+    location: postcodeData.location
+  }
+};
+
 const getChanges = async (updates, restaurantId) => {
   const changes = {};
   const currentDetails = await Restaurant.findById(restaurantId);
 
-  if (updates.postcode) {
-    const postcode = updates.postcode.trim().toUpperCase();
-    const postcodeData = await getOrCreatePostcode(postcode);
-
-    if (!postcodeData) {
-      throw new Error("INVALID_POSTCODE");
-    }
-    changes.address = { postcode: postcodeData.postcode };
-    changes.location = postcodeData.location;
-  }
-
   if (updates.labels) {
     updates.labels = updates.labels.split(",");
   }
-  Object.keys(updates).forEach((item) => {
-    if (item === "postcode") return;
 
-    if (
-      currentDetails[item] &&
-      String(updates[item]) !== String(currentDetails[item])
-    ) {
-      changes[item] = updates[item];
+
+  Object.keys(updates).forEach((item) => {
+    if (item === "postcode") {
+      if (currentDetails.address.postcode !== updates.postcode) {
+        changes.address = {
+          postcode: updates.postcode
+        };
+      }
+    } else {
+      if (
+        currentDetails[item] &&
+        String(updates[item]) !== String(currentDetails[item])
+      ) {
+        changes[item] = updates[item];
+      }
     }
   });
 
@@ -158,9 +169,20 @@ const updateRestaurantInfo = async (req, res) => {
 
   const changes = await getChanges(updates, restaurantId);
 
-  if (!changes) {
+  if (!changes) { //user has pressed submit but not changed anything, or changed something but then changed it back
     const token = generateToken(restaurantId);
     return res.status(200).json({ message: "No changes made", token });
+  }
+
+  if (changes.address) { //user is updating postcode
+    const postcodeData = await getPostcode(changes.address.postcode);
+
+    if (!postcodeData) {
+      return res.status(400).json({ message: "Must be a valid postcode" });
+    }
+
+    changes.address = postcodeData.address;
+    changes.location = postcodeData.location;
   }
 
   try {
@@ -183,7 +205,7 @@ const getRestaurantInfo = async (req, res) => {
   try {
     restaurant = await Restaurant.findById(
       restaurantId,
-      "companyName email address.postcode location description rating labels"
+      "companyName email address.postcode location description rating labels image"
     );
   } catch (err) {
     console.error(err);

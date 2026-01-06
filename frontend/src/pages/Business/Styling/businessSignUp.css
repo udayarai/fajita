@@ -10,9 +10,10 @@ body {
   max-width: 900px;
   height: 100vh;
 
-  .signupHeader {
+  .signUpHeader {
+    font-family: "Titan One", sans-serif;
     font-weight: 400;
-    color:var(--colour-brown);
+    color: var(--colour-brown);
     margin: 0;
   }
 
@@ -114,8 +115,10 @@ body {
     color: #4caf50;
   }
 
-.signupButton {
+  .signupButton {
     background-color: var(--colour-red);
+    font-family: "Titan One", sans-serif;
+    font-weight: 50;
     color: white;
     padding: 0.5rem;
     /* margin: 15px 0; */

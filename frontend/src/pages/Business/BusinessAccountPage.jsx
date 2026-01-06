@@ -30,8 +30,10 @@ export function BusinessAccountPage() {
 
       const restaurantDetails = response.data.restaurant;
       restaurantDetails.labels = restaurantDetails.labels.join(",");
+      restaurantDetails.postcode = restaurantDetails.address.postcode;
       delete restaurantDetails.rating; //rating can't be changed so don't need it
-
+      delete restaurantDetails.location;
+      delete restaurantDetails.address;
       setRestaurantInfo(restaurantDetails);
     };
 
@@ -122,6 +124,14 @@ export function BusinessAccountPage() {
           type="text"
           value={restaurantInfo.labels || ""}
           onChange={e => updateInfo(e, "labels")}
+        />
+        <h2>Image</h2>
+        <label htmlFor="image">Image: </label>
+        <input
+          id="image"
+          type="text"
+          value={restaurantInfo.image || ""}
+          onChange={e => updateInfo(e, "image")}
         />
         {errorMessage && <p className="error-message">{errorMessage}</p>}
         <input type="submit" value="Update Account" className="update-submit-button"/>
