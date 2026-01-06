@@ -10,7 +10,7 @@ const RestaurantSchema = new mongoose.Schema({
   }, //just a postcode for now
   location: { type: LocationSchema, index: "2dsphere", required: true },
   description: { type: String, trim: true },
-  rating: { type: Number, default: null, min: 1, max: 5 },
+  // rating: { type: Number, default: null, min: 1, max: 5 },
   labels: [{ type: String, trim: true }], //they can chose multiple categories/labels such as burger, vegan, chinese, etc
   image: { type: String, default: "https://static01.nyt.com/images/2025/07/25/multimedia/kla-diner-style-burger-fkmj/kla-diner-style-burger-fkmj-jumbo.jpg" }
 });

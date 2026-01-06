@@ -111,6 +111,31 @@ async function deleteOrder(req, res) { //to use when a restaurant owner wants to
     }
   }
 
+async function createOrderRating(req, res) { //creates and stores restaurant ratings
+  try {
+    const orderID = req.params.id;
+    const {serviceRating} = req.body;
+
+    const order = await Order.findById(orderID)
+
+     if (!order) {
+      return res.status(404).json({message: "Order not found" });
+    }
+
+    if (order.serviceRating) {
+        res.status(400)
+        throw new Error("Order already rated")
+      }
+
+      order.serviceRating = Number(serviceRating);
+      await order.save();
+
+      return res.status(200).json({messsage: "Rating recieved"})
+    } catch (err) {
+      console.log(err);
+      return res.status(400).json({message: "Something went wrong"})
+    }
+}
 
 const OrdersController = {
   create,
@@ -118,6 +143,7 @@ const OrdersController = {
   // getAllOrders,
   getOneOrder,
   deleteOrder,
+  createOrderRating
 };
 
 module.exports = OrdersController;
