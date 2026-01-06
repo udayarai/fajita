@@ -23,7 +23,6 @@ export function BusinessAccountPage() {
   useEffect(() => {
     const fetchRestaurantInfo = async () => {
       const response = await getRestaurantInfo(token);
-
       if (!response.ok) {
         return setToken(null);
       }

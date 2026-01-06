@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import "./App.css";
 import { HomePage } from "./pages/Home/HomePage";
+import { FindPage } from "./pages/Find/FindPage";
 import { LoginPage } from "./pages/Login/LoginPage";
 import { SignupPage } from "./pages/Signup/SignupPage";
 import { SettingsPage } from "./pages/Customer/SettingsPage";
@@ -37,10 +38,17 @@ const NavigationBar = ({ children }) => {
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: "/restaurants/:postcode",
     element:
       <NavigationBar>
         <HomePage />
+      </NavigationBar>
+  },
+    {
+    path: "/",
+    element:
+      <NavigationBar>
+        <FindPage />
       </NavigationBar>
   },
   {
