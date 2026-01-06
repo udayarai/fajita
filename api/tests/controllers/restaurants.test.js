@@ -492,8 +492,6 @@ describe("/restaurants", () => {
           .set("Authorization", `Bearer ${token}`)
           .send();
 
-        console.log(response);
-
         const restaurantInfo = response.body.restaurant;
 
         expect(restaurantInfo).toEqual({
