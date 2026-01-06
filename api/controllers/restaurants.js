@@ -96,9 +96,7 @@ const logIn = async (req, res) => {
 
 //checking if they've tried to send an empty string
 const hasEmptyValues = (updates) =>
-  Object.values(updates).some((update) => {
-    return update.trim() === "";
-  });
+  Object.values(updates).some((update) => update.trim() === "");
 
 //checking if they want to update their password
 const isUpdatingPassword = (updates) =>
@@ -171,6 +169,11 @@ const updateRestaurantInfo = async (req, res) => {
 
   const changes = await getChanges(updates, restaurantId);
 
+  if (!changes) { //user has pressed submit but not changed anything, or changed something but then changed it back
+    const token = generateToken(restaurantId);
+    return res.status(200).json({ message: "No changes made", token });
+  }
+
   if (changes.address) { //user is updating postcode
     const postcodeData = await getPostcode(changes.address.postcode);
 
@@ -180,11 +183,6 @@ const updateRestaurantInfo = async (req, res) => {
 
     changes.address = postcodeData.address;
     changes.location = postcodeData.location;
-  }
-
-  if (!changes) {
-    const token = generateToken(restaurantId);
-    return res.status(200).json({ message: "No changes made", token });
   }
 
   try {
