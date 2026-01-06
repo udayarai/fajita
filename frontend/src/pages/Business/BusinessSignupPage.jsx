@@ -112,7 +112,7 @@ export const BusinessSignupPage = () => {
     <div className="signUpContainer businessSignupContainer">
       <div className="funShape"></div>
       <section className="sectionLeft">
-        <h1>Sign up your business:</h1>
+        <h1 className="signUpHeader">Sign up your business:</h1>
         <div className="signUpForm">
           {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
 
