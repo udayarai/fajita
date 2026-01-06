@@ -257,17 +257,22 @@ const getRestaurants = async (req, res) => {
 };
 
 const getNearbyRestaurants = async (req, res) => {
-  const postcode = req.params.postcode.trim().toUppercase();
 
-  const origin = await getOrCreatePostcode(postcode); 
+  const rawPostcode = req.params.postcode;
 
-  if(!origin) return res.status(400).json({message: "Not a valid postcode"});
+  if(!rawPostcode) return res.status(400).json({message: 'Postcode required'})
+  
+  const postcode = rawPostcode.trim().toUpperCase();
+  
+  const postcodeData = await getOrCreatePostcode(postcode); 
 
-  const restaurants = await getNearbyRestaurants(origin);
+  if(!postcodeData) return res.status(400).json({message: "Invalid postcode"});
+
+  const restaurants = await getRestaurantsInProximity({origin: postcodeData.location});
 
   if(!restaurants) return res.status(404).json({message: "Could not find restaurants near specified location"});
 
-  return restaurants;
+  return res.status(200).json({restaurants});
 }
 
 const RestaurantsController = {
