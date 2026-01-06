@@ -174,9 +174,6 @@ const updateRestaurantInfo = async (req, res) => {
   if (changes.address) { //user is updating postcode
     const postcodeData = await getPostcode(changes.address.postcode);
 
-    console.log(changes.address.postcode);
-    console.log(postcodeData);
-
     if (!postcodeData) {
       return res.status(400).json({ message: "Must be a valid postcode" });
     }
@@ -184,8 +181,6 @@ const updateRestaurantInfo = async (req, res) => {
     changes.address = postcodeData.address;
     changes.location = postcodeData.location;
   }
-
-  console.log("Changes: ", changes);
 
   if (!changes) {
     const token = generateToken(restaurantId);

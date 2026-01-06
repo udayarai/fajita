@@ -34,7 +34,6 @@ export function BusinessAccountPage() {
       delete restaurantDetails.rating; //rating can't be changed so don't need it
       delete restaurantDetails.location;
       delete restaurantDetails.address;
-      console.log(restaurantDetails);
       setRestaurantInfo(restaurantDetails);
     };
 

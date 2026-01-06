@@ -217,7 +217,6 @@ describe("/restaurants", () => {
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
         expect(currentRestaurant.address.postcode).toBe("PO1 1EX");
-        console.log(response.body);
         expect(response.statusCode).toBe(201);
       });
     });
