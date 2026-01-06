@@ -205,19 +205,37 @@ describe("/restaurants", () => {
       });
     });
 
-    describe("PATCH, when an postcode is provided", () => {
+    describe("PATCH, when a valid postcode is provided", () => {
       test("the postcode is updated, and receives a 201 code", async () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
           .send({
-            postcode: "PO1 3TT",
+            postcode: "PO1 1EX",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
-        expect(currentRestaurant.address.postcode).toBe("PO1 3TT");
+        expect(currentRestaurant.address.postcode).toBe("PO1 1EX");
+        console.log(response.body);
         expect(response.statusCode).toBe(201);
+      });
+    });
+
+    describe("PATCH, when an invalid postcode is provided", () => {
+      test("the postcode is not updated, and receives a 400 code", async () => {
+        const response = await request(app)
+          .patch("/restaurants/updateinfo")
+          .set("Authorization", `Bearer ${token}`)
+          .send({
+            postcode: "ohyuwrghyu",
+          });
+
+        const restaurants = await Restaurant.find();
+        const currentRestaurant = restaurants[0];
+        expect(currentRestaurant.address.postcode).not.toBe("ohyuwrghyu");
+        expect(response.statusCode).toBe(400);
+        expect(response.body.message).toBe("Must be a valid postcode");
       });
     });
 
@@ -502,6 +520,7 @@ describe("/restaurants", () => {
           location: { type: "Point", coordinates: [-1.10795, 50.79621] },
           rating: null,
           labels: [],
+          image: "https://static01.nyt.com/images/2025/07/25/multimedia/kla-diner-style-burger-fkmj/kla-diner-style-burger-fkmj-jumbo.jpg"
         });
       });
     });
