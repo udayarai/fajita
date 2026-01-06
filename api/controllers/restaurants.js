@@ -4,6 +4,7 @@ const isValid = require("../utilities/isValid");
 const Order = require("../models/order");
 const menuItem = require("../models/menuItem");
 const { getOrCreatePostcode } = require("../services/postcode");
+const { getRestaurantsInProximity } = require('../services/restaurant');
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
@@ -277,6 +278,23 @@ const getRestaurants = async (req, res) => {
   return res.status(200).json({ restaurants });
 };
 
+const getNearbyRestaurants = async (req, res) => {
+
+  const rawPostcode = req.params.postcode;
+
+  if(!rawPostcode) return res.status(400).json({message: 'Postcode required'})
+  
+  const postcode = rawPostcode.trim().toUpperCase();
+  
+  const postcodeData = await getOrCreatePostcode(postcode); 
+
+  if(!postcodeData) return res.status(200).json({"restaurants":[]});
+
+  const restaurants = await getRestaurantsInProximity({origin: postcodeData.location});
+
+  return res.status(200).json({restaurants});
+}
+
 const RestaurantsController = {
   create,
   logIn,
@@ -285,6 +303,7 @@ const RestaurantsController = {
   getRestaurantMenuItems,
   getRestaurantInfo,
   getRestaurants,
+  getNearbyRestaurants,
 };
 
 module.exports = RestaurantsController;
