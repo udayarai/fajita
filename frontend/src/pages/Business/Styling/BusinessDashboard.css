@@ -1,36 +1,10 @@
 .business-dashboard {
   color: var(--colour-brown);
-}
-
-.dashboard-second-row {
-  display: flex;
-  justify-content: center;
-  flex-direction: row;
+  margin-top: 1rem;
+  font-size: 18px;
 }
 
 .business-dashboard-title {
   margin-top: 0;
-}
-
-.left-column, .right-column {
-  width: 50%;
-  min-width: 0;
-}
-
-@media (max-width: 992px) {
-  .dashboard-second-row {
-    flex-direction: column;
-    align-items: center;
-  }
-
-   .left-column, .right-column {
-    width: 100%;
-  }
-
-  .left-column {
-    border-top: 1px solid var(--colour-white);
-    border-bottom: 1px solid var(--colour-white);
-    border-left: none;
-    border-right: none;
-  }
+  margin-bottom: 1rem;
 }

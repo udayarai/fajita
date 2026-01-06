@@ -20,18 +20,10 @@ export const BusinessDashboard = () => {
 
   return (
     <div className="business-dashboard">
-      <h2 className="business-dashboard-title">Business Dashboard</h2>
-      <div className="dashboard-first-row">
+      <h1 className="business-dashboard-title">Business Dashboard</h1>
         <RestaurantInfo token={token} setToken={setToken}/>
-      </div>
-      <div className="dashboard-second-row">
-        <div className="left-column">
-          <BusinessMenu token={token} setToken={setToken} />
-        </div>
-        <div className="right-column">  
-          <OrderHistory token={token} setToken={setToken}/>
-        </div>
-      </div>
+        <BusinessMenu token={token} setToken={setToken} />
+        <OrderHistory token={token} setToken={setToken}/>
     </div>
   )
 };

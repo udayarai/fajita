@@ -12,6 +12,7 @@
   color: var(--colour-brown);
   cursor: pointer;
   background-color: var(--colour-white);
+  font-size: 18px;
 }
 
 .manage-menu-button:hover {
