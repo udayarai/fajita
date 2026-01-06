@@ -58,7 +58,7 @@ export const BusinessSignupPage = () => {
       email.trim() === "" ||
       password.trim() === "" ||
       confirmPassword === "" ||
-      address.trim() === ""
+      postcode.trim() === ""
     ) {
       setErrorMessage("All fields must be filled");
       return false;
