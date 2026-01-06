@@ -13,6 +13,7 @@
     color: var(--colour-white);
     border: none;
     border-radius: 6px;
+    cursor: pointer;
 }
 
 .review-order-btn:hover {
