@@ -1,0 +1,66 @@
+.customer-page {
+    padding: 2rem;
+    background-color: #f9f3ed;
+    min-height: 100vh;
+}
+
+.customer-card {
+  background-color: white;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1rem;
+    border: 1px solid #ccc;
+}
+
+h2 {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+label {
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+  background-color: #ffffff; 
+}
+
+input:focus {
+  border-color: #BC4749;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 30px; 
+  background-color: #F25C54;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+  max-width: 200px; 
+}
+
+button:hover {
+  background-color: #813132;
+}
+
