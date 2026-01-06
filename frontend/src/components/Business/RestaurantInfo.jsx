@@ -21,6 +21,7 @@ export const RestaurantInfo = ({token, setToken}) => {
   }, [token, setToken]);
 
   if (restaurantInfo) {
+    console.log(restaurantInfo);
     return (
       <div>
         <h3>Restaurant Details</h3>

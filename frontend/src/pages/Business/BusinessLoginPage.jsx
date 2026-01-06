@@ -36,7 +36,7 @@ export const BusinessLoginPage = () => {
   }
 
   return (
-    <div className="signUpContainer">
+    <div className="businessSignupContainer">
       <div className="funShape"></div>
       <section className="sectionLeft">
         <h1>Login to your business account!</h1>
