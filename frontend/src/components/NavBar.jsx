@@ -24,7 +24,9 @@ const NavBar = () => {
                 : "nav-item nav-link"
           }
         >
-          <h1 className="home">MEALDASH  <FontAwesomeIcon className="logo" icon="fa-pizza-slice" /></h1>
+          <h1 className="home">
+            MEALDASH <FontAwesomeIcon className="logoIcon" icon="fa-pizza-slice" />
+          </h1>
         </NavLink>
 
         <div className="linksContainer">
@@ -40,7 +42,7 @@ const NavBar = () => {
                     : "nav-item nav-link"
               }
             >
-              <FontAwesomeIcon className="logIn" icon="fa-solid fa-user" />
+              <FontAwesomeIcon className="logInIcon" icon="fa-solid fa-user" />
             </NavLink>
           </div>
 
@@ -57,7 +59,7 @@ const NavBar = () => {
               }
             >
               <FontAwesomeIcon
-                className="cart"
+                className="cartIcon"
                 icon="fa-solid fa-cart-shopping"
               ></FontAwesomeIcon>
             </NavLink>
@@ -75,10 +77,12 @@ const NavBar = () => {
                     : "nav-item nav-link"
               }
             >
-              <FontAwesomeIcon className="settings" icon="fa-solid fa-gear" />
+              <FontAwesomeIcon
+                className="settingsIcon"
+                icon="fa-solid fa-gear"
+              />
             </NavLink>
           </div>
-
 
           {/* redirect to sign up */}
           <div className="links">
@@ -93,24 +97,43 @@ const NavBar = () => {
               }
             >
               <FontAwesomeIcon
-                className="signUp"
+                className="signUpIcon"
                 icon="fa-solid fa-user-plus"
+              />
+            </NavLink>
+          </div>
+
+          {/* redirects to business */}
+          <div className="links">
+            <NavLink
+              to="/business/signup"
+              className={({ isActive, isPending }) =>
+                isPending
+                  ? "pending nav-item nav-link"
+                  : isActive
+                    ? "active nav-item nav-link"
+                    : "nav-item nav-link"
+              }
+            >
+              <FontAwesomeIcon
+                className="businessIcon"
+                icon="fa-solid fa-briefcase"
               />
             </NavLink>
           </div>
 
           {/* logs out user */}
           <div className="links">
-          <NavLink
-            to="/"
-            onClick={() => localStorage.removeItem("token")}
-            className="nav-item nav-link"
-          >
-            <FontAwesomeIcon
-              className="logOut"
-              icon="fa-solid fa-right-to-bracket"
-            />
-          </NavLink>
+            <NavLink
+              to="/"
+              onClick={() => localStorage.removeItem("token")}
+              className="nav-item nav-link"
+            >
+              <FontAwesomeIcon
+                className="logOutIcon"
+                icon="fa-solid fa-right-to-bracket"
+              />
+            </NavLink>
           </div>
         </div>
       </div>
