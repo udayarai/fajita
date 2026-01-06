@@ -72,10 +72,10 @@ export function BusinessAccountPage() {
   };
 
   return (
-    <div className="customer-page">
-      <div className="customer-card">
-        <h2>Update Account</h2>
-        <form autoComplete="off" className="update-form" onSubmit={handleUpdateAccount}>
+    <div className="business-account-page">
+      <div className="business-account-card">
+        <h2 className="business-account-title">Update Account</h2>
+        <form autoComplete="off" className="business-update-form" onSubmit={handleUpdateAccount}>
           <label htmlFor="companyName">Company Name: </label>
           <input
             id="companyName"
@@ -128,7 +128,7 @@ export function BusinessAccountPage() {
             onChange={e => updateInfo(e, "image")}
           />
           {errorMessage && <p className="error-message">{errorMessage}</p>}
-          <input type="submit" value="Update Account" className="update-submit-button"/>
+          <button type="submit" className="update-submit-button">Update Account</button>
         </form>
       </div>
     </div>

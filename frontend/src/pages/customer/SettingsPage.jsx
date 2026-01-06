@@ -78,8 +78,8 @@ export function SettingsPage() {
     return (
         <div className="customer-page">
             <div className="customer-card">
-            <h2>Update Account</h2>
-            <form onSubmit={handleUpdateAccount}>
+            <h2 className="update-account-title">Update Account</h2>
+            <form onSubmit={handleUpdateAccount} className="customer-account-form">
                 <label>First Name:</label>
                 <input
                     name="firstName"
@@ -122,7 +122,7 @@ export function SettingsPage() {
                     value={customerInfo?.address?.postcode || ""} 
                     onChange={updateCustomerInfoNow}
                 /> */}
-                <button type="submit">Update Account</button>
+                <button type="submit" className="customer-account-submit">Update Account</button>
             </form>
             </div>
         </div>

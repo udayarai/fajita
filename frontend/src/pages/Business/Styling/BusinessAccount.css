@@ -3,13 +3,13 @@
   margin-bottom: 0;
 }
 
-.customer-page {
+.business-account-page {
   padding: 2rem;
   background-color: #f9f3ed;
   min-height: 100vh;
 }
 
-.customer-card {
+.business-account-card {
   background-color: white;
   max-width: 400px;
   margin: 0 auto;
@@ -17,24 +17,24 @@
   border: 1px solid #ccc;
 }
 
-h2 {
+.business-account-title {
   text-align: center;
 }
 
-form {
+.business-update-form {
   display: flex;
   flex-direction: column;
   align-items: center; 
 }
 
-label {
+.business-update-form label {
   align-items: center;
   margin-bottom: 6px;
   font-weight: 500;
   margin-top: 15px;
 }
 
-input {
+.business-update-form input {
   padding: 10px 12px;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -47,12 +47,12 @@ input {
   background-color: #ffffff; 
 }
 
-input:focus {
+.business-update-form input:focus {
   border-color: #BC4749;
 }
 
 .update-submit-button {
-  margin-top: 25px;
+  margin-top: 1rem;
   padding: 12px 30px; 
   background-color: var(--colour-brown);
   color: var(--colour-white);
