@@ -11,12 +11,8 @@ export const BusinessSignupPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-<<<<<<< HEAD
   const [postcode, setPostcode] = useState("");
   const [labels, setLabels] = useState([]);
-=======
-  const [address, setAddress] = useState("");
-  const [labels, setLabels] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -28,7 +24,6 @@ export const BusinessSignupPage = () => {
     hasSpecialChar: false,
     passwordsMatch: false
   });
->>>>>>> main
   const navigate = useNavigate();
 
   useEffect(() => {
