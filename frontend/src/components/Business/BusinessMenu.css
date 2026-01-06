@@ -14,6 +14,7 @@
   background-color: var(--business-component-bg-colour);
   font-size: 18px;
   transition: all .4s;
+  font-family: var(--business-regular-font);
 }
 
 .manage-menu-button:hover {
