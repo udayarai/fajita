@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { createOrder } from "../../services/order";
 import { getUserIdFromToken } from "../../services/authentication";
 import "./Order.css";
+import { createCheckoutSession } from "../../services/payment";
 
 //display order information
 //total the sum of the order - possibly done in the menuitem ccomponent?
@@ -58,16 +59,21 @@ function Order() {
     //     return;
     // }
 
-    //send data from front end to backend using frontend order service
+    //send data from front end to backend using frontend order service and open payment url
     try {
-      const response = await createOrder(order, total, restaurantId, new Date(), token);
-      console.log("order created", response.orderId);
-      setOrder([]); //clear cart order
-      localStorage.removeItem(`order_${userId}`);
-      localStorage.removeItem(`restaurant_${userId}`);
-      //can navigate to other pages like checkout 
-      alert("You have successfully placed an order");
-      return navigate("/");
+      const { url } = await createCheckoutSession(order, restaurantId, token);
+      window.location.href = url; 
+
+
+
+      // const response = await createOrder(order, total, restaurantId, new Date(), token);
+      // console.log("order created", response.orderId);
+      // setOrder([]); //clear cart order
+      // localStorage.removeItem(`order_${userId}`);
+      // localStorage.removeItem(`restaurant_${userId}`);
+      // //can navigate to other pages like checkout 
+      // alert("You have successfully placed an order");
+      // return navigate("/");
     } catch (err) {
       console.error(err);
       alert("Failed to place order")

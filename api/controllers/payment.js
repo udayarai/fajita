@@ -44,10 +44,11 @@ const createCheckoutSession = async (req, res) => {
             mode: "payment",
             line_items,
             success_url: "http://localhost:5173/success?session_id={CHECKOUT_SESSION_ID}",
-            cancel_url: "http://localhost:5173/menuItem/" + restaurantId,
+            cancel_url: "http://localhost:5173/menuItem/order-summary",
             metadata: {                    //stripe doesnt do anything with this, it stores and sends back to us when payment is successful, helps understand who paid for what
                 userId: req.user_id,
                 restaurantId,
+                items: JSON.stringify(items)
             },
         });
 
