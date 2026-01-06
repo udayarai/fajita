@@ -11,8 +11,8 @@ export const BusinessSignupPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [address, setAddress] = useState("");
-  const [labels, setLabels] = useState("");
+  const [postcode, setPostcode] = useState("");
+  const [labels, setLabels] = useState([]);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -75,7 +75,7 @@ export const BusinessSignupPage = () => {
         email,
         password,
         confirmPassword,
-        address,
+        postcode,
         labels.split(",")
       );
 
@@ -202,10 +202,10 @@ export const BusinessSignupPage = () => {
             <input
               className="signupInput"
               placeholder="Postcode"
-              id="address"
+              id="postcode"
               type="text"
-              value={address}
-              onChange={(event) => handleChange(event, setAddress)}
+              value={postcode}
+              onChange={(event) => handleChange(event, setPostcode)}
             />
 
             <input

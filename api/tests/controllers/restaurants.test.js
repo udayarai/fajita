@@ -22,7 +22,7 @@ describe("/restaurants", () => {
           password: "BurgerKing!23",
           confirmPassword: "BurgerKing!23",
           companyName: "Burger King",
-          address: "PO1 3TT",
+          postcode: "PO1 3TT",
         });
 
         const restaurants = await Restaurant.find();
@@ -39,7 +39,7 @@ describe("/restaurants", () => {
           password: "BurgerKing!23",
           confirmPassword: "McDonalds!23",
           companyName: "Burger King",
-          address: "PO1 3TT",
+          postcode: "PO1 3TT",
         });
 
         const restaurants = await Restaurant.find();
@@ -55,7 +55,7 @@ describe("/restaurants", () => {
           password: "hello",
           confirmPassword: "hello",
           companyName: "Burger King",
-          address: "PO1 3TT",
+          postcode: "PO1 3TT",
         });
 
         const restaurants = await Restaurant.find();
@@ -73,14 +73,14 @@ describe("/restaurants", () => {
           email: "burgerking@gmail.com",
           password: "BurgerKing!23",
           confirmPassword: "BurgerKing!23",
-          address: "PO1 3TT",
+          postcode: "PO1 3TT",
         });
 
         const restaurants = await Restaurant.find();
         expect(restaurants.length).toBe(0); //therefore a restaurant was not created
         expect(response.statusCode).toBe(400);
         expect(response.body.message).toBe(
-          "Body must contain: companyName, email, password, confirmPassword, address"
+          "Body must contain: companyName, email, password, confirmPassword, postcode"
         );
       });
     });
@@ -91,7 +91,8 @@ describe("/restaurants", () => {
           companyName: "Burger King",
           email: "burgerking@gmail.com",
           password: "BurgerKing!23",
-          address: "PO1 3TT",
+          address: { postcode: "W1A1AA" },
+          location: { type: "Point", coordinates: [-0.1432, 51.5186] },
         });
 
         await restaurant.save();
@@ -101,7 +102,7 @@ describe("/restaurants", () => {
           email: "burgerking@gmail.com",
           password: "BurgerKing!234",
           confirmPassword: "BurgerKing!234",
-          address: "PO5 3TT",
+          postcode: "PO1 3TT",
         });
 
         const restaurants = await Restaurant.find();
@@ -122,9 +123,10 @@ describe("/restaurants", () => {
         companyName: "Burger King",
         email: "burgerking@gmail.com",
         password: "BurgerKing!23",
-        address: "PO1 3TT",
+        address: { postcode: "PO1 3TT" },
+        location: { type: "Point", coordinates: [-1.10795, 50.79621] },
         description: "Tasty burgers",
-        labels: ["Chicken", "Fries"]
+        labels: ["Chicken", "Fries"],
       });
 
       restaurant = await restaurant.save();
@@ -139,16 +141,22 @@ describe("/restaurants", () => {
           .send({
             companyName: "Burger King",
             email: "burgerking@gmail.com",
-            address: "BN4 8XY",
+            postcode: "TN4 8XY",
             description: "Flame grilled burgers to die for",
-            labels: "Burgers,Chicken,Fries"
+            labels: "Burgers,Chicken,Fries",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
-        expect(currentRestaurant.description).toBe("Flame grilled burgers to die for");
-        expect(currentRestaurant.address).toBe("BN4 8XY");
-        expect(currentRestaurant.labels).toEqual(["Burgers", "Chicken", "Fries"]);
+        expect(currentRestaurant.description).toBe(
+          "Flame grilled burgers to die for"
+        );
+        expect(currentRestaurant.address.postcode).toBe("TN4 8XY");
+        expect(currentRestaurant.labels).toEqual([
+          "Burgers",
+          "Chicken",
+          "Fries",
+        ]);
         expect(response.statusCode).toBe(201);
       });
     });
@@ -161,9 +169,7 @@ describe("/restaurants", () => {
           .send();
 
         expect(response.statusCode).toBe(200);
-        expect(response.body.message).toBe(
-          "No changes made"
-        );
+        expect(response.body.message).toBe("No changes made");
       });
     });
 
@@ -199,31 +205,31 @@ describe("/restaurants", () => {
       });
     });
 
-    describe("PATCH, when an address is provided", () => {
-      test("the address is updated, and receives a 201 code", async () => {
+    describe("PATCH, when an postcode is provided", () => {
+      test("the postcode is updated, and receives a 201 code", async () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
           .send({
-            address: "PO2 4KT",
+            postcode: "PO1 3TT",
           });
 
         const restaurants = await Restaurant.find();
         const currentRestaurant = restaurants[0];
-        expect(currentRestaurant.address).toBe("PO2 4KT");
+        expect(currentRestaurant.address.postcode).toBe("PO1 3TT");
         expect(response.statusCode).toBe(201);
       });
     });
 
-    describe("PATCH, when a companyName, description, and address is provided", () => {
-      test("the companyName, description, and address is updated, and receives a 201 code", async () => {
+    describe("PATCH, when a companyName, description, and postcode is provided", () => {
+      test("the companyName, description, and postcode is updated, and receives a 201 code", async () => {
         const response = await request(app)
           .patch("/restaurants/updateinfo")
           .set("Authorization", `Bearer ${token}`)
           .send({
             companyName: "KFC",
             description: "Suculent fried chicken, straight from Kentucky",
-            address: "PO2 4KT",
+            postcode: "PO1 3TT",
           });
 
         const restaurants = await Restaurant.find();
@@ -232,7 +238,7 @@ describe("/restaurants", () => {
         expect(currentRestaurant.description).toBe(
           "Suculent fried chicken, straight from Kentucky"
         );
-        expect(currentRestaurant.address).toBe("PO2 4KT");
+        expect(currentRestaurant.address.postcode).toBe("PO1 3TT");
         expect(response.statusCode).toBe(201);
       });
     });
@@ -306,7 +312,8 @@ describe("/restaurants", () => {
         companyName: "Burger King",
         email: "burgerking@gmail.com",
         password: "BurgerKing!23",
-        address: "PO1 3TT",
+        address: { postcode: "PO1 3TT" },
+        location: { type: "Point", coordinates: [-1.10795, 50.79621] },
       });
 
       restaurant = await restaurant.save();
@@ -374,7 +381,8 @@ describe("/restaurants", () => {
         companyName: "Burger King",
         email: "burgerking@gmail.com",
         password: "BurgerKing!23",
-        address: "PO1 3TT",
+        address: { postcode: "PO1 3TT" },
+        location: { type: "Point", coordinates: [-1.10795, 50.79621] },
       });
 
       restaurant = await restaurant.save();
@@ -403,17 +411,20 @@ describe("/restaurants", () => {
         const customerId = new mongoose.Types.ObjectId();
 
         const order = new Order({
-          itemsOrdered: [{
-            item: item1._id,
-            quantity: 2,
-            foodName: "Bacon Double Cheese XL",
-            price: 10.99
-            }, {
-            item: item2._id,
-            quantity: 1,
-            foodName: "Chicken Burger",
-            price: 8.99
-          }],
+          itemsOrdered: [
+            {
+              item: item1._id,
+              quantity: 2,
+              foodName: "Bacon Double Cheese XL",
+              price: 10.99,
+            },
+            {
+              item: item2._id,
+              quantity: 1,
+              foodName: "Chicken Burger",
+              price: 8.99,
+            },
+          ],
           total: 30.97,
           restaurantId,
           customerId,
@@ -428,7 +439,9 @@ describe("/restaurants", () => {
 
         const orderHistory = response.body.orders;
 
-        expect(orderHistory[0].itemsOrdered[0].foodName).toBe("Bacon Double Cheese XL");
+        expect(orderHistory[0].itemsOrdered[0].foodName).toBe(
+          "Bacon Double Cheese XL"
+        );
         expect(orderHistory[0].itemsOrdered[1].foodName).toBe("Chicken Burger");
         expect(orderHistory[0].itemsOrdered[0].item).toBe(String(item1._id));
         expect(orderHistory[0].itemsOrdered[1].item).toBe(String(item2._id));
@@ -463,7 +476,8 @@ describe("/restaurants", () => {
         companyName: "Burger King",
         email: "burgerking@gmail.com",
         password: "BurgerKing!23",
-        address: "PO1 3TT"
+        address: { postcode: "PO1 3TT" },
+        location: { type: "Point", coordinates: [-1.10795, 50.79621] },
       });
 
       restaurant = await restaurant.save();
@@ -482,15 +496,15 @@ describe("/restaurants", () => {
 
         expect(restaurantInfo).toEqual({
           _id: String(restaurantId),
-          companyName: 'Burger King',
-          email: 'burgerking@gmail.com',
-          address: 'PO1 3TT',
+          companyName: "Burger King",
+          email: "burgerking@gmail.com",
+          address: { postcode: "PO1 3TT" },
+          location: { type: "Point", coordinates: [-1.10795, 50.79621] },
           rating: null,
-          labels: []
+          labels: [],
         });
       });
     });
-
   });
 });
 
@@ -513,13 +527,15 @@ describe("GET Restaurants", () => {
         companyName: "BurgerHouse",
         email: "burger@burger.com",
         password: "BurgerHouse123!",
-        address: "W75AY",
+        address: { postcode: "W1A1AA" },
+        location: { type: "Point", coordinates: [-0.1432, 51.5186] },
       },
       {
         companyName: "PizzaHouse",
         email: "pizza@pizza.com",
         password: "PizzaHouse!",
-        address: "W125BY",
+        address: { postcode: "W26BD" },
+        location: { type: "Point", coordinates: [-0.1867, 51.5154] },
       },
     ]);
 

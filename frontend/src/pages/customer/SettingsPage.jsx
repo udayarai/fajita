@@ -24,7 +24,7 @@ export function SettingsPage() {
                 lastName: response.data.customer.lastName,
                 email: response.data.customer.email,
                 password: response.data.customer.password,
-                address: response.data.customer.address,
+                postcode: response.data.customer.postcode,
             };
 
             setCustomer(customer);
@@ -63,10 +63,10 @@ export function SettingsPage() {
         });
     };
 
-    const updateAddressChange = (event) => {
+    const updatePostcodeChange = (event) => {
         setCustomer({
             ...customer,
-            address: event.target.value,
+            postcode: event.target.value,
         });
     };
 
@@ -138,16 +138,16 @@ export function SettingsPage() {
                 <button onClick={handleUpdateAccount}>Update Password</button>
             </form>
 
-            <h2>Address</h2>
+            <h2>Postcode</h2>
             <form>
-                <label>Current Address:</label>
+                <label>Current Postcode:</label>
                 <input
-                id="address"
+                id="postcode"
                 type="text"
-                value={customer.address}
-                onChange={updateAddressChange}
+                value={customer.postcode}
+                onChange={updatePostcodeChange}
             />
-                <button onClick={handleUpdateAccount}>Update Address</button>
+                <button onClick={handleUpdateAccount}>Update Postcode</button>
             </form>
 
         </div>

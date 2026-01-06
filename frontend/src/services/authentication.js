@@ -12,9 +12,9 @@ const responseHandler = async (response) => {
   }
   return {
     ok: true,
-    data
-  }
-}
+    data,
+  };
+};
 
 export async function login(email, password) {
   const payload = {
@@ -41,8 +41,7 @@ export async function signup(
   lastName,
   email,
   password,
-  confirmPassword,
-  // address,
+  confirmPassword
 ) {
   const payload = {
     firstName: firstName,
@@ -50,7 +49,6 @@ export async function signup(
     email: email,
     password: password,
     confirmPassword: confirmPassword,
-    // address: address,
   };
 
   const requestOptions = {
@@ -60,15 +58,15 @@ export async function signup(
     },
     body: JSON.stringify(payload),
   };
-    const response = await fetch(`${BACKEND_URL}/customers`, requestOptions);
+  const response = await fetch(`${BACKEND_URL}/customers`, requestOptions);
 
   // docs: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201
   return response;
 }
 
 export const updateCustomerInfo = async (token, updates) => {
-  console.log("Update customer info")
-  console.log(updates)
+  console.log("Update customer info");
+  console.log(updates);
 
   const requestOptions = {
     method: "PATCH",
@@ -79,40 +77,41 @@ export const updateCustomerInfo = async (token, updates) => {
     body: JSON.stringify(updates),
   };
 
-const response = await fetch(
+  const response = await fetch(
     `${BACKEND_URL}/customers/updateCustomer`,
     requestOptions
   );
 
-return responseHandler(response);
-}
+  return responseHandler(response);
+};
 
 const getData = async (token, endpoint) => {
-    const requestOptions = {
+  const requestOptions = {
     method: "GET",
     headers: {
-      "Authorization": `Bearer ${token}`,
-    }
+      Authorization: `Bearer ${token}`,
+    },
   };
   const response = await fetch(`${BACKEND_URL}${endpoint}`, requestOptions);
   return responseHandler(response);
-}
-export const getCustomerInfo = (token) => getData(token, "/customers/getCustomerInfo");
+};
+export const getCustomerInfo = (token) =>
+  getData(token, "/customers/getCustomerInfo");
 
 //get user id from token
-export const getUserIdFromToken = (token)=> {
+export const getUserIdFromToken = (token) => {
   if (!token) return null;
 
   try {
     // Standard JWT decoding: split by '.' and grab the second part (payload)
     const base64Url = token.split(".")[1]; //token is split into three parts by ., [1] is payload
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/'); //convert base64Url into base64 replace all - with + and _ with /
+    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/"); //convert base64Url into base64 replace all - with + and _ with /
     const payload = JSON.parse(window.atob(base64)); //decodes base64 to plain text resulting in string
-    
+
     // .sub is the user mongodb id so we are returning this
-    return payload.sub; 
+    return payload.sub;
   } catch (error) {
     console.error("Error decoding token:", error);
     return null;
   }
-}
+};
