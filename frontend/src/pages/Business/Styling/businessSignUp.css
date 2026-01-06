@@ -13,7 +13,7 @@ body {
 
 .signupHeader {
     font-weight: 400;
-    color:#463f3a;
+    color:var(--colour-brown);
     margin: 0;
 }
 
@@ -115,7 +115,7 @@ body {
     content: '✗';
     position: absolute;
     left: 0;
-    color: #f25c54;
+    color: var(--colour-red);
 }
 
 .password-req li.valid:before {
@@ -126,7 +126,7 @@ body {
 
 
 .signupButton {
-    background-color: #f25c54;
+    background-color: var(--colour-red);
     color: white;
     padding: 0.5rem;
     margin: 15px 0;
@@ -153,13 +153,13 @@ body {
     right: 0;
     width: 100%;
     clip-path: polygon(100% 0%, 100% 50%, 100% 100%, 41% 100%, 71% 50%, 41% 0);
-    background-image: linear-gradient(to bottom right, #f25c54, #fcddbc);
+    background-image: linear-gradient(to bottom right, var(--colour-red), #fcddbc);
     z-index: -1;
 }
 
 .sectionLeft {
     display: block;
-    color: #463f3a;
+    color: var(--colour-brown);
 
     h1 {
         margin: 0 0 20px;

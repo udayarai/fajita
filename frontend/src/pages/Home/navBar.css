@@ -10,11 +10,11 @@
     padding: 0 10vw;
     z-index: 9;
 
-    background-color: #F25C54;
+    background-color: var(--colour-red);
 }
 
 .home {
-    color:#FEF5EC;
+    color:var(--colour-white);
     font-family: "Sigmar", sans-serif;
     /* font-weight: 400; */
     /* font-style: normal; */
@@ -31,7 +31,7 @@
 }
 
 .logIn {
-    color:#FEF5EC;
+    color:var(--colour-white);
     width: 2rem;
     height: 2rem;
     border-radius: 100%;
@@ -41,7 +41,7 @@
 }
 
 .settings {
-    color:#FEF5EC;
+    color:var(--colour-white);
     width: 2rem;
     height: 2rem;
     border-radius: 100%;
@@ -51,7 +51,7 @@
 }
 
 .cart {
-    color: #FEF5EC;
+    color: var(--colour-white);
     width: 2rem;
     height: 2rem;
     border-radius: 100%;
@@ -61,7 +61,7 @@
 }
 
 .signUp {
-    color:#FEF5EC;
+    color:var(--colour-white);
     width: 2rem;
     height: 2rem;
     border-radius: 100%;
@@ -71,7 +71,7 @@
 }
 
 .logOut {
-    color:#FEF5EC;
+    color:var(--colour-white);
     width: 2rem;
     height: 2rem;
     border-radius: 100%;
