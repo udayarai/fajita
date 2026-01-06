@@ -32,7 +32,7 @@ function MenuItem({ item, order, setOrder }) {
                         }
                     ]);
                 }
-            }}> Add to order </button>
+            }}> Add </button>
 
             <button onClick={() => {
                 const currentItem = order.find(i => i.item === item._id);
@@ -44,7 +44,7 @@ function MenuItem({ item, order, setOrder }) {
                     }
                 }
             }
-            }> Remove from order </button>
+            }> Remove </button>
             </div>
         </div>
     )

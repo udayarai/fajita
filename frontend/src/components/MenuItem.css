@@ -3,6 +3,7 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     padding: 1rem;
     display: flex;
+    border-radius: 8px;
     flex-direction: column;
 }
 
@@ -30,27 +31,28 @@
 .menu-item-actions {
     display: flex;
     gap: 0.5rem;
-    align-items: center;
+    align-items: flex-end;
 }
 
 .menu-item-actions input {
-    width: 60px;
-    padding: 0.4rem;
+    width: 60px; 
+    height: 32px; 
+    padding: 0 0.4rem; 
     font-size: 0.9rem;
     border-radius: 6px;
     border: 1px solid #ccc;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .menu-item-actions button {
-    flex: 1;
-    height: 50px;
-    padding: 0.5rem;
+    flex: 1; 
+    height: 32px; 
+    padding: 0; 
     font-size: 0.9rem;
     font-weight: 600;
-    background-color: #BC4749;
+    background-color: #F25C54;
     color: white;
-    border: none;
     border-radius: 6px;
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.1s ease;
