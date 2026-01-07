@@ -29,8 +29,8 @@ export async function createOrder(order, total, restaurantId, createdAt, token) 
 
 export async function createOrderRating(orderID, serviceRating, token) {
   const payload = {
-   orderID,
-   serviceRating
+    orderID,
+    serviceRating
   };
   const requestOptions = {
     method: "POST",
@@ -41,7 +41,7 @@ export async function createOrderRating(orderID, serviceRating, token) {
     body: JSON.stringify(payload),
   };
 
-    const response = await fetch(`${BACKEND_URL}/:id/rating`, requestOptions);
+    const response = await fetch(`${BACKEND_URL}/orderID/rating`, requestOptions);
 
     if (response.status !== 201) {
         throw new Error(`Failed to create order. Status code: ${response.status}`);
