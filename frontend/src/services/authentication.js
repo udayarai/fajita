@@ -64,17 +64,14 @@ export async function signup(
   return response;
 }
 
-export const updateCustomerInfo = async (token, updates) => {
-  console.log("Update customer info");
-  console.log(updates);
-
+export const updateCustomerInfo = async (token, payload) => {
   const requestOptions = {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify(updates),
+    body: JSON.stringify(payload),
   };
 
   const response = await fetch(
