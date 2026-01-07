@@ -15,6 +15,7 @@ const CustomerSchema = new mongoose.Schema({
     location: {
     type: LocationSchema,
     },
+    favourites: [ { type: mongoose.Schema.Types.ObjectId, ref: "Restaurant" } ],
     bankDetails: [
     {
         nameOnCard: { type: String, required: false, trim: true },
