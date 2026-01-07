@@ -31,7 +31,7 @@ const NavBar = () => {
 
         <div className="linksContainer">
           {/* redirect to log in */}
-          <div className="links">
+          <div className="links" title="Log In">
             <NavLink
               to="/business/login"
               className={({ isActive, isPending }) =>
@@ -47,7 +47,7 @@ const NavBar = () => {
           </div>
 
           {/* redirect to account settings or log in page without token */}
-          <div className="links">
+          <div className="links" title="Account Settings">
             <NavLink
               to="/business/account"
               className={({ isActive, isPending }) =>
@@ -66,7 +66,7 @@ const NavBar = () => {
           </div>
 
           {/* redirects to customer side */}
-          <div className="links">
+          <div className="links" title="Mealdash">
             <NavLink
               to="/signup"
               className={({ isActive, isPending }) =>
@@ -82,7 +82,7 @@ const NavBar = () => {
           </div>
 
           {/* logs out user */}
-          <div className="links">
+          <div className="links" title="Log Out">
             <NavLink
               to="/business/login"
               onClick={() => localStorage.removeItem("businessToken")}
