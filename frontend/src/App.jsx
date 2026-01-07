@@ -67,10 +67,13 @@ const router = createBrowserRouter([
   },
   {
     path: "/account",
-    element:
-      <NavigationBar>
-        <SettingsPage />
-      </NavigationBar>
+    element: (
+      <ProtectedRoute>
+        <NavigationBar>
+          <SettingsPage />
+        </NavigationBar>
+      </ProtectedRoute>
+    )
   },
   {
     path: "menuItem/:restaurantId",
@@ -105,7 +108,7 @@ const router = createBrowserRouter([
     element: 
     <NavigationBar>
       <Order />
-      </NavigationBar>
+    </NavigationBar>
   },
   {
     path: "/business/account",
