@@ -1,4 +1,5 @@
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
+const Order = require("../models/order");
 const MenuItem = require("../models/menuItem");
 
 const createCheckoutSession = async (req, res) => {
@@ -14,6 +15,8 @@ const createCheckoutSession = async (req, res) => {
             return res.status(400).json({ message: "Restaurant ID missing" });
         }
 
+        let total = 0;
+
         //stripe's API requires line_items to be snake case
         //line_items is an array of objs where each obj follows stripe API schema
         const line_items = await Promise.all( //waits for all databases queries
@@ -23,6 +26,8 @@ const createCheckoutSession = async (req, res) => {
                 if (!menuItem) {
                     throw new Error("Menu item not found");
                 }
+
+                total += menuItem.price * item.quantity;
 
                 return {
                     //anythng with _ are predefined stripe keys
@@ -38,17 +43,26 @@ const createCheckoutSession = async (req, res) => {
             })
         );
 
+
+        const order = await Order.create({
+          customerId: req.user_id,
+          restaurantId: restaurantId,
+          total,
+          itemsOrdered: items,
+          paymentStatus: "pending",
+        });
+    
+
+
         //create session
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ["card"],
             mode: "payment",
             line_items,
-            success_url: "http://localhost:5173/success?session_id={CHECKOUT_SESSION_ID}",
-            cancel_url: "http://localhost:5173/menuItem/order-summary",
+            success_url: `http://localhost:5173/success?session_id={CHECKOUT_SESSION_ID}&order_id=${order._id}`,
+            cancel_url: `http://localhost:5173/menuItem/order-summary?order_id=${order._id}`,
             metadata: {                    //stripe doesnt do anything with this, it stores and sends back to us when payment is successful, helps understand who paid for what
-                userId: req.user_id,
-                restaurantId,
-                items: JSON.stringify(items)
+                orderId: order._id.toString(),
             },
         });
 
