@@ -4,75 +4,72 @@ import { getCustomerInfo, updateCustomerInfo } from "../../services/authenticati
 import "./SettingsPage.css";
 
 export function SettingsPage() {
-    const token = localStorage.getItem("token");
-    const [customerInfo, setCustomerInfo] = useState(null);
+    const [token, setToken] = useState(localStorage.getItem("token"));
+    const [errorMessage, setErrorMessage] = useState("");
+    const [customerInfo, setCustomerInfo] = useState({});
+    const [password, setPassword] = useState(""); //password works differently because it's not fetched from info
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!token) {
-            navigate("/account");
+        if (token) {
+        localStorage.setItem("token", token);
+        } else {
+        localStorage.removeItem("token");
+        return navigate("/login");
         }
     }, [token, navigate]);
 
     useEffect(() => {
-        const CustomerInfo = async () => {
+        const fetchCustomerInfo = async () => {
+            if (errorMessage === null) return; //we only want to trigger this when errorMessage becomes something
             const response = await getCustomerInfo(token);
-            console.log("------- response console log--------")
-            console.log(response)
+            
             if (!response.ok) {
-                return "Something went wrong!";
+                return setToken(null);
             }
-            console.log(response)
-            setCustomerInfo({
-                firstName: response.data.customer.firstName,
-                lastName: response.data.customer.lastName,
-                email: response.data.customer.email,
-                password: response.data.customer.password,
-                address: response.data.customer.address,
-            });
 
+            const customerDetails = response.data.customer;
+            console.log(customerDetails)
+            customerDetails.postcode = customerDetails.address.postcode;
+            delete customerDetails.address; //instead of address.postcode, we can just make it .postcode for simplicity on the frontend
+
+            setCustomerInfo(customerDetails);
         };
 
-        if (!customerInfo) {
-            CustomerInfo();
-        }
-    }, [token]);
+        fetchCustomerInfo();
+    }, [token, errorMessage]);
 
-    const updateCustomerInfoNow = (event) => {
+    const updateCustomerInfoNow = event => {
         const { name, value } = event.target;
-
-        setCustomerInfo((prev) => {
-        if (name === "postcode") {
-            return {
-                ...prev,
-                address: {
-                    ...prev.address,
-                    postcode: value,
-                },
-            };
-        } else {
-            return {
-                ...prev,
-                [name]: value,
-            };
-        }
-    });
+        console.log(name, value)
+        setCustomerInfo(prev => ({ ...prev, [name]: value }));
     };
 
     const handleUpdateAccount = async (e) => {
         e.preventDefault();
-        try {
-            const response = await updateCustomerInfo(token, customerInfo);
-            console.log(response)
+        setErrorMessage(null);
 
-        if (response.ok) {
-        // to trigger a refresh
-            alert("Your account was updated!");
+        let fullCustomerInfo = {...customerInfo};
+
+        if (password) {
+            fullCustomerInfo = {...customerInfo, password}
         }
-    } catch (error) {
-        console.error("Update failed:", error);
-        alert("Could not update your account details.");
+
+        const response = await updateCustomerInfo(token, fullCustomerInfo);
+
+        if (!response.ok) {
+            if (response.status === 401) { //JWT token has expired
+                return setToken(null);
+            } 
+            return setErrorMessage(response.error);
         }
+
+        if (response.status === 200) { //backend sends 200 if no changes are made, and 201 if changes were made
+         return setErrorMessage("No changes were made");
+        }
+
+        setPassword("");
+        alert("Your account was updated!");
     };
 
     return (
@@ -80,48 +77,49 @@ export function SettingsPage() {
             <div className="customer-card">
             <h2 className="update-account-title">Update Account</h2>
             <form onSubmit={handleUpdateAccount} className="customer-account-form">
-                <label>First Name:</label>
+                <label htmlFor="firstName">First Name:</label>
                 <input
                     name="firstName"
+                    id="firstName"
                     type="text"
                     value={customerInfo?.firstName || ""}
                     onChange={updateCustomerInfoNow}
                 />
-                <label>Last Name:</label>
+                <label htmlFor="lastName">Last Name:</label>
                 <input
                     name="lastName"
+                    id="lastName"
                     type="text"
                     value={customerInfo?.lastName || ""}
                     onChange={updateCustomerInfoNow}
                 />
-                <label>Email:</label>
+                <label htmlFor="email">Email:</label>
                 <input
                     name="email"
+                    id="email"
                     type="text"
                     value={customerInfo?.email || ""}
                     onChange={updateCustomerInfoNow}
                 />
-                <label>Password:</label>
+                <label htmlFor="password">Password:</label>
                 <input
                     name="password"
+                    id="password"
                     type="password"
-                    value={customerInfo?.password || ""}
-                    onChange={updateCustomerInfoNow}
+                    value={password}
+                    placeholder="Update password"
+                    onChange={e => setPassword(e.target.value)}
+                    autoComplete="new-password"
                 />
-                <label>Postcode:</label>
-                <input
-                    name="address"
-                    type="text"
-                    value={customerInfo?.address.postcode || ""} 
-                    onChange={updateCustomerInfoNow}
-                />
-                {/* <label>Postcode:</label>
+                <label htmlFor="postcode">Postcode:</label>
                 <input
                     name="postcode"
+                    id="postcode"
                     type="text"
-                    value={customerInfo?.address?.postcode || ""} 
+                    value={customerInfo?.postcode || ""} 
                     onChange={updateCustomerInfoNow}
-                /> */}
+                />
+                {errorMessage && <p className="error-message">{errorMessage}</p>}
                 <button type="submit" className="customer-account-submit">Update Account</button>
             </form>
             </div>
