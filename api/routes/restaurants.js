@@ -10,5 +10,6 @@ router.get("/menuitems", tokenChecker, RestaurantController.getRestaurantMenuIte
 router.get("/orderhistory", tokenChecker, RestaurantController.getRestaurantOrderHistory);
 router.get("/info", tokenChecker, RestaurantController.getRestaurantInfo);
 router.get("/", RestaurantController.getRestaurants);
+router.get("/:postcode", RestaurantController.getNearbyRestaurants);
 
 module.exports = router;

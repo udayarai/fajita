@@ -3,19 +3,21 @@ const { generateToken } = require("../lib/token");
 const isValid = require("../utilities/isValid");
 const Order = require("../models/order");
 const menuItem = require("../models/menuItem");
+const { getOrCreatePostcode } = require("../services/postcode");
+const { getRestaurantsInProximity } = require('../services/restaurant');
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
   const email = req.body.email && req.body.email.trim();
   const password = req.body.password;
   const confirmPassword = req.body.confirmPassword;
-  const address = req.body.address && req.body.address.trim();
-  const labels = req.body.labels
+  const postcode = req.body.postcode && req.body.postcode.trim().toUpperCase(); // changing it to postcode will manage frontend, we can then start adding further address lines later to the model for location precision.
+  const labels = req.body.labels;
 
-  if (!companyName || !email || !password || !confirmPassword || !address) {
+  if (!companyName || !email || !password || !confirmPassword || !postcode) {
     return res.status(400).json({
       message:
-        "Body must contain: companyName, email, password, confirmPassword, address",
+        "Body must contain: companyName, email, password, confirmPassword, postcode",
     });
   }
 
@@ -36,12 +38,15 @@ const create = async (req, res) => {
     });
   }
 
+  const postcodeData = await getOrCreatePostcode(postcode);
+
   let restaurant = new Restaurant({
     companyName,
     email,
     password,
-    address,
-    labels
+    address: { postcode: postcodeData.postcode },
+    location: postcodeData.location,
+    labels,
   });
 
   try {
@@ -88,25 +93,53 @@ const logIn = async (req, res) => {
 
   const token = generateToken(restaurant._id);
   return res.status(201).json({ message: "Logged in successfully", token });
-}
+};
 
 //checking if they've tried to send an empty string
-const hasEmptyValues = (updates) => 
+const hasEmptyValues = (updates) =>
   Object.values(updates).some((update) => update.trim() === "");
 
 //checking if they want to update their password
 const isUpdatingPassword = (updates) =>
   Object.keys(updates).includes("password");
 
+const getPostcode = async (postcodeString) => {
+  const postcode = postcodeString.trim().toUpperCase();
+  const postcodeData = await getOrCreatePostcode(postcode);
+
+  if (!postcodeData) {
+    return false //invalid postcode
+  }
+  
+  return {
+    address: { postcode: postcodeData.postcode },
+    location: postcodeData.location
+  }
+};
+
 const getChanges = async (updates, restaurantId) => {
   const changes = {};
   const currentDetails = await Restaurant.findById(restaurantId);
+
   if (updates.labels) {
     updates.labels = updates.labels.split(",");
   }
-  Object.keys(updates).forEach(item => {
-    if (currentDetails[item] && String(updates[item]) !== String(currentDetails[item])) {
-      changes[item] = updates[item];
+
+
+  Object.keys(updates).forEach((item) => {
+    if (item === "postcode") {
+      if (currentDetails.address.postcode !== updates.postcode) {
+        changes.address = {
+          postcode: updates.postcode
+        };
+      }
+    } else {
+      if (
+        currentDetails[item] &&
+        String(updates[item]) !== String(currentDetails[item])
+      ) {
+        changes[item] = updates[item];
+      }
     }
   });
 
@@ -124,8 +157,7 @@ const updateRestaurantInfo = async (req, res) => {
 
   if (hasEmptyValues(updates) || !updates) {
     return res.status(400).json({
-      message:
-        "Values cannot be empty",
+      message: "Values cannot be empty",
     });
   }
 
@@ -138,9 +170,20 @@ const updateRestaurantInfo = async (req, res) => {
 
   const changes = await getChanges(updates, restaurantId);
 
-  if (!changes) {
+  if (!changes) { //user has pressed submit but not changed anything, or changed something but then changed it back
     const token = generateToken(restaurantId);
     return res.status(200).json({ message: "No changes made", token });
+  }
+
+  if (changes.address) { //user is updating postcode
+    const postcodeData = await getPostcode(changes.address.postcode);
+
+    if (!postcodeData) {
+      return res.status(400).json({ message: "Must be a valid postcode" });
+    }
+
+    changes.address = postcodeData.address;
+    changes.location = postcodeData.location;
   }
 
   try {
@@ -151,7 +194,9 @@ const updateRestaurantInfo = async (req, res) => {
   }
 
   const token = generateToken(restaurantId);
-  return res.status(201).json({ message: "Restaurant successfully updated", token });
+  return res
+    .status(201)
+    .json({ message: "Restaurant successfully updated", token });
 };
 
 const getRestaurantInfo = async (req, res) => {
@@ -159,18 +204,24 @@ const getRestaurantInfo = async (req, res) => {
   let restaurant;
 
   try {
-    restaurant = await Restaurant.findById(restaurantId, "companyName email address description rating labels");
+    restaurant = await Restaurant.findById(
+      restaurantId,
+      "companyName email address.postcode location description rating labels image"
+    );
   } catch (err) {
     console.error(err);
-    return res.status(400).json({message: "Something went wrong"});
+    return res.status(400).json({ message: "Something went wrong" });
   }
-  
-  if (!restaurant) { //don't think it's even possible for this to occur but just incase
-    return res.status(404).json({message: "Your restaurant details could not be found"});
+
+  if (!restaurant) {
+    //don't think it's even possible for this to occur but just incase
+    return res
+      .status(404)
+      .json({ message: "Your restaurant details could not be found" });
   }
-  
+
   const token = generateToken(restaurantId);
-  return res.status(200).json({restaurant, token});
+  return res.status(200).json({ restaurant, token });
 };
 
 const getRestaurantOrderHistory = async (req, res) => {
@@ -178,8 +229,7 @@ const getRestaurantOrderHistory = async (req, res) => {
   let orders;
 
   try {
-    orders = await Order.find({restaurantId});
-    
+    orders = await Order.find({ restaurantId }).sort("-createdAt");
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
@@ -228,6 +278,23 @@ const getRestaurants = async (req, res) => {
   return res.status(200).json({ restaurants });
 };
 
+const getNearbyRestaurants = async (req, res) => {
+
+  const rawPostcode = req.params.postcode;
+
+  if(!rawPostcode) return res.status(400).json({message: 'Postcode required'})
+  
+  const postcode = rawPostcode.trim().toUpperCase();
+  
+  const postcodeData = await getOrCreatePostcode(postcode); 
+
+  if(!postcodeData) return res.status(200).json({"restaurants":[]});
+
+  const restaurants = await getRestaurantsInProximity({origin: postcodeData.location});
+
+  return res.status(200).json({restaurants});
+}
+
 const RestaurantsController = {
   create,
   logIn,
@@ -236,6 +303,7 @@ const RestaurantsController = {
   getRestaurantMenuItems,
   getRestaurantInfo,
   getRestaurants,
+  getNearbyRestaurants,
 };
 
 module.exports = RestaurantsController;

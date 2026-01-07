@@ -7,6 +7,7 @@ const menuItemRouter = require("./routes/menuItem");
 const restaurantRouter = require("./routes/restaurants");
 const orderRouter = require("./routes/orders");
 const authenticationRouter = require("./routes/authentication");
+const cloudinaryRouter = require("./routes/cloudinary");
 const tokenChecker = require("./middleware/tokenChecker");
 const paymentRouter = require("./routes/payment");
 const webhookRouter = require("./routes/webhook");
@@ -31,6 +32,8 @@ app.use("/restaurants", restaurantRouter);
 app.use("/orders", tokenChecker, orderRouter);
 app.use("/tokens", authenticationRouter);
 app.use("/payment", paymentRouter);
+app.use("/upload", cloudinaryRouter);
+
 
 // 404 Handler
 app.use((_req, res) => {

@@ -1,4 +1,3 @@
-
 .homeContainer {
   display: flex;
   align-items: flex-start;
@@ -6,48 +5,71 @@
   /* ⬆️ THIS controls space between categories & restaurants */
   gap: 6%;
 
-  padding: 32px 32px 32px 16px;
+  padding: 50px 32px 32px 16px;
   max-width: 100%;
+  position: relative;
+}
+
+.searchBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.inputSearch {
+  width: 20%;
+  height: 40px;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  background: rgb(246, 243, 243);
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 20px;
+  padding: 1rem;
 }
 
 .labelListCard {
   display: block;
   position: sticky;
   top: 32px;
-  /* background: linear-gradient(to bottom right, #f25c54, #fcddbc); */
+  /* background: linear-gradient(to bottom right, var(--colour-red), #fcddbc); */
   border-radius: 16px;
   padding: 0 16px;
   /* min-width: 250px; */
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-
 .labelButton {
   width: 100%;
   border: none;
-  border-bottom: 1px solid #F25C54;
+  border-bottom: 1px solid var(--colour-red);
   background-color: transparent;
   padding: 8px 0;
   cursor: pointer;
-  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   font-size: 16px;
   color: #000;
-  transition: transform 0.15s ease, background 0.2s ease,
-  box-shadow 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
-    background: #F25C54;
+    background: var(--colour-red);
     color: #ffffff;
     transform: translateY(-1px);
     box-shadow: 0 6px 14px rgba(242, 92, 84, 0.4);
   }
 }
 
-
 .labelTitle {
- font-family: "Titan One", sans-serif;  font-size: 20px;
+  font-family: "Titan One", sans-serif;
+  font-size: 20px;
   font-weight: 700;
-  color: #463f3a;
+  color: var(--colour-brown);
   margin-bottom: 4px;
 }
 
@@ -62,7 +84,8 @@
 }
 
 .restaurantTitle {
- font-family: "Titan One", sans-serif; color: #463F3A;
+  font-family: "Titan One", sans-serif;
+  color: var(--colour-brown);
   font-size: 32px;
   margin-bottom: 8px;
 }
@@ -74,7 +97,6 @@
   gap: 20px;
 }
 
-
 .restaurantCard {
   justify-content: flex-start;
   display: flex;
@@ -82,13 +104,17 @@
   flex-direction: column;
   border: 1px solid #dddfe2;
   border-radius: 15px;
-  box-shadow: 0 2px 4px #0000001a, 0 8px 16px #0000001a;
+  box-shadow: 7px 9px 18px 1px rgba(70, 63, 58, 0.22);
   background-color: white;
+
+  .companyImage {
+    width: 100%;
+  }
 }
 
 .restaurantCard:hover {
   transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
 }
 
 .companyName {
@@ -99,14 +125,14 @@
 }
 
 .companyDescription {
-  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   font-size: 16px;
   line-height: 1.4;
   color: #6b625c;
   margin-bottom: 10px;
 }
 
-.companyAddress {
+.companyPostcode {
   font-size: 12px;
   color: #bc4749;
   font-weight: 500;
@@ -114,16 +140,15 @@
 
 a {
  text-decoration: none;
- color: #463f3a;
+ color: var(--colour-brown);
 }
 
 .labelColumn {
   display: flex;
   flex-direction: column;
- width: 250px;
- padding-left: 20px;
+  width: 250px;
+  padding-left: 20px;
 }
-
 
 .restaurantColumn {
   display: flex;
