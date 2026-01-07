@@ -41,6 +41,7 @@ async function getCustomerOrder(req, res) { //find all customer orders
         total: order.total,
         restaurantId: order.restaurantId,
         customerId: order.customerId,
+        serviceRating: order.serviceRating,
         createdAt: order.createdAt.toISOString().split("T")[0],
       }))
     )} catch (err) {
@@ -87,6 +88,7 @@ async function getOneOrder(req, res) { //find one order by orderID
       total: orderInfo.total,
       restaurantId: orderInfo.restaurantId,
       customerId: orderInfo.customerId,
+      serviceRating: orderInfo.serviceRating,
       createdAt: orderInfo.createdAt.toISOString().split("T")[0]
     })
     } catch (err) {

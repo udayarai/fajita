@@ -3,12 +3,15 @@ import { getAllMenuItems } from "../../services/menuItem";
 import { useNavigate, useParams } from "react-router-dom"; //useParams needed to extract query parameter for restaurantId
 import { createOrder } from "../../services/order";
 import { getUserIdFromToken } from "../../services/authentication";
+import { getRestaurantOrderHistory } from "../../services/restaurants";
 import MenuItem from "../../components/MenuItem";
 import "./Menu.css";
 
 function Menu() {
     const navigate = useNavigate();
     const [items, setItems] = useState([]);
+    const [averageRating, setAverageRating] = useState(0);
+    const [ratedOrders, setRatedOrders] = useState([])
     const [order, setOrder] = useState(() => {
         const token = localStorage.getItem("token");
         const userId = getUserIdFromToken(token);
@@ -74,8 +77,29 @@ function Menu() {
         }
     }
 
+    // will hopefully calculate the average rating for a restaurant
+    const fetchOrders = async () => {
+        const token = localStorage.getItem("token");
+        const { ok, data } = await getRestaurantOrderHistory(token);
+
+        if (!ok) return;
+
+        setRatedOrders(data);
+
+        const orders = data.filter(order => order.serviceRating != null)
+        const ratings = orders.map(order => order.serviceRating);
+        const average = ratings.reduce((sum, r) => sum + r, 0) / (ratings.length || 1);
+        
+        setAverageRating(average)
+    };
+
+    useEffect(() => {
+        fetchOrders();
+    }, []);
+
     return (
         <div className="menu-page">
+            <p>Restaurant Rating: {Math.round(averageRating)} STARS {ratedOrders.filter(o => o.serviceRating).length} ratings </p>
             {/* <button onClick={handlePlaceOrder}>Place order</button> */}
             <button
                 className="review-order-btn"
