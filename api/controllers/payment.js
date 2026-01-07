@@ -1,4 +1,5 @@
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
+const Order = require("../models/order");
 const MenuItem = require("../models/menuItem");
 
 const createCheckoutSession = async (req, res) => {
@@ -13,6 +14,24 @@ const createCheckoutSession = async (req, res) => {
         if (!restaurantId) {
             return res.status(400).json({ message: "Restaurant ID missing" });
         }
+
+        let order;
+        
+        try {
+             order = await Order.create({
+                customerId: session.metadata.userId,
+                restaurantId: session.metadata.restaurantId,
+                total: session.amount_total / 100,     //pence to pounds
+                itemsOrdered: JSON.parse(session.metadata.items),
+                createdAt: new Date(),
+                paymentStatus: 'pending',
+            });
+            console.log("Webhook triggered and order successfully created.")
+        } catch (err) {
+            console.error("Error creating order:", err);
+            return res.status(500).send("Internal Server Error");
+        }
+    
 
         //stripe's API requires line_items to be snake case
         //line_items is an array of objs where each obj follows stripe API schema
@@ -43,12 +62,13 @@ const createCheckoutSession = async (req, res) => {
             payment_method_types: ["card"],
             mode: "payment",
             line_items,
-            success_url: "http://localhost:5173/success?session_id={CHECKOUT_SESSION_ID}",
-            cancel_url: "http://localhost:5173/menuItem/order-summary",
+            success_url: `http://localhost:5173/success?session_id={CHECKOUT_SESSION_ID}&order_id=${order._id}`,
+            cancel_url: `http://localhost:5173/menuItem/order-summary?order_id=${order._id}`,
             metadata: {                    //stripe doesnt do anything with this, it stores and sends back to us when payment is successful, helps understand who paid for what
                 userId: req.user_id,
                 restaurantId,
-                items: JSON.stringify(items)
+                items: JSON.stringify(items),
+                orderId: order._id.toString(),
             },
         });
 
