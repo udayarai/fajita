@@ -1,5 +1,6 @@
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const Order = require("../models/order");
+const { sendEmailConfirmation } = require("../services/email");
 
 const stripeWebhook = async (req, res) => {
     let event;
@@ -21,7 +22,7 @@ const stripeWebhook = async (req, res) => {
         const session = event.data.object;
 
         try {
-            await Order.create({
+            const order = await Order.create({
                 customerId: session.metadata.userId,
                 restaurantId: session.metadata.restaurantId,
                 total: session.amount_total / 100,     //pence to pounds
@@ -29,6 +30,11 @@ const stripeWebhook = async (req, res) => {
                 createdAt: new Date()
             });
             console.log("Webhook triggered and order successfully created.")
+            
+            console.log("order id is", order._id);
+
+            sendEmailConfirmation(order._id);
+
         } catch (err) {
             console.error("Error creating order:", err);
             return res.status(500).send("Internal Server Error");
