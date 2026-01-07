@@ -32,6 +32,7 @@ export function LoginPage() {
       const token = body.token;
       localStorage.setItem("token", token);
       // need page route for after login
+      window.dispatchEvent(new Event("login"));
       navigate(from, { replace: true });
     }
   }
