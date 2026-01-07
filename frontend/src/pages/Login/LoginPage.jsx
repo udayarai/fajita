@@ -42,7 +42,7 @@ export function LoginPage() {
 
   return (
     <>
-      <h1 className="title">FAJITA</h1>
+    <div className="logInPageContainer">
       <div className="loginContainer">
         <h3 className="loginTitle">Log in</h3>
         <form onSubmit={handleSubmit}>
@@ -98,6 +98,7 @@ export function LoginPage() {
         </div>
         {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
       </div>
+            </div>
     </>
   );
 }
