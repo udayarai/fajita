@@ -62,23 +62,6 @@ function list(req, res) {
     });
 }
 
-// function getCustomerInfo(req, res) {
-//   const customerId = req.userId;
-//     let customer
-//     customer = Customer.findById(customerId)
-//     .then((customer) => {
-//       if (!customer) {
-//         return res.status(404).json({ message: "Customer not found" });
-//       }
-//       const { firstName, lastName, email, password } = customer;
-//       res.status(200).json({ firstName, lastName, email, password });
-//     })
-//     .catch((err) => {
-//       console.error(err);
-//       res.status(500).json({ message: "Error retreiving customer" });
-//     });
-//   }
-
 const getCustomerInfo = async (req, res) => {
   const customerId = req.user_id;
   let customer;

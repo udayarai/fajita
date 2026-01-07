@@ -6,7 +6,7 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import { fas } from "@fortawesome/free-solid-svg-icons";
 import { far } from "@fortawesome/free-regular-svg-icons";
 import { fab } from "@fortawesome/free-brands-svg-icons";
-import "../pages/Home/navBar.css";
+import "./NavBar.css";
 library.add(fas, far, fab);
 
 const NavBar = () => {
@@ -31,7 +31,7 @@ const NavBar = () => {
 
         <div className="linksContainer">
           {/* redirect to log in */}
-          <div className="links">
+          <div className="links" title="Log In">
             <NavLink
               to="/login"
               className={({ isActive, isPending }) =>
@@ -47,7 +47,7 @@ const NavBar = () => {
           </div>
 
           {/* redirect to order summary or log in page without token */}
-          <div className="links">
+          <div className="links" title="Order Summary">
             <NavLink
               to="/menuItem/order-summary"
               className={({ isActive, isPending }) =>
@@ -66,7 +66,7 @@ const NavBar = () => {
           </div>
 
           {/* redirect to account settings or log in page without token */}
-          <div className="links">
+          <div className="links" title="Account Settings">
             <NavLink
               to="/account"
               className={({ isActive, isPending }) =>
@@ -85,7 +85,7 @@ const NavBar = () => {
           </div>
 
           {/* redirect to sign up */}
-          <div className="links">
+          <div className="links" title="Sign Up">
             <NavLink
               to="/signup"
               className={({ isActive, isPending }) =>
@@ -104,7 +104,7 @@ const NavBar = () => {
           </div>
 
           {/* redirects to business */}
-          <div className="links">
+          <div className="links" title="Business">
             <NavLink
               to="/business/signup"
               className={({ isActive, isPending }) =>
@@ -123,7 +123,7 @@ const NavBar = () => {
           </div>
 
           {/* logs out user */}
-          <div className="links">
+          <div className="links" title="Log Out">
             <NavLink
               to="/"
               onClick={() => localStorage.removeItem("token")}

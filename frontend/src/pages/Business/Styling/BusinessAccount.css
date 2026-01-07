@@ -1,14 +1,71 @@
-.update-form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.update-submit-button {
-  margin-top: 1rem;
-}
-
 .error-message {
   color: red;
   margin-bottom: 0;
 }
+
+.business-account-page {
+  padding: 2rem;
+  background-color: #f9f3ed;
+  min-height: 100vh;
+}
+
+.business-account-card {
+  background-color: white;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid #ccc;
+}
+
+.business-account-title {
+  text-align: center;
+}
+
+.business-update-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.business-update-form label {
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+.business-update-form input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+  background-color: #ffffff; 
+}
+
+.business-update-form input:focus {
+  border-color: #BC4749;
+}
+
+.update-submit-button {
+  margin-top: 1rem;
+  padding: 12px 30px; 
+  background-color: var(--colour-brown);
+  color: var(--colour-white);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+  max-width: 200px; 
+}
+
+.update-submit-button:hover {
+  background-color: var(--colour-red);
+}
+

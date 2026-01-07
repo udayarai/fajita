@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCustomerInfo, updateCustomerInfo } from "../../services/authentication.js";
+import "./SettingsPage.css";
 
 export function SettingsPage() {
     const token = localStorage.getItem("token");
-    const [customer, setCustomer] = useState("");
+    const [customerInfo, setCustomerInfo] = useState(null);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -16,68 +17,56 @@ export function SettingsPage() {
     useEffect(() => {
         const CustomerInfo = async () => {
             const response = await getCustomerInfo(token);
+            console.log("------- response console log--------")
+            console.log(response)
             if (!response.ok) {
                 return "Something went wrong!";
             }
-            const customer = {
+            console.log(response)
+            setCustomerInfo({
                 firstName: response.data.customer.firstName,
                 lastName: response.data.customer.lastName,
                 email: response.data.customer.email,
                 password: response.data.customer.password,
-                postcode: response.data.customer.postcode,
-            };
+                address: response.data.customer.address,
+            });
 
-            setCustomer(customer);
         };
 
-        if (!customer) {
+        if (!customerInfo) {
             CustomerInfo();
         }
+    }, [token]);
+
+    const updateCustomerInfoNow = (event) => {
+        const { name, value } = event.target;
+
+        setCustomerInfo((prev) => {
+        if (name === "postcode") {
+            return {
+                ...prev,
+                address: {
+                    ...prev.address,
+                    postcode: value,
+                },
+            };
+        } else {
+            return {
+                ...prev,
+                [name]: value,
+            };
+        }
     });
-
-    const updateFirstNameChange = (event) => {
-        setCustomer({
-            ...customer,
-            firstName: event.target.value,
-        });
-    };
-
-    const updateLastNameChange = (event) => {
-        setCustomer({
-            ...customer,
-            lastName: event.target.value,
-        });
-    };
-
-    const updateEmailChange = (event) => {
-        setCustomer({
-            ...customer,
-            email: event.target.value,
-        });
-    };
-
-    const updatePasswordChange = (event) => {
-        setCustomer({
-            ...customer,
-            password: event.target.value,
-        });
-    };
-
-    const updatePostcodeChange = (event) => {
-        setCustomer({
-            ...customer,
-            postcode: event.target.value,
-        });
     };
 
     const handleUpdateAccount = async (e) => {
         e.preventDefault();
         try {
-            const response = await updateCustomerInfo(token, customer);
+            const response = await updateCustomerInfo(token, customerInfo);
+            console.log(response)
 
         if (response.ok) {
         // to trigger a refresh
-            setCustomer(customer);
             alert("Your account was updated!");
         }
     } catch (error) {
@@ -87,69 +76,55 @@ export function SettingsPage() {
     };
 
     return (
-        <div>
-
-            <h1>Update your Account</h1>
-
-            <h2>Name</h2>
-            <form>
-                <label>Current First Name:</label>
+        <div className="customer-page">
+            <div className="customer-card">
+            <h2 className="update-account-title">Update Account</h2>
+            <form onSubmit={handleUpdateAccount} className="customer-account-form">
+                <label>First Name:</label>
                 <input
-                    id="firstName"
+                    name="firstName"
                     type="text"
-                    value={customer.firstName}
-                    onChange={updateFirstNameChange}
+                    value={customerInfo?.firstName || ""}
+                    onChange={updateCustomerInfoNow}
                 />
-                <button onClick={handleUpdateAccount}>Update First Name</button>
-            </form>
-
-            <form>
-                <label>Current Last Name</label>
-                <input 
-                    id="lastName" 
-                    type="text" 
-                    value={customer.lastName} 
-                    onChange={updateLastNameChange}
-                />
-                <button onClick={handleUpdateAccount}>Update Last Name</button>
-            </form>
-
-            <h2>Email</h2>
-            <form>
-                <label>Current Email:</label>
+                <label>Last Name:</label>
                 <input
-                    id="email"
+                    name="lastName"
                     type="text"
-                    value={customer.email}
-                    onChange={updateEmailChange}
+                    value={customerInfo?.lastName || ""}
+                    onChange={updateCustomerInfoNow}
                 />
-                <button onClick={handleUpdateAccount}>Update Email</button>
-            </form>
-
-            <h2>Password</h2>
-            <form>
-                <label>Current Password:</label>
+                <label>Email:</label>
                 <input
-                    id="password"
+                    name="email"
+                    type="text"
+                    value={customerInfo?.email || ""}
+                    onChange={updateCustomerInfoNow}
+                />
+                <label>Password:</label>
+                <input
+                    name="password"
                     type="password"
-                    value={customer.password}
-                    onChange={updatePasswordChange}
+                    value={customerInfo?.password || ""}
+                    onChange={updateCustomerInfoNow}
                 />
-                <button onClick={handleUpdateAccount}>Update Password</button>
-            </form>
-
-            <h2>Postcode</h2>
-            <form>
-                <label>Current Postcode:</label>
+                <label>Postcode:</label>
                 <input
-                id="postcode"
-                type="text"
-                value={customer.postcode}
-                onChange={updatePostcodeChange}
-            />
-                <button onClick={handleUpdateAccount}>Update Postcode</button>
+                    name="address"
+                    type="text"
+                    value={customerInfo?.address.postcode || ""} 
+                    onChange={updateCustomerInfoNow}
+                />
+                {/* <label>Postcode:</label>
+                <input
+                    name="postcode"
+                    type="text"
+                    value={customerInfo?.address?.postcode || ""} 
+                    onChange={updateCustomerInfoNow}
+                /> */}
+                <button type="submit" className="customer-account-submit">Update Account</button>
             </form>
-
+            </div>
         </div>
     );
 } 

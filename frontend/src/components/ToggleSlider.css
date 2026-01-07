@@ -30,13 +30,13 @@
   width: 13px; 
   left: 2px; 
   bottom: 2px; 
-  background-color: white; 
+  background-color: var(--colour-white); 
   transition: .4s; 
   border-radius: 50%;
 }
 
 input:checked + .slider {
-  background-color: #BC4749;
+  background-color: var(--colour-red);
 }
 
 input:checked + .slider:before {

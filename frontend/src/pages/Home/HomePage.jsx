@@ -1,16 +1,19 @@
 import { getRestaurants } from "../../services/restaurants";
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import RestaurantCard from "../../components/RestaurantCard";
+import { getNearbyRestaurants } from "../../services/restaurants";
 import "./HomePage.css";
 
 export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
   const [label, setSelectLabel] = useState(null);
   const [search, setSearch] = useState(``);
+  const { postcode } = useParams();
 
   const loadRestaurants = async () => {
     try {
-      const response = await getRestaurants();
+      const response = await getNearbyRestaurants(postcode);
       setRestaurants(response?.data?.restaurants || []);
     } catch (err) {
       console.error(err);
@@ -35,7 +38,6 @@ export function HomePage() {
     restaurant.companyName.toLowerCase().includes(search.toLowerCase())
   );
 
-  // console.log(restaurants);
   return (
     <div className="homeContainer">
       <section className="searchBar">
@@ -44,11 +46,11 @@ export function HomePage() {
           className="inputSearch"
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search Restaurants... "
-        /> 
+        />
       </section>
 
       <div className="labelColumn">
-        <h3 className="labelTitle">Catergories</h3>
+        <h3 className="labelTitle">Categories</h3>
         <div className="labelListCard">
           <ul className="uL">
             {limitedLabels.map((label) => (
@@ -78,9 +80,13 @@ export function HomePage() {
       <div className="restaurantColumn">
         <h1 className="restaurantTitle">Restaurants</h1>
         <div className="restaurantCardContainer">
-          {searchedResturants.map((restaurant) => (
-            <RestaurantCard key={restaurant._id} restaurant={restaurant} />
-          ))}
+          {restaurants.length === 0 ? (
+            <p>No restaurants found</p>
+          ) : (
+            searchedResturants.map((restaurant) => (
+              <RestaurantCard key={restaurant._id} restaurant={restaurant} />
+            ))
+          )}
         </div>
       </div>
     </div>

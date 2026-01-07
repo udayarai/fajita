@@ -26,6 +26,14 @@ export const BusinessSignupPage = () => {
   });
   const navigate = useNavigate();
 
+  useEffect(() => { //if they go to the signup page but are already signed in, get redirected to dashboard
+    const token = localStorage.getItem("businessToken");
+
+    if (token) {
+      return navigate("/business");
+    }
+  }, [navigate]);
+
   useEffect(() => {
     const hasMinLength = password.length >= 8;
     const hasUpperCase = /[A-Z]/.test(password);
@@ -50,7 +58,7 @@ export const BusinessSignupPage = () => {
       email.trim() === "" ||
       password.trim() === "" ||
       confirmPassword === "" ||
-      address.trim() === ""
+      postcode.trim() === ""
     ) {
       setErrorMessage("All fields must be filled");
       return false;

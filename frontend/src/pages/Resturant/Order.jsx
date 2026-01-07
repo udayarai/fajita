@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { createOrder } from "../../services/order";
 import { getUserIdFromToken } from "../../services/authentication";
 import "./Order.css";
+import { createCheckoutSession } from "../../services/payment";
 
 //display order information
 //total the sum of the order - possibly done in the menuitem ccomponent?
@@ -28,11 +29,11 @@ function Order() {
     const orderKey = `order_${userId}`;
     const restaurantKey = `restaurant_${userId}`;
 
-    if (state?.order && state?.restaurantId) {
+    if (state?.order && state?.restaurantId) { //if previous page has specified order or restuarant id use it
       setOrder(state.order);
       setRestaurantId(state.restaurantId);
     } else {
-      const savedOrder = localStorage.getItem(orderKey);
+      const savedOrder = localStorage.getItem(orderKey);  //else use it from local storage
       const savedRestaurant = localStorage.getItem(restaurantKey);
 
       if (savedOrder && savedRestaurant) {
@@ -52,25 +53,21 @@ function Order() {
   //place order function
   const handlePlaceOrder = async () => {
     const token = localStorage.getItem("token");
-    const userId = getUserIdFromToken(token)
-    // if (!token) {
-    //     navigate("/login");
-    //     return;
-    // }
 
-    //send data from front end to backend using frontend order service
+    if (!token) {
+        navigate("/login");
+        return;
+    }
+
+    //send data from front end to backend using frontend order service and open payment url
     try {
-      const response = await createOrder(order, total, restaurantId, new Date(), token);
-      console.log("order created", response.orderId);
-      setOrder([]); //clear cart order
-      localStorage.removeItem(`order_${userId}`);
-      localStorage.removeItem(`restaurant_${userId}`);
-      //can navigate to other pages like checkout 
-      alert("You have successfully placed an order");
-      return navigate("/");
+      const { url } = await createCheckoutSession(order, restaurantId, token);
+      window.location.href = url; //open stripe checkout page
+
     } catch (err) {
       console.error(err);
       alert("Failed to place order")
+      throw new Error("Failed to create checkout session")
     }
   }
 
@@ -88,11 +85,12 @@ function Order() {
 
       <h2>Total: £{total.toFixed(2)}</h2>
 
-      <button onClick={() => navigate(-1)}>Edit Order</button>
-      <button onClick={handlePlaceOrder}>Place Order</button>
+      <button onClick={() => navigate(`/menuItem/${restaurantId}`)}>Edit Order</button>
+      <button onClick={handlePlaceOrder} disabled={order.length === 0}>Place Order</button>
       </div>
     </div>
   );
 }
 
 export default Order;
+
