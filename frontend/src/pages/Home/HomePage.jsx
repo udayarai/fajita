@@ -9,7 +9,7 @@ export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
   const [label, setSelectLabel] = useState(null);
   const [search, setSearch] = useState(``);
-  const [favourites, setFavourites] = useState(null);
+  const [favourites, setFavourites] = useState([]);
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const { postcode } = useParams();
 
