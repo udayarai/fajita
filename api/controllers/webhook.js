@@ -19,15 +19,17 @@ const stripeWebhook = async (req, res) => {
   //create order if session is completed
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
-
-    await Order.findOneAndUpdate(
-      { _id: session.metadata.orderId, paymentStatus: "pending" },
-      {
-        paymentStatus: "complete",
-      }
-    );
+    try {
+      await Order.findOneAndUpdate(
+        { _id: session.metadata.orderId, paymentStatus: "pending" },
+        { paymentStatus: "complete" }
+      );
+      console.log("Webhook triggered and order successfully created.");
+    } catch (err) {
+      console.error("Error creating order:", err);
+      return res.status(500).send("Internal Server Error");
+    }
   }
-
   res.status(200).send("Received"); //send response to stripe
 };
 
