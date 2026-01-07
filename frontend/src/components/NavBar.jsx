@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { library } from "@fortawesome/fontawesome-svg-core";
+import { useEffect, useState } from "react";
 
 /* import all the icons in Free Solid, Free Regular, and Brands styles */
 import { fas } from "@fortawesome/free-solid-svg-icons";
@@ -10,6 +11,22 @@ import "./NavBar.css";
 library.add(fas, far, fab);
 
 const NavBar = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(Boolean(localStorage.getItem("token")));
+
+  useEffect(() => {
+    const updateLoginState = () => {
+      setIsLoggedIn(Boolean(localStorage.getItem("token")));
+    };
+
+    window.addEventListener("login", updateLoginState);
+    window.addEventListener("logout", updateLoginState);
+
+    return () => {
+      window.removeEventListener("login", updateLoginState);
+      window.removeEventListener("logout", updateLoginState);
+    };
+  }, []);
+
   return (
     <header>
       <div className="navBar">
@@ -30,8 +47,9 @@ const NavBar = () => {
         </NavLink>
 
         <div className="linksContainer">
-          {/* redirect to log in */}
-          <div className="links" title="Log In">
+          {/* redirect to log in - hidden when logged in */}
+          {!isLoggedIn && (
+            <div className="links" title="Log In">
             <NavLink
               to="/login"
               className={({ isActive, isPending }) =>
@@ -45,9 +63,11 @@ const NavBar = () => {
               <FontAwesomeIcon className="logInIcon" icon="fa-solid fa-user" />
             </NavLink>
           </div>
+          )}
 
-          {/* redirect to order summary or log in page without token */}
-          <div className="links" title="Order Summary">
+          {/* redirect to order summary - hidden when logged out */}
+          {isLoggedIn && (
+            <div className="links" title="Order Summary">
             <NavLink
               to="/menuItem/order-summary"
               className={({ isActive, isPending }) =>
@@ -64,9 +84,12 @@ const NavBar = () => {
               ></FontAwesomeIcon>
             </NavLink>
           </div>
+          )}
+          
 
-          {/* redirect to account settings or log in page without token */}
-          <div className="links" title="Account Settings">
+          {/* redirect to account settings page - hidden when logged out */}
+          {isLoggedIn && (
+            <div className="links" title="Account Settings">
             <NavLink
               to="/account"
               className={({ isActive, isPending }) =>
@@ -83,28 +106,32 @@ const NavBar = () => {
               />
             </NavLink>
           </div>
+          )}
+          
 
-          {/* redirect to sign up */}
-          <div className="links" title="Sign Up">
-            <NavLink
-              to="/signup"
-              className={({ isActive, isPending }) =>
-                isPending
-                  ? "pending nav-item nav-link"
-                  : isActive
-                    ? "active nav-item nav-link"
-                    : "nav-item nav-link"
-              }
-            >
-              <FontAwesomeIcon
-                className="signUpIcon"
-                icon="fa-solid fa-user-plus"
-              />
-            </NavLink>
-          </div>
+          {/* redirect to sign up - hidden when logged in*/}
+          {!isLoggedIn && (
+            <div className="links" title="Sign Up">
+              <NavLink
+                to="/signup"
+                className={({ isActive, isPending }) =>
+                  isPending
+                    ? "pending nav-item nav-link"
+                    : isActive
+                      ? "active nav-item nav-link"
+                      : "nav-item nav-link"
+                }
+              >
+                <FontAwesomeIcon
+                  className="signUpIcon"
+                  icon="fa-solid fa-user-plus"
+                />
+              </NavLink>
+            </div>
+          )}
 
-          {/* redirects to business */}
-          <div className="links" title="Business">
+          {/* redirects to business - always available */}
+          <div className="links">
             <NavLink
               to="/business/signup"
               className={({ isActive, isPending }) =>
@@ -122,11 +149,16 @@ const NavBar = () => {
             </NavLink>
           </div>
 
-          {/* logs out user */}
-          <div className="links" title="Log Out">
+          {/* logs out user - hidden when logged out */}
+          {isLoggedIn && (
+            <div className="links" title="Log Out">
             <NavLink
               to="/"
-              onClick={() => localStorage.removeItem("token")}
+               onClick={() => {
+                  localStorage.removeItem("token");
+                  setIsLoggedIn(false);
+                  window.dispatchEvent(new Event("logout")); 
+                }}
               className="nav-item nav-link"
             >
               <FontAwesomeIcon
@@ -135,6 +167,7 @@ const NavBar = () => {
               />
             </NavLink>
           </div>
+          )}
         </div>
       </div>
     </header>
