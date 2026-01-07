@@ -16,8 +16,7 @@ async function sendEmailConfirmation(orderId) {
             throw new Error("Customer not found");
         }
 
-        //const customerEmail = customer.email;
-        customerEmail = "udayarai@hotmail.co.uk"
+        const customerEmail = customer.email; //note customer email must be actual email to receive
         console.log(customerEmail);
 
         //SMTP Transport
