@@ -7,6 +7,14 @@ const { connectToDatabase } = require("../db/db"); //calling existing database c
 require("dotenv").config();
 const bcrypt = require("bcrypt");
 
+const SALT_WORK_FACTOR = 10;
+
+//helper function to hash passwords
+const hashPassword = async (password) => {
+  const salt = await bcrypt.genSalt(SALT_WORK_FACTOR);
+  return await bcrypt.hash(password, salt);
+};
+
 const seed = async () => {
   try {
     await connectToDatabase(); //connects to mongodb
@@ -35,7 +43,7 @@ const seed = async () => {
         _id: restaurant1Id,
         companyName: "McDonalds",
         email: "mcdonalds@email.com",
-        password: "example123",
+        password: await hashPassword("example123"),
         address: { postcode: "TW153AE" },
         location: { type: "Point", coordinates: [-0.47652, 51.4419] },
         description: "Best fast food restaurant in town",
@@ -46,7 +54,7 @@ const seed = async () => {
         _id: restaurant2Id,
         companyName: "Burger King",
         email: "burgerking@email.com",
-        password: "example123",
+        password: await hashPassword("example123"),
         address: { postcode: "TW152AE" },
         location: { type: "Point", coordinates: [-0.45557, 51.42999] },
         description: "Experience fast food like a king",
@@ -159,7 +167,7 @@ const seed = async () => {
         lastName: "Wonderland",
         email: "alicewonderland@email.com",
         phone: "123456",
-        password: "example123",
+        password: await hashPassword("example123"),
         address: { postcode: "W3 7RG" },
         location: { type: "Point", coordinates: [-0.2676, 51.5107] },
         bankDetails: [
