@@ -72,69 +72,65 @@ export function BusinessAccountPage() {
   };
 
   return (
-    <div>
-      <h2>Update Account</h2>
-      <form autoComplete="off" className="update-form" onSubmit={handleUpdateAccount}>
-        <label htmlFor="companyName">Company Name: </label>
-        <input
-          id="companyName"
-          type="text"
-          value={restaurantInfo.companyName || ""}
-          onChange={e => updateInfo(e, "companyName")}
-        />
-        <h2>Email</h2>
-        <label htmlFor="email">Email: </label>
-        <input
-          id="email"
-          type="email"
-          value={restaurantInfo.email || ""}
-          onChange={e => updateInfo(e, "email")}
-        />
-        <h2>Password</h2>
-        <label htmlFor="password">Password: </label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          placeholder="Update password"
-          onChange={e => setPassword(e.target.value)}
-          autoComplete="new-password"
-        />
-        <h2>Postcode</h2>
-        <label htmlFor="postcode">Postcode: </label>
-        <input
-          id="postcode"
-          type="text"
-          value={restaurantInfo.postcode || ""}
-          onChange={e => updateInfo(e, "postcode")}
-        />
-        <h2>Description</h2>
-        <label htmlFor="description">Description: </label>
-        <input
-          id="description"
-          type="text"
-          value={restaurantInfo.description || ""}
-          onChange={e => updateInfo(e, "description")}
-        />
-        <h2>Labels</h2>
-        <label htmlFor="labels">Labels: </label>
-        <input
-          id="labels"
-          type="text"
-          value={restaurantInfo.labels || ""}
-          onChange={e => updateInfo(e, "labels")}
-        />
-        <h2>Image</h2>
-        <label htmlFor="image">Image: </label>
-        <input
-          id="image"
-          type="text"
-          value={restaurantInfo.image || ""}
-          onChange={e => updateInfo(e, "image")}
-        />
-        {errorMessage && <p className="error-message">{errorMessage}</p>}
-        <input type="submit" value="Update Account" className="update-submit-button"/>
-      </form>
+    <div className="business-account-page">
+      <div className="business-account-card">
+        <h2 className="business-account-title">Update Account</h2>
+        <form autoComplete="off" className="business-update-form" onSubmit={handleUpdateAccount}>
+          <label htmlFor="companyName">Company Name: </label>
+          <input
+            id="companyName"
+            type="text"
+            value={restaurantInfo.companyName || ""}
+            onChange={e => updateInfo(e, "companyName")}
+          />
+          <label htmlFor="email">Email: </label>
+          <input
+            id="email"
+            type="email"
+            value={restaurantInfo.email || ""}
+            onChange={e => updateInfo(e, "email")}
+          />
+          <label htmlFor="password">Password: </label>
+          <input
+            id="password"
+            type="password"
+            value={password}
+            placeholder="Update password"
+            onChange={e => setPassword(e.target.value)}
+            autoComplete="new-password"
+          />
+          <label htmlFor="postcode">Postcode: </label>
+          <input
+            id="postcode"
+            type="text"
+            value={restaurantInfo.postcode || ""}
+            onChange={e => updateInfo(e, "postcode")}
+          />
+          <label htmlFor="description">Description: </label>
+          <input
+            id="description"
+            type="text"
+            value={restaurantInfo.description || ""}
+            onChange={e => updateInfo(e, "description")}
+          />
+          <label htmlFor="labels">Labels: </label>
+          <input
+            id="labels"
+            type="text"
+            value={restaurantInfo.labels || ""}
+            onChange={e => updateInfo(e, "labels")}
+          />
+          <label htmlFor="image">Image: </label>
+          <input
+            id="image"
+            type="text"
+            value={restaurantInfo.image || ""}
+            onChange={e => updateInfo(e, "image")}
+          />
+          {errorMessage && <p className="error-message">{errorMessage}</p>}
+          <button type="submit" className="update-submit-button">Update Account</button>
+        </form>
+      </div>
     </div>
   );
 }

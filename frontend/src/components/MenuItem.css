@@ -51,15 +51,15 @@
     padding: 0; 
     font-size: 0.9rem;
     font-weight: 600;
-    background-color: #F25C54;
-    color: white;
+    background-color: var(--colour-red);
+    color: var(--colour-white);
     border-radius: 6px;
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .menu-item-actions button:hover {
-    background-color: #813132;
+    background-color: var(--colour-brown);
 }
 
 .menu-item-actions button:active {

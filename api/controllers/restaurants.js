@@ -229,7 +229,7 @@ const getRestaurantOrderHistory = async (req, res) => {
   let orders;
 
   try {
-    orders = await Order.find({ restaurantId });
+    orders = await Order.find({ restaurantId }).sort("-createdAt");
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });

@@ -1,35 +1,35 @@
 .customer-page {
-    padding: 2rem;
-    background-color: #f9f3ed;
-    min-height: 100vh;
+  padding: 2rem;
+  background-color: #f9f3ed;
+  min-height: 100vh;
 }
 
 .customer-card {
   background-color: white;
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 1rem;
-    border: 1px solid #ccc;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid #ccc;
 }
 
-h2 {
+.update-account-title {
   text-align: center;
 }
 
-form {
+.customer-account-form {
   display: flex;
   flex-direction: column;
   align-items: center; 
 }
 
-label {
+.customer-account-form label {
   align-items: center;
   margin-bottom: 6px;
   font-weight: 500;
   margin-top: 15px;
 }
 
-input {
+.customer-account-form input {
   padding: 10px 12px;
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -42,15 +42,15 @@ input {
   background-color: #ffffff; 
 }
 
-input:focus {
+.customer-account-form input:focus {
   border-color: #BC4749;
 }
 
-button {
+.customer-account-submit {
   margin-top: 25px;
   padding: 12px 30px; 
-  background-color: #F25C54;
-  color: #fff;
+  background-color: var(--colour-red);
+  color: var(--colour-white);
   border: none;
   border-radius: 8px;
   font-size: 16px;
@@ -60,7 +60,7 @@ button {
   max-width: 200px; 
 }
 
-button:hover {
-  background-color: #813132;
+.customer-account-submit:hover {
+  background-color: var(--colour-brown);
 }
 

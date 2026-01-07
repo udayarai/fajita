@@ -2,11 +2,20 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { logInRestaurant } from "../../services/restaurants";
 import "./Styling/businessSignUp.css";
+import { useEffect } from "react";
 
 export const BusinessLoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+
+  useEffect(() => { //if they go to the login page but are already signed in, get redirected to dashboard
+    const token = localStorage.getItem("businessToken");
+
+    if (token) {
+      return navigate("/business");
+    }
+  }, [navigate]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -36,7 +45,7 @@ export const BusinessLoginPage = () => {
   }
 
   return (
-    <div className="signUpContainer">
+    <div className="businessSignupContainer">
       <div className="funShape"></div>
       <section className="sectionLeft">
         <h1>Login to your business account!</h1>

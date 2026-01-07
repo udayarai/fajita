@@ -1,7 +1,3 @@
-body {
-  background-color: #ffffff;
-}
-
 .businessSignupContainer {
   display: flex;
   margin: 0 auto;
@@ -10,13 +6,10 @@ body {
   max-width: 900px;
   height: 100vh;
 
-  .ignore{
-    margin: 0;
-  }
-
   .signUpHeader {
     font-family: "Titan One", sans-serif;
-    color: #463f3a;
+    font-weight: 400;
+    color: var(--colour-brown);
     margin: 0;
   }
 
@@ -110,8 +103,8 @@ body {
     content: "✗";
     position: absolute;
     left: 0;
-    color: #f25c54;
-  }
+    color: var(--colour-red);
+}
 
   .password-req li.valid:before {
     content: "✓";
@@ -119,7 +112,7 @@ body {
   }
 
   .signupButton {
-    background-color: #B44143;
+    background-color: var(--colour-red);
     font-family: "Titan One", sans-serif;
     font-weight: 50;
     color: white;
@@ -133,7 +126,7 @@ body {
   }
 
   .signupButton:hover {
-    background-color: #f25c54;
+    background-color: var(--colour-red);
   }
 
   .phoneImage {
@@ -148,13 +141,13 @@ body {
     right: 0;
     width: 100%;
     clip-path: polygon(100% 0%, 100% 50%, 100% 100%, 41% 100%, 71% 50%, 41% 0);
-    background-image: linear-gradient(to bottom right, #B44143, #F5807A);
+    background-image: linear-gradient(to bottom right, var(--colour-red), #fcddbc);
     z-index: -1;
   }
 
   .sectionLeft {
     display: block;
-    color: #463f3a;
+    color: var(--colour-brown);
 
     h1 {
       margin: 0 0 20px;
@@ -165,7 +158,7 @@ body {
 .redirectText {
   font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   font-size: large;
-  color:#463f3a;
+  color:var(--colour-brown);
 
   &:hover {
     color:#B44143;

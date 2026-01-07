@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getRestaurantInfo } from "../../services/restaurants";
+import "./RestaurantInfo.css";
 
 export const RestaurantInfo = ({token, setToken}) => {
   const [restaurantInfo, setRestaurantInfo] = useState(null);
@@ -22,8 +23,8 @@ export const RestaurantInfo = ({token, setToken}) => {
 
   if (restaurantInfo) {
     return (
-      <div>
-        <h3>Restaurant Details</h3>
+      <div className="restaurant-details-container">
+        <h2 className="restaurant-details-title">Restaurant Details</h2>
         <p>Name: {restaurantInfo.companyName}</p>
         <p>Email: {restaurantInfo.email}</p>
         <p>Postcode: {restaurantInfo.address.postcode}</p>

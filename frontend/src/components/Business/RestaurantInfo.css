@@ -1,0 +1,16 @@
+.restaurant-details-container {
+  background-color: var(--business-component-bg-colour);
+  width: 50%;
+  min-width: 20rem;
+  max-width: 35rem;
+  border: 1px solid #dddfe2;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px #0000001a, 0 8px 16px #0000001a;
+  transition: all .4s;
+  color: var(--colour-white);
+}
+
+.restaurant-details-title {
+  font-family: var(--business-title-font);
+  margin-top: 18px;
+}

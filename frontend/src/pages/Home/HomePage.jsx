@@ -50,7 +50,7 @@ export function HomePage() {
       </section>
 
       <div className="labelColumn">
-        <h3 className="labelTitle">Catergories</h3>
+        <h3 className="labelTitle">Categories</h3>
         <div className="labelListCard">
           <ul className="uL">
             {limitedLabels.map((label) => (
