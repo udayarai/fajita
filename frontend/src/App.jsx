@@ -15,6 +15,7 @@ import { BusinessAccountPage } from "./pages/Business/BusinessAccountPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import BusinessNavBar from "./components/Business/BusinessNavBar";
 import NavBar from "./components/NavBar";
+import Success from "./pages/Resturant/Success";
 
 // docs: https://reactrouter.com/en/main/start/overview
 
@@ -67,10 +68,13 @@ const router = createBrowserRouter([
   },
   {
     path: "/account",
-    element:
-      <NavigationBar>
-        <SettingsPage />
-      </NavigationBar>
+    element: (
+      <ProtectedRoute>
+        <NavigationBar>
+          <SettingsPage />
+        </NavigationBar>
+      </ProtectedRoute>
+    )
   },
   {
     path: "menuItem/:restaurantId",
@@ -105,7 +109,7 @@ const router = createBrowserRouter([
     element: 
     <NavigationBar>
       <Order />
-      </NavigationBar>
+    </NavigationBar>
   },
   {
     path: "/business/account",
@@ -116,6 +120,14 @@ const router = createBrowserRouter([
         </BusinessNavigationBar>
       </ProtectedRoute>
     ),
+  },
+  {
+    path: "/success",
+    element: (
+      <NavigationBar>
+        <Success />
+      </NavigationBar>
+    )
   }
 ]);
 

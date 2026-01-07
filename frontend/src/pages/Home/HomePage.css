@@ -35,7 +35,7 @@
   display: block;
   position: sticky;
   top: 32px;
-  /* background: linear-gradient(to bottom right, #f25c54, #fcddbc); */
+  /* background: linear-gradient(to bottom right, var(--colour-red), #fcddbc); */
   border-radius: 16px;
   padding: 0 16px;
   /* min-width: 250px; */
@@ -45,7 +45,7 @@
 .labelButton {
   width: 100%;
   border: none;
-  border-bottom: 1px solid #f25c54;
+  border-bottom: 1px solid var(--colour-red);
   background-color: transparent;
   padding: 8px 0;
   cursor: pointer;
@@ -58,7 +58,7 @@
     box-shadow 0.2s ease;
 
   &:hover {
-    background: #f25c54;
+    background: var(--colour-red);
     color: #ffffff;
     transform: translateY(-1px);
     box-shadow: 0 6px 14px rgba(242, 92, 84, 0.4);
@@ -69,7 +69,7 @@
   font-family: "Titan One", sans-serif;
   font-size: 20px;
   font-weight: 700;
-  color: #463f3a;
+  color: var(--colour-brown);
   margin-bottom: 4px;
 }
 
@@ -85,7 +85,7 @@
 
 .restaurantTitle {
   font-family: "Titan One", sans-serif;
-  color: #463f3a;
+  color: var(--colour-brown);
   font-size: 32px;
   margin-bottom: 8px;
 }
@@ -139,8 +139,8 @@
 }
 
 a {
-  text-decoration: none;
-  color: #463f3a;
+ text-decoration: none;
+ color: var(--colour-brown);
 }
 
 .labelColumn {

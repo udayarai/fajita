@@ -11,7 +11,7 @@ export const BusinessMenu = ({token, setToken}) => {
 
   return (
     <div className="business-manage-menu"> 
-      <h3>Menu</h3>
+      <h2 className="business-menu-title">Menu</h2>
       <button 
         className="manage-menu-button"
         onClick={() => {
