@@ -121,3 +121,46 @@ Then, after signing up, you should be able to log in by going to
 
 After logging in, you won't see much but you can create posts using PostMan and
 they should then show up in the browser if you refresh the page.
+
+### How to run Stripe payment system
+1. In `api/.env` add the following content.
+
+```
+STRIPE_SECRET_KEY = "YOUR_STRIPE_SECRET_KEY"
+```
+### How to run the Stripe CLI for webhook
+Since our project is currently in local development this step is a must for stripe to connect to our local webhook.
+
+1. Open terminal and install Stripe CLI using 
+
+```
+brew install stripe/stripe-cli/stripe
+```
+
+2. Confirm stripe has been installed using the following command in terminal. It should show the version if correctly installed.
+
+```
+stripe --version
+```
+
+3. Type in following command in terminal.
+
+```
+stripe login
+```
+
+4. When the link shows up in terminal press enter. It will take you to login page in your browser. Login using your stripe account details. Follow on screen instructions.
+
+5. Return back to terminal and type in the following command.
+
+```
+stripe listen --forward-to localhost:3000/webhooks/stripe
+```
+
+6. Copy the webhook signing secret key shown in terminal. Open `api/.env` and add the following content.
+
+```
+STRIPE_WEBHOOK_SECRET="YOUR_STRIPE_WEBHOOK_SECRET"
+```
+
+7. You have now completed the set up. For stripe to run the terminal command in step 5 must not be closed. Think of this as equivalent of npm run dev. If it is closed then just run the step 5 command again in your terminal.

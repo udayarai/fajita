@@ -9,6 +9,8 @@ const orderRouter = require("./routes/orders");
 const authenticationRouter = require("./routes/authentication");
 const cloudinaryRouter = require("./routes/cloudinary");
 const tokenChecker = require("./middleware/tokenChecker");
+const paymentRouter = require("./routes/payment");
+const webhookRouter = require("./routes/webhook");
 
 const app = express();
 
@@ -16,6 +18,9 @@ const app = express();
 // docs: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
 // docs: https://expressjs.com/en/resources/middleware/cors.html
 app.use(cors());
+
+//because we use express.raw() for webhooks must be mounted before bodyParser.json()
+app.use("/webhooks", webhookRouter);
 
 // Parse JSON request bodies, made available on `req.body`
 app.use(bodyParser.json());
@@ -26,6 +31,7 @@ app.use("/menuItem", menuItemRouter);
 app.use("/restaurants", restaurantRouter);
 app.use("/orders", tokenChecker, orderRouter);
 app.use("/tokens", authenticationRouter);
+app.use("/payment", paymentRouter);
 app.use("/upload", cloudinaryRouter);
 
 
