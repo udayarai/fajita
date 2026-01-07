@@ -79,19 +79,19 @@ export function HomePage() {
         <h3 className="labelTitle">Categories</h3>
         <div className="labelListCard">
           <ul className="uL">
-            {limitedLabels.map((label) => (
-              <li key={label}>
+            {limitedLabels.map((lbl) => (
+              <li key={lbl}>
                 <button
-                  className="labelButton"
-                  onClick={() => setSelectLabel(label)}
+                  className={label === lbl ? "labelButton clickedLabel" : "labelButton"}
+                  onClick={() => setSelectLabel(lbl)}
                 >
-                  {label}
+                  {lbl}
                 </button>
               </li>
             ))}
             <li>
               <button
-                className="labelButton"
+                className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
                 onClick={() => setSelectLabel("favourites")}
               >
                 Favourites
