@@ -13,7 +13,7 @@ const OrderSchema = new mongoose.Schema({
   customerId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer", required: true }, 
   createdAt: { type: Date, default: Date.now }, 
   serviceRating: { type: Number, min: 1, max: 5 }, 
-  status: {type: String, default: 'pending', enum: ['pending', 'complete'], required: true}
+  paymentStatus: {type: String, default: 'pending', enum: ['pending', 'complete'], required: true}
 });
 
 const Order = mongoose.model("Order", OrderSchema);
