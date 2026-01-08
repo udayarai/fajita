@@ -5,6 +5,7 @@ const Order = require("../models/order");
 const menuItem = require("../models/menuItem");
 const { getOrCreatePostcode } = require("../services/postcode");
 const { getRestaurantsInProximity } = require('../services/restaurant');
+const {hasEmptyValues, isUpdatingPassword, getPostcode, getChanges} = require("./utilities/updateAccountUtils");
 
 const create = async (req, res) => {
   const companyName = req.body.companyName && req.body.companyName.trim(); //only trim if it exists, to prevent error
@@ -75,79 +76,27 @@ const logIn = async (req, res) => {
   let restaurant;
 
   try {
-    restaurant = await Restaurant.findOne({ email, password });
+    restaurant = await Restaurant.findOne({ email });
+
+    if (!restaurant) {
+      console.log("Auth Error: Restaurant not found");
+      return res.status(401).json({ message: "Restaurant not found" });
+    }
+
+    // this uses the comparePassword method to check the password
+    const isMatch = await restaurant.comparePassword(password);
+    if (!isMatch) {
+      console.log("Auth Error: Password is incorrect");
+      return res.status(401).json({ message: "Password is incorrect" });
+    }
+
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
   }
 
-  if (!restaurant) {
-    console.log("Auth Error: Restaurant not found");
-    return res.status(401).json({ message: "Restaurant not found" });
-  }
-
-  if (restaurant.password !== password) {
-    console.log("Auth Error: Password is incorrect");
-    return res.status(401).json({ message: "Password is incorrect" });
-  }
-
   const token = generateToken(restaurant._id);
   return res.status(201).json({ message: "Logged in successfully", token });
-};
-
-//checking if they've tried to send an empty string
-const hasEmptyValues = (updates) =>
-  Object.values(updates).some((update) => update.trim() === "");
-
-//checking if they want to update their password
-const isUpdatingPassword = (updates) =>
-  Object.keys(updates).includes("password");
-
-const getPostcode = async (postcodeString) => {
-  const postcode = postcodeString.trim().toUpperCase();
-  const postcodeData = await getOrCreatePostcode(postcode);
-
-  if (!postcodeData) {
-    return false //invalid postcode
-  }
-  
-  return {
-    address: { postcode: postcodeData.postcode },
-    location: postcodeData.location
-  }
-};
-
-const getChanges = async (updates, restaurantId) => {
-  const changes = {};
-  const currentDetails = await Restaurant.findById(restaurantId);
-
-  if (updates.labels) {
-    updates.labels = updates.labels.split(",");
-  }
-
-
-  Object.keys(updates).forEach((item) => {
-    if (item === "postcode") {
-      if (currentDetails.address.postcode !== updates.postcode) {
-        changes.address = {
-          postcode: updates.postcode
-        };
-      }
-    } else {
-      if (
-        currentDetails[item] &&
-        String(updates[item]) !== String(currentDetails[item])
-      ) {
-        changes[item] = updates[item];
-      }
-    }
-  });
-
-  if (Object.keys(changes).length === 0) {
-    return false;
-  }
-
-  return changes;
 };
 
 //after researching, it seems it's better to have a central function to handle all account changes, but obvs with appropriate validation
@@ -168,7 +117,7 @@ const updateRestaurantInfo = async (req, res) => {
     });
   }
 
-  const changes = await getChanges(updates, restaurantId);
+  const changes = await getChanges(updates, restaurantId, Restaurant);
 
   if (!changes) { //user has pressed submit but not changed anything, or changed something but then changed it back
     const token = generateToken(restaurantId);

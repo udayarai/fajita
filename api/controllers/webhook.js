@@ -1,5 +1,6 @@
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const Order = require("../models/order");
+const { sendEmailConfirmation } = require("../services/email");
 
 const stripeWebhook = async (req, res) => {
   let event;
@@ -29,6 +30,7 @@ const stripeWebhook = async (req, res) => {
       console.error("Error creating order:", err);
       return res.status(500).send("Internal Server Error");
     }
+    sendEmailConfirmation(session.metadata.orderId);
   }
   res.status(200).send("Received"); //send response to stripe
 };

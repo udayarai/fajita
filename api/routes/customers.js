@@ -9,5 +9,8 @@ router.post("/", CustomerController.create);
 router.get("/", CustomerController.list);
 router.patch("/updateCustomer", tokenChecker, CustomerController.updateCustomerInfo);
 router.get("/getCustomerInfo", tokenChecker, CustomerController.getCustomerInfo);
+router.get("/favourites", tokenChecker, CustomerController.getFavouriteRestaurants);
+router.patch("/favourites", tokenChecker, CustomerController.toggleFavouriteRestaurant);
+
 
 module.exports = router;

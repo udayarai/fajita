@@ -1,7 +1,7 @@
 const { generateToken } = require("../lib/token");
 const Customer = require("../models/customer");
 const isValid = require("../utilities/isValid");
-// const { validFields } = require("../models/restaurant");
+const {hasEmptyValues, isUpdatingPassword, getPostcode, getChanges} = require("./utilities/updateAccountUtils");
 
 async function create(req, res) {
   try {
@@ -67,7 +67,7 @@ const getCustomerInfo = async (req, res) => {
   let customer;
 
   try {
-    customer = await Customer.findById(customerId);
+    customer = await Customer.findById(customerId, "firstName lastName email address.postcode");
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
@@ -84,26 +84,13 @@ const getCustomerInfo = async (req, res) => {
   return res.status(200).json({ customer, token });
 };
 
-//checking if they've tried to update a field that doesn't exist
-const hasValidFields = (updates) => Object.keys(updates).length > 0;
-// Object.keys(updates).every((item) => validFields.includes(item));
-
-//checking if they've tried to send an empty string
-const hasEmptyValues = (updates) =>
-  Object.values(updates).some((update) => update.trim() === "");
-
-//checking if they want to update their password
-const isUpdatingPassword = (updates) =>
-  Object.keys(updates).includes("password");
-
 const updateCustomerInfo = async (req, res) => {
   const updates = req.body;
   const userId = req.user_id;
 
-  if (!hasValidFields(updates) || hasEmptyValues(updates) || !updates) {
+  if (hasEmptyValues(updates) || !updates) {
     return res.status(400).json({
-      message:
-        "Body must contain at least one of: firstName, lastName, email, phone, password, postcode or bank details.",
+      message: "Values cannot be empty",
     });
   }
 
@@ -114,20 +101,74 @@ const updateCustomerInfo = async (req, res) => {
     });
   }
 
+  const changes = await getChanges(updates, userId, Customer);
+
+  if (!changes) { //user has pressed submit but not changed anything, or changed something but then changed it back
+    const token = generateToken(userId);
+    return res.status(200).json({ message: "No changes made", token });
+  }
+
+  if (changes.address) { //user is updating postcode
+    const postcodeData = await getPostcode(changes.address.postcode);
+
+    if (!postcodeData) {
+      return res.status(400).json({ message: "Must be a valid postcode" });
+    }
+
+    changes.address = postcodeData.address;
+    changes.location = postcodeData.location;
+  }
+
   try {
-    await Customer.findByIdAndUpdate(userId, updates);
+    await Customer.findByIdAndUpdate(userId, changes);
   } catch (err) {
-    console.log(err);
-    return res.status(400).json({
-      message: "something went wrong",
-    });
+    console.error(err);
+    return res.status(400).json({ message: "Something went wrong" });
   }
 
   const token = generateToken(userId);
-  return res.status(201).json({
-    message: "Details successfully updated",
-    token,
-  });
+  return res
+    .status(201)
+    .json({ message: "Account successfully updated", token });
+};
+
+const getFavouriteRestaurants = async (req, res) => {
+  const userId = req.user_id;
+
+  try {
+    const favouriteRestaurants = await Customer.findById(userId, "favourites");
+    if (!favouriteRestaurants) {
+      return res.status(201).json({ favouriteRestaurants: [] });
+    }
+    const favourites = favouriteRestaurants.favourites;
+    return res.status(201).json({ favouriteRestaurants: favourites });
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({ message: "Something went wrong" });
+  }
+};
+
+const toggleFavouriteRestaurant = async (req, res) => {
+  const userId = req.user_id;
+  const restaurantId = req.body.restaurantId;
+  const favourite = req.body.favourite;
+
+    try {
+      if (favourite) {
+        await Customer.findByIdAndUpdate(userId, {
+          $addToSet: {favourites: restaurantId}
+        });
+        return res.status(201).json({ message: "Restaurant added to favourites" });
+      } else {
+        await Customer.findByIdAndUpdate(userId, {
+          $pull: {favourites: restaurantId}
+        });
+        return res.status(201).json({ message: "Restaurant removed from favourites" });
+      }
+    } catch (err) {
+      console.error(err);
+      return res.status(400).json({ message: "Something went wrong" });
+    }
 };
 
 const CustomerController = {
@@ -135,6 +176,8 @@ const CustomerController = {
   create,
   list,
   updateCustomerInfo,
+  getFavouriteRestaurants,
+  toggleFavouriteRestaurant
 };
 
 module.exports = CustomerController;

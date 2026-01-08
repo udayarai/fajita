@@ -64,17 +64,14 @@ export async function signup(
   return response;
 }
 
-export const updateCustomerInfo = async (token, updates) => {
-  console.log("Update customer info");
-  console.log(updates);
-
+export const updateCustomerInfo = async (token, payload) => {
   const requestOptions = {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify(updates),
+    body: JSON.stringify(payload),
   };
 
   const response = await fetch(
@@ -97,6 +94,32 @@ const getData = async (token, endpoint) => {
 };
 export const getCustomerInfo = (token) =>
   getData(token, "/customers/getCustomerInfo");
+
+export const getFavouriteRestaurants = (token) =>
+  getData(token, "/customers/favourites");
+
+export const toggleFavouriteRestaurant = async (token, restaurantId, favourite) => {
+  const payload = {
+    restaurantId,
+    favourite
+  }
+
+  const requestOptions = {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  };
+
+  const response = await fetch(
+    `${BACKEND_URL}/customers/favourites`,
+    requestOptions
+  );
+
+  return responseHandler(response);
+};
 
 //get user id from token
 export const getUserIdFromToken = (token) => {

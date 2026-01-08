@@ -24,7 +24,7 @@ describe("/customers", () => {
       expect(newCustomer.firstName).toEqual("Issa");
       expect(newCustomer.lastName).toEqual("Khafaga");
       expect(newCustomer.email).toEqual("ikhafaga@live.com");
-      expect(newCustomer.password).toEqual("Password1@");
+      expect(newCustomer.password).not.toEqual("Password1@");
       expect(response.statusCode).toBe(201);
     });
 

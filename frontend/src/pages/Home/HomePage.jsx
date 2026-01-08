@@ -1,4 +1,3 @@
-import { getRestaurants } from "../../services/restaurants";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import RestaurantCard from "../../components/RestaurantCard";
@@ -7,35 +6,16 @@ import { getOrderRating } from "../../services/order";
 import StarIcon from "../Resturant/Stars";
 // import StarIcon from "./Stars";
 import "./HomePage.css";
+import { getFavouriteRestaurants } from "../../services/authentication";
 
 export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
   const [label, setSelectLabel] = useState(null);
   const [search, setSearch] = useState(``);
   const [selectedRating, setSelectedRating] = useState(null);
+  const [favourites, setFavourites] = useState([]);
+  const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const { postcode } = useParams();
-
-  const loadRestaurants = async () => {
-    try {
-      const response = await getNearbyRestaurants(postcode);
-      setRestaurants(response?.data?.restaurants || []);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  useEffect(() => {
-    console.log(
-      restaurants.map((r) => ({ name: r.companyName, avg: r.averageRating }))
-    );
-    loadRestaurants();
-  }, []);
-
-  const allLabels = [...new Set(restaurants.flatMap((r) => r.labels || []))];
-
-  const limitedLabels = allLabels.slice(0, 10);
-  //only shows the first 10 labels, need to find a way to show the first x amount
-  //and then display a 'show more' button that reveals more labels
 
   useEffect(() => {
     const loadRestaurantsWithRatings = async () => {
@@ -66,13 +46,52 @@ export function HomePage() {
     loadRestaurantsWithRatings();
   }, []);
 
-  const filteredRestaurants = restaurants.filter((r) => {
-    const labelPass = label ? r.labels?.includes(label) : true;
-    const ratingPass = selectedRating
-      ? (r.averageRating || 0) === selectedRating
-      : true;
-    return labelPass && ratingPass;
-  });
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    const fetchFavourites = async () => {
+      if (token) {
+        const response = await getFavouriteRestaurants(token);
+
+        if (!response.ok) {
+          console.log(response.error);
+          return;
+        }
+
+        setFavourites(response.data.favouriteRestaurants);
+      }
+    }
+
+    fetchFavourites();
+  }, [label]);
+
+  useEffect(() => {
+    let newFilteredRestaurants;
+    if (label === "favourites") {
+      newFilteredRestaurants = restaurants.filter(r => favourites.includes(r._id));
+    } else if (label) {
+      newFilteredRestaurants = restaurants.filter((r) => r.labels?.includes(label));
+    } else {
+      newFilteredRestaurants = restaurants;
+    }
+    
+    newFilteredRestaurants = filteredRestaurants.filter(r => (r.averageRating || 0) === selectedRating);
+    setFilteredRestaurants(newFilteredRestaurants);                      
+  }, [favourites, label, restaurants, selectedRating]);
+
+  const allLabels = [...new Set(restaurants.flatMap((r) => r.labels || []))];
+
+  const limitedLabels = allLabels.slice(0, 10);
+  //only shows the first 10 labels, need to find a way to show the first x amount
+  //and then display a 'show more' button that reveals more labels
+
+
+//   const filteredRestaurants = restaurants.filter((r) => {
+//     const labelPass = label ? r.labels?.includes(label) : true;
+//     const ratingPass = selectedRating
+//       ? (r.averageRating || 0) === selectedRating
+//       : true;
+//     return labelPass && ratingPass;
+//   });
 
   const searchedResturants = filteredRestaurants.filter((restaurant) =>
     restaurant.companyName.toLowerCase().includes(search.toLowerCase())
@@ -96,16 +115,24 @@ const colors = {
         <h3 className="labelTitle">Categories</h3>
         <div className="labelListCard">
           <ul className="uL">
-            {limitedLabels.map((label) => (
-              <li key={label}>
+            {limitedLabels.map((lbl) => (
+              <li key={lbl}>
                 <button
-                  className="labelButton"
-                  onClick={() => setSelectLabel(label)}
+                  className={label === lbl ? "labelButton clickedLabel" : "labelButton"}
+                  onClick={() => setSelectLabel(lbl)}
                 >
-                  {label}
+                  {lbl}
                 </button>
               </li>
             ))}
+            <li>
+              <button
+                className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
+                onClick={() => setSelectLabel("favourites")}
+              >
+                Favourites
+              </button>
+            </li>
             <li key={label}>
               <button
                 className="labelButton"
@@ -155,9 +182,16 @@ const colors = {
           {restaurants.length === 0 ? (
             <p>No restaurants found</p>
           ) : (
-            searchedResturants.map((restaurant) => (
-              <RestaurantCard key={restaurant._id} restaurant={restaurant} />
-            ))
+            searchedResturants.map((restaurant) => {
+              let isFavourited = false;
+              if (favourites.includes(restaurant._id)) {
+                isFavourited = true;
+              }
+              const token = localStorage.getItem("token");
+              return (
+                <RestaurantCard key={restaurant._id} restaurant={restaurant} isFavourited={isFavourited} token={token}/>
+              )
+            })
           )}
         </div>
       </div>
