@@ -15,6 +15,7 @@ export function HomePage() {
   const [selectedRating, setSelectedRating] = useState(null);
   const [favourites, setFavourites] = useState([]);
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
+  const [showFavFilter, setShowFavFilter] = useState(false);
   const { postcode } = useParams();
 
   useEffect(() => {
@@ -57,6 +58,11 @@ export function HomePage() {
           return;
         }
 
+        if (response.status === 200) { //user is not signed in
+          return setShowFavFilter(false);
+        }
+
+        setShowFavFilter(true);
         setFavourites(response.data.favouriteRestaurants);
       }
     }
@@ -133,14 +139,16 @@ const colors = {
                 </button>
               </li>
             ))}
-            <li>
-              <button
-                className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
-                onClick={() => setSelectLabel("favourites")}
-              >
-                Favourites
-              </button>
-            </li>
+            {showFavFilter && (
+              <li>
+                <button
+                  className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
+                  onClick={() => setSelectLabel("favourites")}
+                >
+                  Favourites
+                </button>
+              </li>
+            )}
             <li key={label}>
               <button
                 className="labelButton"

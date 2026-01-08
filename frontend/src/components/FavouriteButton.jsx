@@ -23,7 +23,11 @@ export default function FavouriteButton({favourited, setFavourited, token, resta
         console.log(`An error has occured: ${response.status}: ${response.error}`);
       }
 
-      setFavourited(!favourited);
+      if (response.status === 200) { //token exists but is invalid
+        return navigate("/login");
+      } 
+
+      return setFavourited(!favourited);
     } else {
       return navigate("/login");
     }
