@@ -168,7 +168,7 @@ const seed = async () => {
         email: "alicewonderland@email.com",
         phone: "123456",
         password: await hashPassword("example123"),
-        address: { postcode: "W3 7RG" },
+        address: { postcode: "xc" },
         location: { type: "Point", coordinates: [-0.2676, 51.5107] },
         bankDetails: [
           {

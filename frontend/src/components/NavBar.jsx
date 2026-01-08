@@ -156,7 +156,6 @@ const NavBar = () => {
               to="/"
                onClick={() => {
                   localStorage.removeItem("token");
-                  setIsLoggedIn(false);
                   window.dispatchEvent(new Event("logout")); 
                 }}
               className="nav-item nav-link"
