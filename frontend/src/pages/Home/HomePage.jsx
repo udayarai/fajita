@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import RestaurantCard from "../../components/RestaurantCard";
 import { getNearbyRestaurants } from "../../services/restaurants";
 import { getOrderRating } from "../../services/order";
@@ -17,6 +17,7 @@ export function HomePage() {
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const [showFavFilter, setShowFavFilter] = useState(false);
   const { postcode } = useParams();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const loadRestaurantsWithRatings = async () => {
@@ -89,8 +90,12 @@ export function HomePage() {
 
   }, [selectedRating]);
 
-  const allLabels = [...new Set(restaurants.flatMap((r) => r.labels || []))];
+  const handleChangeLocation = () => {
+    localStorage.removeItem('savedPostcode');
+    navigate('/');
+  };
 
+  const allLabels = [...new Set(restaurants.flatMap((r) => r.labels || []))];
   const limitedLabels = allLabels.slice(0, 10);
   //only shows the first 10 labels, need to find a way to show the first x amount
   //and then display a 'show more' button that reveals more labels
@@ -111,6 +116,9 @@ const colors = {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search Restaurants... "
         />
+        <button onClick={handleChangeLocation} className="change-location-button">
+          Change Location
+        </button>
       </section>
 
       <div className="labelColumn">
