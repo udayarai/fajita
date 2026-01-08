@@ -138,7 +138,7 @@ const getFavouriteRestaurants = async (req, res) => {
   try {
     const favouriteRestaurants = await Customer.findById(userId, "favourites");
     if (!favouriteRestaurants) {
-      return res.status(201).json({ favouriteRestaurants: [] });
+      return res.status(200).json({ favouriteRestaurants: [] });
     }
     const favourites = favouriteRestaurants.favourites;
     return res.status(201).json({ favouriteRestaurants: favourites });
@@ -153,22 +153,34 @@ const toggleFavouriteRestaurant = async (req, res) => {
   const restaurantId = req.body.restaurantId;
   const favourite = req.body.favourite;
 
-    try {
-      if (favourite) {
-        await Customer.findByIdAndUpdate(userId, {
-          $addToSet: {favourites: restaurantId}
-        });
-        return res.status(201).json({ message: "Restaurant added to favourites" });
-      } else {
-        await Customer.findByIdAndUpdate(userId, {
-          $pull: {favourites: restaurantId}
-        });
-        return res.status(201).json({ message: "Restaurant removed from favourites" });
+
+
+  try {
+    if (favourite) {
+      const customer = await Customer.findByIdAndUpdate(userId, {
+        $addToSet: {favourites: restaurantId}
+      });
+
+      if (!customer) {
+        return res.status(200).json({ message: "User not signed in" });
       }
-    } catch (err) {
-      console.error(err);
-      return res.status(400).json({ message: "Something went wrong" });
+
+      return res.status(201).json({ message: "Restaurant added to favourites" });
+    } else {
+      const customer = await Customer.findByIdAndUpdate(userId, {
+        $pull: {favourites: restaurantId}
+      });
+
+      if (!customer) {
+        return res.status(200).json({ message: "User not signed in" });
+      }
+
+      return res.status(201).json({ message: "Restaurant removed from favourites" });
     }
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({ message: "Something went wrong" });
+  }
 };
 
 const CustomerController = {

@@ -29,7 +29,7 @@ app.use(bodyParser.json());
 app.use("/customers", customerRouter);
 app.use("/menuItem", menuItemRouter);
 app.use("/restaurants", restaurantRouter);
-app.use("/orders", tokenChecker, orderRouter);
+app.use("/orders", orderRouter);
 app.use("/tokens", authenticationRouter);
 app.use("/payment", paymentRouter);
 app.use("/upload", cloudinaryRouter);

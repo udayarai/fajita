@@ -1,5 +1,5 @@
 .menu-item {
-    background-color: #FCDDBC;
+    background-color: white;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     padding: 1rem;
     display: flex;
@@ -13,7 +13,9 @@
 }
 
 .menu-item h2 {
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 1.2rem;
+    color: var(--colour-brown);
 }
 
 .menu-item img {
@@ -23,9 +25,11 @@
 }
 
 .menu-item-price {
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 1.2rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
+    color: var(--colour-brown)
 }
 
 .menu-item-actions {
@@ -64,4 +68,9 @@
 
 .menu-item-actions button:active {
     transform: scale(0.97);
+}
+
+.menuItemImage {
+    width: 100%;
+    height: 50%;
 }

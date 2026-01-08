@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import RestaurantCard from "../../components/RestaurantCard";
 import { getNearbyRestaurants } from "../../services/restaurants";
+import { getOrderRating } from "../../services/order";
+import StarIcon from "../Resturant/Stars";
+// import StarIcon from "./Stars";
 import "./HomePage.css";
 import { getFavouriteRestaurants } from "../../services/authentication";
 
@@ -9,22 +12,38 @@ export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
   const [label, setSelectLabel] = useState(null);
   const [search, setSearch] = useState(``);
+  const [selectedRating, setSelectedRating] = useState(null);
   const [favourites, setFavourites] = useState([]);
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
+  const [showFavFilter, setShowFavFilter] = useState(false);
   const { postcode } = useParams();
 
-  const loadRestaurants = async () => {
-    try {
-      const response = await getNearbyRestaurants(postcode);
-      setRestaurants(response?.data?.restaurants || []);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
   useEffect(() => {
-    loadRestaurants();
-  }, []);
+    const loadRestaurantsWithRatings = async () => {
+      try {
+        const response = await getNearbyRestaurants(postcode);
+        const restaurants = response?.data?.restaurants || [];
+        const token = localStorage.getItem("token");
+        // Fetch orders for each restaurant
+        const restaurantsWithRatings = await Promise.all(
+          restaurants.map(async (r) => {
+            const orders = await getOrderRating(r._id, token); // your service fetch
+            const ratings = orders.map((o) => o.serviceRating);
+            const average = Math.round(
+              ratings.reduce((sum, r) => sum + r, 0) / (ratings.length || 1)
+            );
+            return { ...r, averageRating: average };
+          })
+        );
+
+        setRestaurants(restaurantsWithRatings);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    loadRestaurantsWithRatings();
+  }, [postcode]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -37,6 +56,11 @@ export function HomePage() {
           return;
         }
 
+        if (response.status === 200) { //user is not signed in
+          return setShowFavFilter(false);
+        }
+
+        setShowFavFilter(true);
         setFavourites(response.data.favouriteRestaurants);
       }
     }
@@ -45,14 +69,25 @@ export function HomePage() {
   }, [label]);
 
   useEffect(() => {
+    let newFilteredRestaurants;
     if (label === "favourites") {
-      setFilteredRestaurants(restaurants.filter(r => favourites.includes(r._id)));
+      newFilteredRestaurants = restaurants.filter(r => favourites.includes(r._id));
     } else if (label) {
-      setFilteredRestaurants(restaurants.filter((r) => r.labels?.includes(label)));
+      newFilteredRestaurants = restaurants.filter((r) => r.labels?.includes(label));
     } else {
-      setFilteredRestaurants(restaurants);
+      newFilteredRestaurants = restaurants;
     }
-  }, [favourites, label, restaurants]);
+
+    if (selectedRating) {
+      newFilteredRestaurants = newFilteredRestaurants.filter(r => (r.averageRating || 0) === selectedRating);
+    }
+    
+    setFilteredRestaurants(newFilteredRestaurants);                      
+  }, [favourites, label, restaurants, selectedRating]);
+
+  useEffect(() => {
+
+  }, [selectedRating]);
 
   const allLabels = [...new Set(restaurants.flatMap((r) => r.labels || []))];
 
@@ -63,7 +98,10 @@ export function HomePage() {
   const searchedResturants = filteredRestaurants.filter((restaurant) =>
     restaurant.companyName.toLowerCase().includes(search.toLowerCase())
   );
-
+const colors = {
+    orange: "#F2C265",
+    grey: "#a9a9a9",
+  };
   return (
     <div className="homeContainer">
       <section className="searchBar">
@@ -89,14 +127,16 @@ export function HomePage() {
                 </button>
               </li>
             ))}
-            <li>
-              <button
-                className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
-                onClick={() => setSelectLabel("favourites")}
-              >
-                Favourites
-              </button>
-            </li>
+            {showFavFilter && (
+              <li>
+                <button
+                  className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
+                  onClick={() => setSelectLabel("favourites")}
+                >
+                  Favourites
+                </button>
+              </li>
+            )}
             <li key={label}>
               <button
                 className="labelButton"
@@ -107,7 +147,36 @@ export function HomePage() {
             </li>
             {/* <button>Show more</button> */}
           </ul>
-          {/* filter by rating maybe? */}
+        </div>
+
+        <div className="ratingFilter">
+          <h3 className="labelTitle">Rating</h3>
+          <div className="labelListCard">
+          <ul className="uL">
+            {[5, 4, 3, 2, 1].map((r) => (
+              <li key={r}>
+                <button
+                  className={selectedRating === r ? "labelButton clickedLabel" : "labelButton"}
+                  onClick={() => setSelectedRating(r)}
+                >
+                  <StarIcon
+                  className="starRatings"
+                  color={
+                    colors.orange
+                  }/> {r}
+                </button>
+              </li>
+            ))}
+            <li>
+              <button
+                className="labelButton"
+                onClick={() => setSelectedRating(null)}
+              >
+                Clear
+              </button>
+            </li>
+          </ul>
+        </div>
         </div>
       </div>
 
