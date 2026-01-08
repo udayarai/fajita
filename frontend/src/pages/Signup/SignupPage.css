@@ -103,15 +103,15 @@ body {
 }
 
 .password-req li.valid::before {
-  content: "•";
-  margin-right: 5px;
+  content: "✓";
+  margin-right: 7px;
   color: #42b72a;
-  padding-right: 1rem;
+
 }
 
 .password-req li.invalid::before {
-  content: "•";
-  margin-right: 5px;
+  content: "✗";
+  margin-right: 10px;
   color: #d70808;
-  padding-right: 1rem;
+
 }
