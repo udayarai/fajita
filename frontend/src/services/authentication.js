@@ -17,6 +17,7 @@ const responseHandler = async (response) => {
 };
 
 export async function login(email, password) {
+
   const payload = {
     email: email,
     password: password,
