@@ -14,7 +14,7 @@ const RestaurantSchema = new mongoose.Schema({
   description: { type: String, trim: true },
   // rating: { type: Number, default: null, min: 1, max: 5 },
   labels: [{ type: String, trim: true }], //they can chose multiple categories/labels such as burger, vegan, chinese, etc
-  image: { type: String, default: "https://static01.nyt.com/images/2025/07/25/multimedia/kla-diner-style-burger-fkmj/kla-diner-style-burger-fkmj-jumbo.jpg" }
+  image: { type: String, default: "https://us.123rf.com/450wm/iconscart/iconscart2011/iconscart201105651/167199574-map-icon-for-website-design-and-desktop-envelopment-development-premium-pack.jpg?ver=6" }
 });
 
 //hash password before saving
