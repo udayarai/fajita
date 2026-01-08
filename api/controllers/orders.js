@@ -1,4 +1,5 @@
 const Order = require("../models/order");
+const Restaurant = require("../models/restaurant")
 
 function create(req, res) {
   const itemsOrdered = req.body.itemsOrdered;
@@ -113,30 +114,50 @@ async function deleteOrder(req, res) { //to use when a restaurant owner wants to
     }
   }
 
-async function createOrderRating(req, res) { //creates and stores restaurant ratings
+async function createOrderRating(req, res) {
   try {
     const orderID = req.params.id;
-    const {serviceRating} = req.body;
+    const { serviceRating } = req.body;
 
-    const order = await Order.findById(orderID)
+    const order = await Order.findById(orderID);
 
-     if (!order) {
-      return res.status(404).json({message: "Order not found" });
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
     }
 
-    if (order.serviceRating) {
-        res.status(400)
-        throw new Error("Order already rated")
-      }
-
-      order.serviceRating = Number(serviceRating);
-      await order.save();
-
-      return res.status(200).json({messsage: "Rating recieved"})
-    } catch (err) {
-      console.log(err);
-      return res.status(400).json({message: "Something went wrong"})
+    if (order.serviceRating !== undefined) {
+      return res.status(400).json({ message: "Order already rated" });
     }
+
+    order.serviceRating = Number(serviceRating);
+    await order.save();
+
+    return res.status(200).json({ message: "Rating received" });
+  } catch (err) {
+    console.log(err);
+    return res.status(400).json({ message: "Something went wrong" });
+  }
+}
+
+async function getOrderRating(req, res) {
+  console.log("getorderating hit", req.params.id)
+  try {
+    const restaurantId = req.params.id;
+
+    const orders = await Order.find({
+      restaurantId: restaurantId,
+      serviceRating: { $exists: true}
+    }).select("serviceRating createdAt");
+
+    if (!orders.length) {
+      return res.status(404).json({message: "No ratings found"})
+    }
+
+    return res.status(200).json(orders);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({message: "Something went wrong"})
+  }
 }
 
 const OrdersController = {
@@ -145,7 +166,8 @@ const OrdersController = {
   // getAllOrders,
   getOneOrder,
   deleteOrder,
-  createOrderRating
+  createOrderRating,
+  getOrderRating
 };
 
 module.exports = OrdersController;

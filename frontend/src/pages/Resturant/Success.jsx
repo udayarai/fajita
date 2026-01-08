@@ -46,9 +46,10 @@ function Success() {
       const token = localStorage.getItem("token");
       if (!token) return alert("You must be logged in");
 
-      const userId = getUserIdFromToken(token);
-      const orderID = localStorage.getItem(`order_${userId}`);
+      // const userId = getUserIdFromToken(token);
+      const orderID = queryParams.get("order_id")
       if (!orderID) return alert("No order found");
+      console.log({orderID})
 
       await createOrderRating(orderID, rating, token);
       setRated(true);

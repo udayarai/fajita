@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
 import { getAllMenuItems } from "../../services/menuItem";
 import { useNavigate, useParams } from "react-router-dom"; //useParams needed to extract query parameter for restaurantId
-import { createOrder } from "../../services/order";
+import { createOrder, getOrderRating } from "../../services/order";
 import { getUserIdFromToken } from "../../services/authentication";
-import {
-  getRestaurantOrderHistory,
-  getRestaurants,
-} from "../../services/restaurants";
+import { getRestaurants } from "../../services/restaurants";
 import MenuItem from "../../components/MenuItem";
 import "./Menu.css";
+import StarIcon from "./Stars"
+
 
 function Menu() {
   const navigate = useNavigate();
@@ -104,19 +103,19 @@ function Menu() {
 
   // will hopefully calculate the average rating for a restaurant
   const fetchOrders = async () => {
-    const token = localStorage.getItem("token");
-    const { ok, data } = await getRestaurantOrderHistory(token);
+    try {
+      const token = localStorage.getItem("token");
+      const orders = await getOrderRating(restaurantId, token);
+      setRatedOrders(orders);
 
-    if (!ok) return;
+      const ratings = orders.map((o) => o.serviceRating);
+      const average =
+        ratings.reduce((sum, r) => sum + r, 0) / (ratings.length || 1);
 
-    setRatedOrders(data);
-
-    const orders = data.filter((order) => order.serviceRating != null);
-    const ratings = orders.map((order) => order.serviceRating);
-    const average =
-      ratings.reduce((sum, r) => sum + r, 0) / (ratings.length || 1);
-
-    setAverageRating(average);
+      setAverageRating(average);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   useEffect(() => {
@@ -124,16 +123,26 @@ function Menu() {
   }, []);
 
   console.log(restaurantInfo);
+
+  const colors = {
+    orange: "#F2C265",
+    grey: "#a9a9a9",
+  };
+
   return (
     <div className="menu-page">
-      <h1>{restaurantInfo?.companyName}</h1>
-      <p>{restaurantInfo?.description}</p>
-      <p>{restaurantInfo?.address.postcode}</p>
-      <img src={restaurantInfo?.image} width="200" />
-
-      <p>
-        Restaurant Rating: {Math.round(averageRating)} STARS{" "}
-        {ratedOrders.filter((o) => o.serviceRating).length} ratings{" "}
+      <h1 className="companyTitle">{restaurantInfo?.companyName}</h1>
+      <p className="companyDescription">{restaurantInfo?.description}</p>
+      <p className="companyAddress">{restaurantInfo?.address.postcode}</p>
+      <p className="companyRating">
+        <StarIcon
+                  color={
+                    colors.orange
+                  }/> <span className="starRating">{Math.round(averageRating)}</span>
+                  {" "} |  {" "}
+                  <span className="manyRatings">
+        {ratedOrders.filter((o) => o.serviceRating).length} ratings
+        </span>
       </p>
 
       {/* <button onClick={handlePlaceOrder}>Place order</button> */}

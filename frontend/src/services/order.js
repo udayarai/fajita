@@ -29,7 +29,6 @@ export async function createOrder(order, total, restaurantId, createdAt, token) 
 
 export async function createOrderRating(orderID, serviceRating, token) {
   const payload = {
-    orderID,
     serviceRating
   };
   const requestOptions = {
@@ -41,12 +40,33 @@ export async function createOrderRating(orderID, serviceRating, token) {
     body: JSON.stringify(payload),
   };
 
-    const response = await fetch(`${BACKEND_URL}/orderID/rating`, requestOptions);
+    const response = await fetch(`${BACKEND_URL}/orders/${orderID}/rating`, requestOptions);
 
-    if (response.status !== 201) {
-        throw new Error(`Failed to create order. Status code: ${response.status}`);
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Failed to submit rating");
     }
 
-    const responseData = await response.json();
-    return responseData; 
+    return data;
+}
+
+export async function getOrderRating(restaurantId, token) {
+  const response = await fetch(
+    `${BACKEND_URL}/orders/restaurant/${restaurantId}/rating`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to get ratings");
+  }
+
+  return data;
 }
