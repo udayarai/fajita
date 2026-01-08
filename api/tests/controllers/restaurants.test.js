@@ -517,7 +517,6 @@ describe("/restaurants", () => {
           email: "burgerking@gmail.com",
           address: { postcode: "PO1 3TT" },
           location: { type: "Point", coordinates: [-1.10795, 50.79621] },
-          rating: null,
           labels: [],
           image: "https://static01.nyt.com/images/2025/07/25/multimedia/kla-diner-style-burger-fkmj/kla-diner-style-burger-fkmj-jumbo.jpg"
         });
