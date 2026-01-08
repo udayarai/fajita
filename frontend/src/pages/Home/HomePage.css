@@ -16,7 +16,7 @@
   right: 20px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  background-color: #F2C265;
+  background-color: #f2c265;
   color: white;
   border-radius: 16px;
   border: none;
@@ -30,7 +30,6 @@
 .change-location-button:hover {
   background-color: #e0b04f;
 }
-
 
 .searchBar {
   position: absolute;
@@ -55,7 +54,6 @@
 
 .labelListCard {
   display: block;
-  position: sticky;
   top: 32px;
   /* background: linear-gradient(to bottom right, var(--colour-red), #fcddbc); */
   border-radius: 16px;
@@ -85,7 +83,6 @@
     transform: translateY(-1px);
     box-shadow: 0 6px 14px rgba(242, 92, 84, 0.4);
   }
-
 }
 
 .clickedLabel {

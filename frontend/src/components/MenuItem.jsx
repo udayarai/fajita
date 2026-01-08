@@ -9,6 +9,7 @@ function MenuItem({ item, order, setOrder }) {
             <h2>{item.foodName}</h2>
             <img className="menuItemImage" src={item.image  || "https://st.depositphotos.com/2208320/2296/v/600/depositphotos_22964970-stock-illustration-restaurant-sign-menu-fork-knife.jpg"}
             />
+            <p className="menu-item-description">{item.description}</p>
             <p className="menu-item-price">Price: £{item.price}</p>
             <div className="menu-item-actions">
             <input

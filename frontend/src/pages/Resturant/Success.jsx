@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { getUserIdFromToken } from "../../services/authentication";
 import { createOrderRating } from "../../services/order";
+import '../Resturant/Success.css'
 import StarIcon from "./Stars";
 
 function Success() {
@@ -62,7 +63,7 @@ function Success() {
   return (
     <div>
       <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>Payment Successful!</h1>
+        <h1 className="paymentTitle">Payment Successful!</h1>
         <p>Thank you for your order.</p>
         {sessionId && <p>Session ID: {sessionId}</p>}
       </div>
@@ -70,7 +71,7 @@ function Success() {
       <div>
         {!rated ? (
           <div>
-            <h2>Rate your order:</h2>
+            <h2 className="thankRating">Rate your order:</h2>
             <div>
               {stars.map((_, index) => (
                 <StarIcon
@@ -85,12 +86,12 @@ function Success() {
                 />
               ))}
             </div>
-            <button onClick={handleSubmitRating} disabled={rating === 0}>
+            <button className="ratingSubmitButton" onClick={handleSubmitRating} disabled={rating === 0}>
               Submit Rating
             </button>
           </div>
         ) : (
-          <h2>Thanks for your rating!</h2>
+          <h2 className="thankRating">Thanks for your rating!</h2>
         )}
       </div>
     </div>
