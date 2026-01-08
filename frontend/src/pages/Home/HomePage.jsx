@@ -44,7 +44,7 @@ export function HomePage() {
     };
 
     loadRestaurantsWithRatings();
-  }, []);
+  }, [postcode]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -73,8 +73,16 @@ export function HomePage() {
     } else {
       newFilteredRestaurants = restaurants;
     }
+
+    console.log("wefjwefwef", newFilteredRestaurants)
+    console.log(selectedRating);
+
+    if (selectedRating) {
+      newFilteredRestaurants = filteredRestaurants.filter(r => (r.averageRating || 0) === selectedRating);
+    }
     
-    newFilteredRestaurants = filteredRestaurants.filter(r => (r.averageRating || 0) === selectedRating);
+    
+    console.log("NEW: ", newFilteredRestaurants)
     setFilteredRestaurants(newFilteredRestaurants);                      
   }, [favourites, label, restaurants, selectedRating]);
 
