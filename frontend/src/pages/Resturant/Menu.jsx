@@ -129,6 +129,8 @@ function Menu() {
     grey: "#a9a9a9",
   };
 
+  const ratingCount = ratedOrders.filter((o) => o.serviceRating).length;
+
   return (
     <div className="menu-page">
       <h1 className="companyTitle">{restaurantInfo?.companyName}</h1>
@@ -141,7 +143,7 @@ function Menu() {
                   }/> <span className="starRating">{Math.round(averageRating)}</span>
                   {" "} |  {" "}
                   <span className="manyRatings">
-        {ratedOrders.filter((o) => o.serviceRating).length} ratings
+        {ratingCount} {ratingCount === 1 ? "rating" : "ratings"}
         </span>
       </p>
 
