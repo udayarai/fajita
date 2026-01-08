@@ -1,9 +1,20 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 export function FindPage() {
   const [postcode, setPostcode] = useState("");
-  let navigate = useNavigate();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const savedPostcode = localStorage.getItem('savedPostcode');
+    if (savedPostcode) {
+      setPostcode(savedPostcode);
+      const cleanedPostcode = savedPostcode.trim().toUpperCase().replace(/\s+/g, "");
+      if (cleanedPostcode) {
+        navigate(`/restaurants/${encodeURIComponent(cleanedPostcode)}`);
+      }
+    }
+  }, [navigate]);
 
   const handleChange = (e) => {
     const inputEl = e.target;
@@ -15,6 +26,9 @@ export function FindPage() {
 
     const cleanedPostcode = postcode.trim().toUpperCase().replace(/\s+/g, "");
     if (!cleanedPostcode) return;
+    
+    localStorage.setItem('savedPostcode', cleanedPostcode);
+    
     navigate(`/restaurants/${encodeURIComponent(cleanedPostcode)}`);
   };
 
