@@ -164,3 +164,13 @@ STRIPE_WEBHOOK_SECRET="YOUR_STRIPE_WEBHOOK_SECRET"
 ```
 
 7. You have now completed the set up. For stripe to run the terminal command in step 5 must not be closed. Think of this as equivalent of npm run dev. If it is closed then just run the step 5 command again in your terminal.
+
+### How to run email service so email confirmation is sent
+1. In `api.env` put the following.
+
+```
+SMTP_HOST="smtp.gmail.com"
+SMTP_USER="YOUR GMAIL ACCOUNT"
+SMTP_PASS="YOUR GMAIL APP PASSWORD"
+FROM_EMAIL="YOUR GMAIL ACCOUNT"
+```
