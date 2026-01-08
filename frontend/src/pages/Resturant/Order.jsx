@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { createOrder } from "../../services/order";
 import { getUserIdFromToken } from "../../services/authentication";
@@ -15,6 +15,7 @@ function Order() {
   const [order, setOrder] = useState([]);
   const [restaurantId, setRestaurantId] = useState(null);
   //const {order, restaurantId} = state;  //extract the order and restaurantId from the data snapshot
+  const alertShown = useRef(false);
 
   //Load order from state or localStorage
   useEffect(() => {
@@ -36,11 +37,15 @@ function Order() {
       const savedOrder = localStorage.getItem(orderKey);  //else use it from local storage
       const savedRestaurant = localStorage.getItem(restaurantKey);
 
-      if (savedOrder && savedRestaurant) {
+      if (!savedOrder && !savedRestaurant) {
+        if (!alertShown.current){
+          alert("Cart is empty !")
+          navigate("/");  // safe fallback
+          alertShown.current = true;
+        }
+      } else {
         setOrder(JSON.parse(savedOrder));
         setRestaurantId(savedRestaurant);
-      } else {
-        navigate("/restaurants"); // safe fallback
       }
     }
   }, []); //[] means only run it once, once page loads we do not need this to update
