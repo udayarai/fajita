@@ -29,9 +29,12 @@ export function SettingsPage() {
             }
 
             const customerDetails = response.data.customer;
-            console.log(customerDetails)
-            customerDetails.postcode = customerDetails.address.postcode;
-            delete customerDetails.address; //instead of address.postcode, we can just make it .postcode for simplicity on the frontend
+            
+            if (customerDetails.address) {
+                customerDetails.postcode = customerDetails.address.postcode;
+                delete customerDetails.address; //instead of address.postcode, we can just make it .postcode for simplicity on the frontend
+            }
+
 
             setCustomerInfo(customerDetails);
         };
