@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import RestaurantCard from "../../components/RestaurantCard";
 import { getNearbyRestaurants } from "../../services/restaurants";
+import { getOrderRating } from "../../services/order";
+import StarIcon from "../Resturant/Stars";
+// import StarIcon from "./Stars";
 import "./HomePage.css";
 import { getFavouriteRestaurants } from "../../services/authentication";
 
@@ -9,21 +12,38 @@ export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
   const [label, setSelectLabel] = useState(null);
   const [search, setSearch] = useState(``);
+  const [selectedRating, setSelectedRating] = useState(null);
   const [favourites, setFavourites] = useState([]);
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const { postcode } = useParams();
 
-  const loadRestaurants = async () => {
-    try {
-      const response = await getNearbyRestaurants(postcode);
-      setRestaurants(response?.data?.restaurants || []);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
   useEffect(() => {
-    loadRestaurants();
+    const loadRestaurantsWithRatings = async () => {
+      try {
+        const response = await getNearbyRestaurants(postcode);
+        const restaurants = response?.data?.restaurants || [];
+        const token = localStorage.getItem("token");
+        // Fetch orders for each restaurant
+        const restaurantsWithRatings = await Promise.all(
+          restaurants.map(async (r) => {
+            const orders = await getOrderRating(r._id, token); // your service fetch
+            const ratings = orders.map((o) => o.serviceRating);
+            console.log({ ratings });
+            const average = Math.round(
+              ratings.reduce((sum, r) => sum + r, 0) / (ratings.length || 1)
+            );
+            return { ...r, averageRating: average };
+          })
+        );
+
+        console.log({ restaurantsWithRatings });
+        setRestaurants(restaurantsWithRatings);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    loadRestaurantsWithRatings();
   }, []);
 
   useEffect(() => {
@@ -45,14 +65,18 @@ export function HomePage() {
   }, [label]);
 
   useEffect(() => {
+    let newFilteredRestaurants;
     if (label === "favourites") {
-      setFilteredRestaurants(restaurants.filter(r => favourites.includes(r._id)));
+      newFilteredRestaurants = restaurants.filter(r => favourites.includes(r._id));
     } else if (label) {
-      setFilteredRestaurants(restaurants.filter((r) => r.labels?.includes(label)));
+      newFilteredRestaurants = restaurants.filter((r) => r.labels?.includes(label));
     } else {
-      setFilteredRestaurants(restaurants);
+      newFilteredRestaurants = restaurants;
     }
-  }, [favourites, label, restaurants]);
+    
+    newFilteredRestaurants = filteredRestaurants.filter(r => (r.averageRating || 0) === selectedRating);
+    setFilteredRestaurants(newFilteredRestaurants);                      
+  }, [favourites, label, restaurants, selectedRating]);
 
   const allLabels = [...new Set(restaurants.flatMap((r) => r.labels || []))];
 
@@ -60,10 +84,22 @@ export function HomePage() {
   //only shows the first 10 labels, need to find a way to show the first x amount
   //and then display a 'show more' button that reveals more labels
 
+
+//   const filteredRestaurants = restaurants.filter((r) => {
+//     const labelPass = label ? r.labels?.includes(label) : true;
+//     const ratingPass = selectedRating
+//       ? (r.averageRating || 0) === selectedRating
+//       : true;
+//     return labelPass && ratingPass;
+//   });
+
   const searchedResturants = filteredRestaurants.filter((restaurant) =>
     restaurant.companyName.toLowerCase().includes(search.toLowerCase())
   );
-
+const colors = {
+    orange: "#F2C265",
+    grey: "#a9a9a9",
+  };
   return (
     <div className="homeContainer">
       <section className="searchBar">
@@ -107,7 +143,36 @@ export function HomePage() {
             </li>
             {/* <button>Show more</button> */}
           </ul>
-          {/* filter by rating maybe? */}
+        </div>
+
+        <div className="ratingFilter">
+          <h3 className="labelTitle">Rating</h3>
+          <div className="labelListCard">
+          <ul className="uL">
+            {[5, 4, 3, 2, 1].map((r) => (
+              <li key={r}>
+                <button
+                  className={`labelButton ${selectedRating === r ? "active" : ""}`}
+                  onClick={() => setSelectedRating(r)}
+                >
+                  <StarIcon
+                  className="starRatings"
+                  color={
+                    colors.orange
+                  }/> {r}
+                </button>
+              </li>
+            ))}
+            <li>
+              <button
+                className="labelButton"
+                onClick={() => setSelectedRating(null)}
+              >
+                Clear
+              </button>
+            </li>
+          </ul>
+        </div>
         </div>
       </div>
 

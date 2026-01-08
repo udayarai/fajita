@@ -123,3 +123,9 @@ export const getNearbyRestaurants = async(postcode) => {
   const response = await fetch(`${BACKEND_URL}/restaurants/${postcode}`)
   return responseHandler(response);
 }
+
+export const getRestaurantData = async(restaurantId) => {
+  // TODO: Create endpoint to get data by resturant ID
+  const response = await fetch(`${BACKEND_URL}/restaurants/${restaurantId}`)
+  return responseHandler(response);
+}
