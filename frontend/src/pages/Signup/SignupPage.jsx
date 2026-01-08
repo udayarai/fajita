@@ -113,7 +113,7 @@ export function SignupPage() {
   return (
     <>
       <div className="signupContainer">
-        <h3 className="signupHeader">Create Account</h3>
+        <h3 className="loginTitle">Sign Up</h3>
         <form onSubmit={handleSubmit}>
           <div className="name-fields">
             <input

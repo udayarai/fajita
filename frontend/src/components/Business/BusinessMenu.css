@@ -9,7 +9,7 @@
   border: none;
   border-radius: 10px;
   padding: 0.5rem;
-  color: var(--colour-white);
+  color: white;
   cursor: pointer;
   background-color: var(--business-component-bg-colour);
   font-size: 18px;
@@ -19,7 +19,7 @@
 
 .manage-menu-button:hover {
   background-color: var(--colour-red);
-  color: var(--colour-white);
+  color: white;
 }
 
 .manage-menu-button:hover {

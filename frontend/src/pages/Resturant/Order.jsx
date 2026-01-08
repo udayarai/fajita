@@ -83,7 +83,7 @@ function Order() {
       {order.map((item) => (
         <div className="itemsContainer" key={item.item}>
           <p><span className="makeItalic">Item: </span>{item.foodName}</p>
-          <p><span className="makeItalic">Price: </span>{item.price}</p>
+          <p><span className="makeItalic">Price: £</span>{item.price}</p>
           <p><span className="makeItalic">Quantity: </span>{item.quantity}</p>
         </div>
       ))}

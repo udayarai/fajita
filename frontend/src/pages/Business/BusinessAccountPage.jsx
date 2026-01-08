@@ -71,7 +71,7 @@ export function BusinessAccountPage() {
         const imageUrl = uploadRes.data.imageUrl;
 
         if (!imageUrl) {
-          throw new Error("Image upload failed");
+          return setErrorMessage("Image upload failed");
         }
 
         fullRestaurantInfo.image = imageUrl;
@@ -103,14 +103,6 @@ export function BusinessAccountPage() {
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
-
-    if (!response.ok) {
-      if (response.status === 401) { //JWT token has expired
-        return setToken(null);
-      } 
-      
-      return setErrorMessage(response.error);
-    }
   
     if (!file) return;
 
