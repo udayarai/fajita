@@ -1,0 +1,12 @@
+.favourite-button {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.favourite-button:hover .restaurant-not-favourited {
+  fill: var(--colour-red);
+}

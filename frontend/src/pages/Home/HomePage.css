@@ -63,6 +63,14 @@
     transform: translateY(-1px);
     box-shadow: 0 6px 14px rgba(242, 92, 84, 0.4);
   }
+
+}
+
+.clickedLabel {
+  background: var(--colour-red);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(242, 92, 84, 0.4);
 }
 
 .labelTitle {
@@ -128,7 +136,8 @@
   font-family: "Titan One", sans-serif;
   font-size: 20px;
   font-weight: 100;
-  margin-bottom: 6px;
+  margin: 0;
+  margin-left: 0.5rem;
 }
 
 .companyDescription {
@@ -163,4 +172,20 @@ a {
   gap: 25px;
   flex: 1;
   align-items: stretch;
+}
+
+.rcard-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.restaurant-not-favourited {
+  fill: var(--colour-brown);
+}
+
+.restaurant-favourited {
+  fill: var(--colour-red);
 }

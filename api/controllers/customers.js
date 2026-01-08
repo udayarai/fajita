@@ -132,11 +132,52 @@ const updateCustomerInfo = async (req, res) => {
     .json({ message: "Account successfully updated", token });
 };
 
+const getFavouriteRestaurants = async (req, res) => {
+  const userId = req.user_id;
+
+  try {
+    let favouriteRestaurants = await Customer.findById(userId, "favourites");
+    const token = generateToken(userId);
+    if (favouriteRestaurants.length === 0) {
+      favouriteRestaurants = null;
+    }
+    return res.status(201).json({ favouriteRestaurants: favouriteRestaurants.favourites, token });
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({ message: "Something went wrong" });
+  }
+};
+
+const toggleFavouriteRestaurant = async (req, res) => {
+  const userId = req.user_id;
+  const restaurantId = req.body.restaurantId;
+  const favourite = req.body.favourite;
+
+    try {
+      if (favourite) {
+        await Customer.findByIdAndUpdate(userId, {
+          $addToSet: {favourites: restaurantId}
+        });
+        return res.status(201).json({ message: "Restaurant added to favourites" });
+      } else {
+        await Customer.findByIdAndUpdate(userId, {
+          $pull: {favourites: restaurantId}
+        });
+        return res.status(201).json({ message: "Restaurant removed from favourites" });
+      }
+    } catch (err) {
+      console.error(err);
+      return res.status(400).json({ message: "Something went wrong" });
+    }
+};
+
 const CustomerController = {
   getCustomerInfo,
   create,
   list,
   updateCustomerInfo,
+  getFavouriteRestaurants,
+  toggleFavouriteRestaurant
 };
 
 module.exports = CustomerController;

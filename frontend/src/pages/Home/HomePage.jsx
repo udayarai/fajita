@@ -1,14 +1,16 @@
-import { getRestaurants } from "../../services/restaurants";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import RestaurantCard from "../../components/RestaurantCard";
 import { getNearbyRestaurants } from "../../services/restaurants";
 import "./HomePage.css";
+import { getFavouriteRestaurants } from "../../services/authentication";
 
 export function HomePage() {
   const [restaurants, setRestaurants] = useState([]);
   const [label, setSelectLabel] = useState(null);
   const [search, setSearch] = useState(``);
+  const [favourites, setFavourites] = useState([]);
+  const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const { postcode } = useParams();
 
   const loadRestaurants = async () => {
@@ -24,15 +26,39 @@ export function HomePage() {
     loadRestaurants();
   }, []);
 
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    const fetchFavourites = async () => {
+      if (token) {
+        const response = await getFavouriteRestaurants(token);
+
+        if (!response.ok) {
+          console.log(response.error);
+          return;
+        }
+
+        setFavourites(response.data.favouriteRestaurants);
+      }
+    }
+
+    fetchFavourites();
+  }, [label]);
+
+  useEffect(() => {
+    if (label === "favourites") {
+      setFilteredRestaurants(restaurants.filter(r => favourites.includes(r._id)));
+    } else if (label) {
+      setFilteredRestaurants(restaurants.filter((r) => r.labels?.includes(label)));
+    } else {
+      setFilteredRestaurants(restaurants);
+    }
+  }, [favourites, label, restaurants]);
+
   const allLabels = [...new Set(restaurants.flatMap((r) => r.labels || []))];
 
   const limitedLabels = allLabels.slice(0, 10);
   //only shows the first 10 labels, need to find a way to show the first x amount
   //and then display a 'show more' button that reveals more labels
-
-  const filteredRestaurants = label
-    ? restaurants.filter((r) => r.labels?.includes(label))
-    : restaurants;
 
   const searchedResturants = filteredRestaurants.filter((restaurant) =>
     restaurant.companyName.toLowerCase().includes(search.toLowerCase())
@@ -53,16 +79,24 @@ export function HomePage() {
         <h3 className="labelTitle">Categories</h3>
         <div className="labelListCard">
           <ul className="uL">
-            {limitedLabels.map((label) => (
-              <li key={label}>
+            {limitedLabels.map((lbl) => (
+              <li key={lbl}>
                 <button
-                  className="labelButton"
-                  onClick={() => setSelectLabel(label)}
+                  className={label === lbl ? "labelButton clickedLabel" : "labelButton"}
+                  onClick={() => setSelectLabel(lbl)}
                 >
-                  {label}
+                  {lbl}
                 </button>
               </li>
             ))}
+            <li>
+              <button
+                className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
+                onClick={() => setSelectLabel("favourites")}
+              >
+                Favourites
+              </button>
+            </li>
             <li key={label}>
               <button
                 className="labelButton"
@@ -83,9 +117,16 @@ export function HomePage() {
           {restaurants.length === 0 ? (
             <p>No restaurants found</p>
           ) : (
-            searchedResturants.map((restaurant) => (
-              <RestaurantCard key={restaurant._id} restaurant={restaurant} />
-            ))
+            searchedResturants.map((restaurant) => {
+              let isFavourited = false;
+              if (favourites.includes(restaurant._id)) {
+                isFavourited = true;
+              }
+              const token = localStorage.getItem("token");
+              return (
+                <RestaurantCard key={restaurant._id} restaurant={restaurant} isFavourited={isFavourited} token={token}/>
+              )
+            })
           )}
         </div>
       </div>
