@@ -149,7 +149,8 @@ async function getOrderRating(req, res) {
       serviceRating: { $exists: true}
     }).select("serviceRating createdAt");
 
-    if (!orders.length) {
+    if (!orders) {
+      console.log(orders)
       return res.status(404).json({message: "No ratings found"})
     }
 
