@@ -112,7 +112,6 @@ export function SignupPage() {
 
   return (
     <>
-      <h1 className="title">FAJITA</h1>
       <div className="signupContainer">
         <h3 className="signupHeader">Create Account</h3>
         <form onSubmit={handleSubmit}>
@@ -234,7 +233,7 @@ export function SignupPage() {
         </form>
         <div className="signUpContainer">
           <span className="signUpLink">
-            Already have an account? <a href="/login">Log in</a>
+            <a href="/login">Already have an account? Log in</a>
           </span>
         </div>
         {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}

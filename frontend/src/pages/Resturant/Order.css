@@ -1,34 +1,92 @@
 .order-page {
-    padding: 2rem;
-    background-color: var(--colour-white);
-    min-height: 100vh;
+  padding: 2rem;
+  background-color: white;
 }
 
 .receipt {
-    background-color: var(--colour-white);
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 1rem;
-    border: 1px solid #ccc;
+  background-color: white;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid #dddfe2;
+  border-radius: 8px;
+  box-shadow:
+    0 2px 4px #0000001a,
+    0 8px 16px #0000001a;
 }
 
 .receipt h1 {
-    text-align: center;
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
+  font-family: "Titan One", sans-serif;
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 1rem;
+  color: #463f3a;
 }
 
+.receipt h2 {
+  font-family: "Titan One", sans-serif;
+  font-size: 20px;
+  color: #463f3a;
+}
+
+.itemsContainer {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 17px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #463f3a;
+  border: 1px solid rgb(251, 247, 247);
+  background-color: rgb(251, 247, 247);
+  border-radius: 8px;
+}
 .receipt-item {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.25rem;
-    font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
 }
 
-.receipt button {
-    width: 100%;
-    margin-top: 0.5rem;
-    background-color: var(--colour-red);
-    padding: 0.5rem;
-    cursor: pointer;
+.editButton {
+  background-color: #f25c54;
+  color: white;
+  padding: 5px;
+  margin-right: 10px;
+  border: 2px solid #bc4749;
+  cursor: pointer;
+  width: 10rem;
+  font-size: 18px;
+  border-radius: 0.4rem;
+
+  &&:hover {
+    background-color: #bc4749;
+    border: 2px solid #bc4749;
+    transition: 0.5s;
+  }
+}
+
+.placeOrderButton {
+  background-color: #f25c54;
+  color: white;
+  padding: 5px;
+  margin: 0% auto;
+  border: 2px solid #bc4749;
+  cursor: pointer;
+  width: 10rem;
+  font-size: 18px;
+  border-radius: 0.4rem;
+
+  &&:hover {
+    background-color: #bc4749;
+    border: 2px solid #bc4749;
+    transition: 0.5s;
+  }
+}
+
+.makeItalic {
+  font-style: italic;
+}
+
+.itemsLast {
+  margin-top: none;
+  margin-bottom: 5px;
 }

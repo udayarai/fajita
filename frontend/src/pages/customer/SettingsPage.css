@@ -1,6 +1,6 @@
 .customer-page {
   padding: 2rem;
-  background-color: #f9f3ed;
+  background-color: white;
   min-height: 100vh;
 }
 
@@ -9,17 +9,29 @@
   max-width: 400px;
   margin: 0 auto;
   padding: 1rem;
-  border: 1px solid #ccc;
+  border: 1px solid #dddfe2;
+  border-radius: 8px;
+  box-shadow:
+    0 2px 4px #0000001a,
+    0 8px 16px #0000001a;
 }
 
 .update-account-title {
   text-align: center;
+  color: #463f3a;
+  font-family: "Titan one", sans-serif;
+}
+
+.inputTitle {
+  text-align: center;
+  color: #463f3a;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 .customer-account-form {
   display: flex;
   flex-direction: column;
-  align-items: center; 
+  align-items: center;
 }
 
 .customer-account-form label {
@@ -35,32 +47,37 @@
   border-radius: 8px;
   font-size: 16px;
   outline: none;
-  transition: border 0.2s, box-shadow 0.2s;
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
   width: 100%;
   max-width: 300px;
   box-sizing: border-box;
-  background-color: #ffffff; 
+  background-color: #ffffff;
 }
 
 .customer-account-form input:focus {
-  border-color: #BC4749;
+  border-color: #bc4749;
 }
 
 .customer-account-submit {
-  margin-top: 1rem;
-  padding: 12px 30px; 
-  background-color: var(--colour-red);
-  color: var(--colour-white);
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  background-color: #f25c54;
+  color: white;
+  padding: 5px;
+  margin-top: 10px;
+  border: 2px solid #bc4749;
   cursor: pointer;
-  transition: background-color 0.2s;
-  width: 100%;
-  max-width: 200px; 
+  width: 10rem;
+  font-size: 18px;
+  border-radius: 0.4rem;
+
+  &&:hover {
+    background-color: #bc4749;
+    border: 2px solid #bc4749;
+    transition: 0.5s;
+  }
 }
 
 .customer-account-submit:hover {
   background-color: var(--colour-brown);
 }
-
