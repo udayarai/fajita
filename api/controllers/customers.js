@@ -136,12 +136,12 @@ const getFavouriteRestaurants = async (req, res) => {
   const userId = req.user_id;
 
   try {
-    let favouriteRestaurants = await Customer.findById(userId, "favourites");
-    const token = generateToken(userId);
-    if (favouriteRestaurants.length === 0) {
-      favouriteRestaurants = null;
+    const favouriteRestaurants = await Customer.findById(userId, "favourites");
+    if (!favouriteRestaurants) {
+      return res.status(201).json({ favouriteRestaurants: [] });
     }
-    return res.status(201).json({ favouriteRestaurants: favouriteRestaurants.favourites, token });
+    const favourites = favouriteRestaurants.favourites;
+    return res.status(201).json({ favouriteRestaurants: favourites });
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });

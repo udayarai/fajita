@@ -38,32 +38,32 @@ const seed = async () => {
     const menuItem6Id = new mongoose.Types.ObjectId();
 
     // Create restaurant
-    const restaurants = [
-      {
+    const restaurant1 = new Restaurant({
         _id: restaurant1Id,
         companyName: "McDonalds",
         email: "mcdonalds@email.com",
-        password: await hashPassword("example123"),
+        password: "example123",
         address: { postcode: "TW153AE" },
         location: { type: "Point", coordinates: [-0.47652, 51.4419] },
         description: "Best fast food restaurant in town",
         rating: 3,
         labels: ["Burger", "Fries", "Fast food"],
-      },
-      {
+      });
+
+    const restaurant2 =  new Restaurant({
         _id: restaurant2Id,
         companyName: "Burger King",
         email: "burgerking@email.com",
-        password: await hashPassword("example123"),
+        password: "example123",
         address: { postcode: "TW152AE" },
         location: { type: "Point", coordinates: [-0.45557, 51.42999] },
         description: "Experience fast food like a king",
         rating: 3,
         labels: ["Burger", "Fries", "Fast food"],
-      },
-    ];
+      });
 
-    await Restaurant.insertMany(restaurants);
+    await restaurant1.save();
+    await restaurant2.save();
     console.log("Seed restaurants created");
 
     //Create menuItem

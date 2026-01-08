@@ -66,6 +66,7 @@ describe("/orders", () => {
       // must include the customerId in the expectations since controller looks for customer id and returns it in collection
       expect(stringifyNewOrder).toEqual({
         ...body,
+        paymentStatus: "pending",
         customerId: "6941f7da2ac531be7315ebe3",
       });
 

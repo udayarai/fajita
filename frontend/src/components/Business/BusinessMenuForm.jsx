@@ -19,7 +19,6 @@ export const BusinessMenuForm = ({
   const [category, setCategory] = useState("");
   const [image, setImage] = useState("");
   const [ingredients, setIngredients] = useState("");
-  const [error, setError] = useState(null);
   const [submitting, setSubmiting] = useState(false);
   const [imageFile, setImageFile] = useState("");
 
@@ -65,18 +64,18 @@ export const BusinessMenuForm = ({
     if (!file) return;
 
     if (!file.type.startsWith("image/"))
-      return setError("Only image files are allowed");
+      return setErrorMessage("Only image files are allowed");
 
-    if (file.size > 5 * 1024 * 1024) return setError("Image must be under 5MB");
+    if (file.size > 5 * 1024 * 1024) return setErrorMessage("Image must be under 5MB");
 
     setImageFile(file);
   }
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setError(null);
+    setErrorMessage(null);
 
-    if (!existingItem && !imageFile) return setError("Please select an image");
+    if (!existingItem && !imageFile) return setErrorMessage("Please select an image");
 
     let imageUrl = image;
 
@@ -96,7 +95,7 @@ export const BusinessMenuForm = ({
         imageUrl = res.data.imageUrl;
       }
     } catch (err) {
-      setError(err.message || "Something went wrong");
+      setErrorMessage(err.message || "Something went wrong");
     } finally {
       setSubmiting(false);
     }
