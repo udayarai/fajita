@@ -76,15 +76,19 @@
   }
 
   .password-req {
-    width: 100%;
-    margin: 5px 0 15px;
-    font-size: 14px;
-    color: #666;
+    margin: 0.5rem 0 1rem;
+  padding: 0.5rem;
+  padding-top: 0;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #495057;
+  border: 1px solid #e9ecef;
   }
 
   .password-req p {
-    margin: 0 0 5px 0;
-    font-weight: 500;
+     font-weight: 700;
+  font-size: 1rem;
   }
 
   .password-req ul {
