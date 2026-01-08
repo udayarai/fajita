@@ -1,0 +1,59 @@
+.postcode-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 550px;
+  margin: 250px auto;
+  padding: 32px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.postcode-label {
+  font-family: "Titan One", sans-serif;
+  font-size: 20px;
+  color: var(--colour-brown);
+}
+
+.postcode-input {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: none;
+  outline: none;
+  background: rgb(246, 243, 243);
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 18px;
+}
+
+.postcode-input::placeholder {
+  color: #9b938d;
+}
+
+.postcode-button {
+  height: 48px;
+  border-radius: 16px;
+  border: none;
+
+  background: var(--colour-red);
+  color: white;
+  font-family: "Titan One", sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.postcode-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(242, 92, 84, 0.4);
+}
+
+.postcode-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
