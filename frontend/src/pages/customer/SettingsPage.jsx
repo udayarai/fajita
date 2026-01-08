@@ -107,7 +107,7 @@ export function SettingsPage() {
                     id="password"
                     type="password"
                     value={password}
-                    // placeholder="Update password"
+                    placeholder="Update password"
                     onChange={e => setPassword(e.target.value)}
                     autoComplete="new-password"
                 />
@@ -118,6 +118,7 @@ export function SettingsPage() {
                     type="text"
                     value={customerInfo?.postcode || ""} 
                     onChange={updateCustomerInfoNow}
+                    placeholder={customerInfo?.postcode ? "" : "Add postcode"}
                 />
                 {errorMessage && <p className="error-message">{errorMessage}</p>}
                 <button type="submit" className="customer-account-submit">Update Account</button>
