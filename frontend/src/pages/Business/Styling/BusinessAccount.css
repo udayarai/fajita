@@ -10,15 +10,21 @@
 }
 
 .business-account-card {
-  background-color: var(--colour-white);
+  background-color: white;
   max-width: 400px;
   margin: 0 auto;
   padding: 1rem;
-  border: 1px solid #ccc;
+  border: 1px solid #dddfe2;
+  border-radius: 8px;
+  box-shadow:
+    0 2px 4px #0000001a,
+    0 8px 16px #0000001a;
 }
 
 .business-account-title {
   text-align: center;
+  color: var(--colour-brown);
+  font-family: "Titan one", sans-serif;
 }
 
 .business-update-form {

@@ -233,7 +233,7 @@ export function SignupPage() {
         </form>
         <div className="signUpContainer">
           <span className="signUpLink">
-            Already have an account? <a href="/login">Log in</a>
+            <a href="/login">Already have an account? Log in</a>
           </span>
         </div>
         {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}

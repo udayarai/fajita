@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { createOrder } from "../../services/order";
 import { getUserIdFromToken } from "../../services/authentication";
@@ -15,6 +15,7 @@ function Order() {
   const [order, setOrder] = useState([]);
   const [restaurantId, setRestaurantId] = useState(null);
   //const {order, restaurantId} = state;  //extract the order and restaurantId from the data snapshot
+  const alertShown = useRef(false);
 
   //Load order from state or localStorage
   useEffect(() => {
@@ -36,11 +37,15 @@ function Order() {
       const savedOrder = localStorage.getItem(orderKey);  //else use it from local storage
       const savedRestaurant = localStorage.getItem(restaurantKey);
 
-      if (savedOrder && savedRestaurant) {
+      if (!savedOrder && !savedRestaurant) {
+        if (!alertShown.current){
+          alert("Cart is empty !")
+          navigate("/");  // safe fallback
+          alertShown.current = true;
+        }
+      } else {
         setOrder(JSON.parse(savedOrder));
         setRestaurantId(savedRestaurant);
-      } else {
-        navigate("/restaurants"); // safe fallback
       }
     }
   }, []); //[] means only run it once, once page loads we do not need this to update
@@ -76,17 +81,17 @@ function Order() {
     <div className="receipt">
       <h1>Order Summary</h1>
       {order.map((item) => (
-        <div key={item.item}>
-          <p>Item: {item.foodName}</p>
-          <p>Price: {item.price}</p>
-          <p>Quantity: {item.quantity}</p>
+        <div className="itemsContainer" key={item.item}>
+          <p><span className="makeItalic">Item: </span>{item.foodName}</p>
+          <p><span className="makeItalic">Price: </span>{item.price}</p>
+          <p><span className="makeItalic">Quantity: </span>{item.quantity}</p>
         </div>
       ))}
 
       <h2>Total: £{total.toFixed(2)}</h2>
 
-      <button onClick={() => navigate(`/menuItem/${restaurantId}`)}>Edit Order</button>
-      <button onClick={handlePlaceOrder} disabled={order.length === 0}>Place Order</button>
+      <button className="editButton" onClick={() => navigate(`/menuItem/${restaurantId}`)}>Edit Order</button>
+      <button className="placeOrderButton" onClick={handlePlaceOrder} disabled={order.length === 0}>Place Order</button>
       </div>
     </div>
   );

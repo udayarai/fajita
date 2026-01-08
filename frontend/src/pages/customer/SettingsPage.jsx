@@ -77,7 +77,7 @@ export function SettingsPage() {
             <div className="customer-card">
             <h2 className="update-account-title">Update Account</h2>
             <form onSubmit={handleUpdateAccount} className="customer-account-form">
-                <label htmlFor="firstName">First Name:</label>
+                <label className="inputTitle" htmlFor="firstName">First Name:</label>
                 <input
                     name="firstName"
                     id="firstName"
@@ -85,7 +85,7 @@ export function SettingsPage() {
                     value={customerInfo?.firstName || ""}
                     onChange={updateCustomerInfoNow}
                 />
-                <label htmlFor="lastName">Last Name:</label>
+                <label className="inputTitle" htmlFor="lastName">Last Name:</label>
                 <input
                     name="lastName"
                     id="lastName"
@@ -93,7 +93,7 @@ export function SettingsPage() {
                     value={customerInfo?.lastName || ""}
                     onChange={updateCustomerInfoNow}
                 />
-                <label htmlFor="email">Email:</label>
+                <label className="inputTitle" htmlFor="email">Email:</label>
                 <input
                     name="email"
                     id="email"
@@ -101,17 +101,17 @@ export function SettingsPage() {
                     value={customerInfo?.email || ""}
                     onChange={updateCustomerInfoNow}
                 />
-                <label htmlFor="password">Password:</label>
+                <label className="inputTitle" htmlFor="password">Password:</label>
                 <input
                     name="password"
                     id="password"
                     type="password"
                     value={password}
-                    placeholder="Update password"
+                    // placeholder="Update password"
                     onChange={e => setPassword(e.target.value)}
                     autoComplete="new-password"
                 />
-                <label htmlFor="postcode">Postcode:</label>
+                <label className="inputTitle" htmlFor="postcode">Postcode:</label>
                 <input
                     name="postcode"
                     id="postcode"

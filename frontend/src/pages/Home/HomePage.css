@@ -10,6 +10,28 @@
   position: relative;
 }
 
+.change-location-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  background-color: #F2C265;
+  color: white;
+  border-radius: 16px;
+  border: none;
+  padding: 0 20px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.change-location-button:hover {
+  background-color: #e0b04f;
+}
+
+
 .searchBar {
   position: absolute;
   top: 0;
@@ -155,8 +177,8 @@
 }
 
 a {
- text-decoration: none;
- color: var(--colour-brown);
+  text-decoration: none;
+  color: var(--colour-brown);
 }
 
 .labelColumn {
