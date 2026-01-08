@@ -47,7 +47,7 @@
 }
 
 .customer-account-submit {
-  margin-top: 25px;
+  margin-top: 1rem;
   padding: 12px 30px; 
   background-color: var(--colour-red);
   color: var(--colour-white);

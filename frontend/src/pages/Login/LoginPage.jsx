@@ -32,6 +32,7 @@ export function LoginPage() {
       const token = body.token;
       localStorage.setItem("token", token);
       // need page route for after login
+      window.dispatchEvent(new Event("login"));
       navigate(from, { replace: true });
     }
   }
@@ -42,7 +43,7 @@ export function LoginPage() {
 
   return (
     <>
-      <h1 className="title">FAJITA</h1>
+    <div className="logInPageContainer">
       <div className="loginContainer">
         <h3 className="loginTitle">Log in</h3>
         <form onSubmit={handleSubmit}>
@@ -98,6 +99,7 @@ export function LoginPage() {
         </div>
         {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
       </div>
+            </div>
     </>
   );
 }

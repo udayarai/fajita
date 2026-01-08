@@ -7,7 +7,7 @@ import "./Styling/BusinessAccount.css";
 
 export function BusinessAccountPage() {
   const [token, setToken] = useState(localStorage.getItem("businessToken"));
-  const [errorMessage, setErrorMessage] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
   const [restaurantInfo, setRestaurantInfo] = useState({});
   const [password, setPassword] = useState(""); //password works differently because it's not fetched from info
   const [imageFile, setImageFile] = useState("");
@@ -24,6 +24,8 @@ export function BusinessAccountPage() {
   }, [token, navigate]);
 
   useEffect(() => {
+    if (errorMessage === null) return; //we only want to trigger this when errorMessage becomes something
+
     const fetchRestaurantInfo = async () => {
       const response = await getRestaurantInfo(token);
       if (!response.ok) {
@@ -33,19 +35,18 @@ export function BusinessAccountPage() {
       const restaurantDetails = response.data.restaurant;
       restaurantDetails.labels = restaurantDetails.labels.join(",");
       restaurantDetails.postcode = restaurantDetails.address.postcode;
-      delete restaurantDetails.rating; //rating can't be changed so don't need it
       delete restaurantDetails.location;
-      delete restaurantDetails.address;
+      delete restaurantDetails.rating; //we don't need these two so not point sending them to backend
+      delete restaurantDetails.address; //we're just using .postcode rather than .address for simplicity on frontend
       setRestaurantInfo(restaurantDetails);
     };
 
     fetchRestaurantInfo();
-  }, [token]);
+  }, [token, errorMessage]); //adding errorMessage to the dependencies means the values will reset if unsuccesful
 
-  const updateInfo = (event, item) => {
-    const newRestaurantDetails = { ...restaurantInfo };
-    newRestaurantDetails[item] = event.target.value;
-    setRestaurantInfo(newRestaurantDetails);
+  const updateInfo = event => {
+    const { name, value } = event.target;
+    setRestaurantInfo(prev => ({ ...prev, [name]: value }));
   };
 
   const handleUpdateAccount = async (e) => {
@@ -103,6 +104,14 @@ export function BusinessAccountPage() {
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
 
+    if (!response.ok) {
+      if (response.status === 401) { //JWT token has expired
+        return setToken(null);
+      } 
+      
+      return setErrorMessage(response.error);
+    }
+  
     if (!file) return;
 
     if (!file.type.startsWith("image/"))
@@ -126,6 +135,7 @@ export function BusinessAccountPage() {
           <label htmlFor="companyName">Company Name: </label>
           <input
             id="companyName"
+            name="companyName"
             type="text"
             value={restaurantInfo.companyName || ""}
             onChange={(e) => updateInfo(e, "companyName")}
@@ -133,6 +143,7 @@ export function BusinessAccountPage() {
           <label htmlFor="email">Email: </label>
           <input
             id="email"
+            name="email"
             type="email"
             value={restaurantInfo.email || ""}
             onChange={(e) => updateInfo(e, "email")}
@@ -140,6 +151,7 @@ export function BusinessAccountPage() {
           <label htmlFor="password">Password: </label>
           <input
             id="password"
+            name="password"
             type="password"
             value={password}
             placeholder="Update password"
@@ -149,6 +161,7 @@ export function BusinessAccountPage() {
           <label htmlFor="postcode">Postcode: </label>
           <input
             id="postcode"
+            name="postcode"
             type="text"
             value={restaurantInfo.postcode || ""}
             onChange={(e) => updateInfo(e, "postcode")}
@@ -156,6 +169,7 @@ export function BusinessAccountPage() {
           <label htmlFor="description">Description: </label>
           <input
             id="description"
+            name="description"
             type="text"
             value={restaurantInfo.description || ""}
             onChange={(e) => updateInfo(e, "description")}
@@ -163,6 +177,7 @@ export function BusinessAccountPage() {
           <label htmlFor="labels">Labels: </label>
           <input
             id="labels"
+            name="labels"
             type="text"
             value={restaurantInfo.labels || ""}
             onChange={(e) => updateInfo(e, "labels")}
