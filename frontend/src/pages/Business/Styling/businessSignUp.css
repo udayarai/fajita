@@ -22,31 +22,7 @@
     flex-direction: column;
     position: relative;
     left: auto;
-    /* border: 1px solid #dddfe2;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px #0000001a, 0 8px 16px #0000001a;
-    background-color: white; */
   }
-
-  /* .name-fields {
-    display: flex;
-    gap: 15px;
-    width: 100%;
-    margin-bottom: 1rem;
-} */
-
-  /* .name-fields .signupInput {
-    flex: 1;
-    margin: 15px 0 0 0;
-} */
-
-  /* .name-fields .signupInput:first-child {
-    margin-right: 7.5px;
-} */
-  /* 
-.name-fields .signupInput:last-child {
-    margin-left: 7.5px;
-} */
 
   .signupInput {
     margin: 6px auto;
@@ -77,18 +53,18 @@
 
   .password-req {
     margin: 0.5rem 0 1rem;
-  padding: 0.5rem;
-  padding-top: 0;
-  background-color: #f8f9fa;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  color: #495057;
-  border: 1px solid #e9ecef;
+    padding: 0.5rem;
+    padding-top: 0;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #495057;
+    border: 1px solid #e9ecef;
   }
 
   .password-req p {
-     font-weight: 700;
-  font-size: 1rem;
+    font-weight: 700;
+    font-size: 1rem;
   }
 
   .password-req ul {
