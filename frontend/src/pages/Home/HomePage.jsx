@@ -11,6 +11,7 @@ export function HomePage() {
   const [search, setSearch] = useState(``);
   const [favourites, setFavourites] = useState([]);
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
+  const [loggedIn, setLoggedIn] = useState(false);
   const { postcode } = useParams();
 
   const loadRestaurants = async () => {
@@ -37,6 +38,11 @@ export function HomePage() {
           return;
         }
 
+        if (response.status === 200) { //user is not signed in
+          return setLoggedIn(false);
+        }
+
+        setLoggedIn(true);
         setFavourites(response.data.favouriteRestaurants);
       }
     }
@@ -89,14 +95,16 @@ export function HomePage() {
                 </button>
               </li>
             ))}
-            <li>
-              <button
-                className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
-                onClick={() => setSelectLabel("favourites")}
-              >
-                Favourites
-              </button>
-            </li>
+            {loggedIn && (
+              <li>
+                <button
+                  className={label === "favourites" ? "labelButton clickedLabel" : "labelButton"}
+                  onClick={() => setSelectLabel("favourites")}
+                >
+                  Favourites
+                </button>
+              </li>
+            )}
             <li key={label}>
               <button
                 className="labelButton"

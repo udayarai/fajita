@@ -138,7 +138,7 @@ const getFavouriteRestaurants = async (req, res) => {
   try {
     const favouriteRestaurants = await Customer.findById(userId, "favourites");
     if (!favouriteRestaurants) {
-      return res.status(201).json({ favouriteRestaurants: [] });
+      return res.status(200).json({ favouriteRestaurants: [] });
     }
     const favourites = favouriteRestaurants.favourites;
     return res.status(201).json({ favouriteRestaurants: favourites });
@@ -174,7 +174,7 @@ const toggleFavouriteRestaurant = async (req, res) => {
       if (!customer) {
         return res.status(200).json({ message: "User not signed in" });
       }
-      
+
       return res.status(201).json({ message: "Restaurant removed from favourites" });
     }
   } catch (err) {
