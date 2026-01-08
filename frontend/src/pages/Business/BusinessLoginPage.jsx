@@ -48,9 +48,8 @@ export const BusinessLoginPage = () => {
     <div className="businessSignupContainer">
       <div className="funShape"></div>
       <section className="sectionLeft">
-        <h1>Login to your business account!</h1>
         <div className="signUpForm">
-          <h2 className="signupHeader">Login</h2>
+          <h2 className="signupHeader">Login to your business:</h2>
           <form onSubmit={handleSubmit}>
             <input
               className="signupInput"
