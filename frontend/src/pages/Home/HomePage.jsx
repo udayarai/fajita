@@ -29,7 +29,6 @@ export function HomePage() {
           restaurants.map(async (r) => {
             const orders = await getOrderRating(r._id, token); // your service fetch
             const ratings = orders.map((o) => o.serviceRating);
-            console.log({ ratings });
             const average = Math.round(
               ratings.reduce((sum, r) => sum + r, 0) / (ratings.length || 1)
             );
@@ -37,7 +36,6 @@ export function HomePage() {
           })
         );
 
-        console.log({ restaurantsWithRatings });
         setRestaurants(restaurantsWithRatings);
       } catch (err) {
         console.error(err);
@@ -80,32 +78,22 @@ export function HomePage() {
       newFilteredRestaurants = restaurants;
     }
 
-    console.log("wefjwefwef", newFilteredRestaurants)
-    console.log(selectedRating);
-
     if (selectedRating) {
-      newFilteredRestaurants = filteredRestaurants.filter(r => (r.averageRating || 0) === selectedRating);
+      newFilteredRestaurants = newFilteredRestaurants.filter(r => (r.averageRating || 0) === selectedRating);
     }
     
-    
-    console.log("NEW: ", newFilteredRestaurants)
     setFilteredRestaurants(newFilteredRestaurants);                      
   }, [favourites, label, restaurants, selectedRating]);
+
+  useEffect(() => {
+
+  }, [selectedRating]);
 
   const allLabels = [...new Set(restaurants.flatMap((r) => r.labels || []))];
 
   const limitedLabels = allLabels.slice(0, 10);
   //only shows the first 10 labels, need to find a way to show the first x amount
   //and then display a 'show more' button that reveals more labels
-
-
-//   const filteredRestaurants = restaurants.filter((r) => {
-//     const labelPass = label ? r.labels?.includes(label) : true;
-//     const ratingPass = selectedRating
-//       ? (r.averageRating || 0) === selectedRating
-//       : true;
-//     return labelPass && ratingPass;
-//   });
 
   const searchedResturants = filteredRestaurants.filter((restaurant) =>
     restaurant.companyName.toLowerCase().includes(search.toLowerCase())
@@ -168,7 +156,7 @@ const colors = {
             {[5, 4, 3, 2, 1].map((r) => (
               <li key={r}>
                 <button
-                  className={`labelButton ${selectedRating === r ? "active" : ""}`}
+                  className={selectedRating === r ? "labelButton clickedLabel" : "labelButton"}
                   onClick={() => setSelectedRating(r)}
                 >
                   <StarIcon
