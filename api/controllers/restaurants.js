@@ -76,20 +76,23 @@ const logIn = async (req, res) => {
   let restaurant;
 
   try {
-    restaurant = await Restaurant.findOne({ email, password });
+    restaurant = await Restaurant.findOne({ email });
+
+    if (!restaurant) {
+      console.log("Auth Error: Restaurant not found");
+      return res.status(401).json({ message: "Restaurant not found" });
+    }
+
+    // this uses the comparePassword method to check the password
+    const isMatch = await restaurant.comparePassword(password);
+    if (!isMatch) {
+      console.log("Auth Error: Password is incorrect");
+      return res.status(401).json({ message: "Password is incorrect" });
+    }
+
   } catch (err) {
     console.error(err);
     return res.status(400).json({ message: "Something went wrong" });
-  }
-
-  if (!restaurant) {
-    console.log("Auth Error: Restaurant not found");
-    return res.status(401).json({ message: "Restaurant not found" });
-  }
-
-  if (restaurant.password !== password) {
-    console.log("Auth Error: Password is incorrect");
-    return res.status(401).json({ message: "Password is incorrect" });
   }
 
   const token = generateToken(restaurant._id);

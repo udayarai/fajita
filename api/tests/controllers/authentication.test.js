@@ -48,7 +48,7 @@ describe("/tokens", () => {
 
     expect(response.status).toEqual(401);
     expect(response.body.token).toEqual(undefined);
-    expect(response.body.message).toEqual("Customer not found");
+    expect(response.body.message).toEqual("Invalid email or password");
   });
 
   test("doesn't return a token when the wrong password is given", async () => {
@@ -64,6 +64,6 @@ describe("/tokens", () => {
 
     expect(response.status).toEqual(401);
     expect(response.body.token).toEqual(undefined);
-    expect(response.body.message).toEqual("Password incorrect");
+    expect(response.body.message).toEqual("Invalid email or password");
   });
 });
