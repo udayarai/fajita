@@ -13,7 +13,7 @@
   min-width: 20rem;
   max-width: 40rem;
   background-color: var(--business-component-bg-colour);
-  color: var(--colour-white);
+  color: white;
   border: 1px solid #dddfe2;
   border-radius: 0.5rem;
   box-shadow: 0 2px 4px #0000001a, 0 8px 16px #0000001a;
@@ -29,13 +29,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  border-bottom: 1px solid var(--colour-white);
+  border-bottom: 1px solid white;
 }
 
 .top-order-container-first-row {
   display: flex;
   justify-content: center;
-  border-bottom: 1px solid var(--colour-white);
+  border-bottom: 1px solid white;
   width: 100%;
 } 
 
@@ -65,11 +65,11 @@
 }
 
 .order-time {
-  border-right: 1px solid var(--colour-white);
+  border-right: 1px solid white;
 }
 
 .order-total-price {
-  border-left: 1px solid var(--colour-white);
+  border-left: 1px solid white;
 }
 
 .order-history-title {
