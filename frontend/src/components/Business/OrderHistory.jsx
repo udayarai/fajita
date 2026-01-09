@@ -27,6 +27,7 @@ export const OrderHistory = ({token, setToken}) => {
     fetchOrderHistory();
   }, [token, setToken]);
 
+
   const formatDateTimeString = (dateTimeString) => { //expecting the format: 2025-12-18T17:18:36.396Z
     const [date, time] = dateTimeString.split("T");
     const [year, month, day] = date.split("-");
@@ -52,7 +53,7 @@ export const OrderHistory = ({token, setToken}) => {
               <div className="top-order-container-second-row">
                 <p className="order-time">{time}</p>
                 <p className="order-date">{date}</p>
-                <p className="order-total-price">£{order.total}</p>
+                <p className="order-total-price">£{Math.round(order.total)}</p>
               </div>
             </div>
             <div className="bottom-order-container">
