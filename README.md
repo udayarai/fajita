@@ -174,3 +174,70 @@ SMTP_USER="YOUR GMAIL ACCOUNT"
 SMTP_PASS="YOUR GMAIL APP PASSWORD"
 FROM_EMAIL="YOUR GMAIL ACCOUNT"
 ```
+
+
+### How to setup Cloudinary
+
+1. Create a Cloudinary Account
+
+Go to https://cloudinary.com
+
+Sign up for a free account
+
+From the Cloudinary dashboard, locate your:
+
+Cloud Name
+
+API Key
+
+API Secret
+
+These credentials are required for image uploads.
+
+2. Create a .env File
+
+In the /api root directory of the project, create a file named:
+
+.env
+
+
+Add the following variables:
+
+CLOUDINARY_CLOUD_NAME=your_cloud_name_here
+CLOUDINARY_API_KEY=your_api_key_here
+CLOUDINARY_API_SECRET=your_api_secret_here
+
+
+⚠️ Important:
+Do not commit your .env file or Cloudinary credentials to version control.
+
+3. Update .gitignore
+
+Ensure the .env file is ignored:
+
+.env
+
+4. Using Cloudinary in the Project
+
+The backend uses these environment variables to authenticate with Cloudinary and upload images securely.
+
+Example (Node.js):
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+
+Images are uploaded via the backend, and only the resulting image URLs are stored in the database.
+
+5. Verify Setup
+
+After configuring Cloudinary:
+
+npm install
+npm run dev
+
+Try uploading an image through the application.
+If configured correctly, the image should upload and return a Cloudinary URL.
