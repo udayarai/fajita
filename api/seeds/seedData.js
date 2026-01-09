@@ -42,6 +42,15 @@ const seed = async () => {
     const restaurant13Id = new mongoose.Types.ObjectId();
     const restaurant14Id = new mongoose.Types.ObjectId();
     const restaurant15Id = new mongoose.Types.ObjectId();
+    const restaurant16Id = new mongoose.Types.ObjectId();
+    const restaurant17Id = new mongoose.Types.ObjectId();
+    const restaurant18Id = new mongoose.Types.ObjectId();
+    const restaurant19Id = new mongoose.Types.ObjectId();
+    const restaurant20Id = new mongoose.Types.ObjectId();
+    const restaurant21Id = new mongoose.Types.ObjectId();
+    const restaurant22Id = new mongoose.Types.ObjectId();
+    const restaurant23Id = new mongoose.Types.ObjectId();
+    const restaurant24Id = new mongoose.Types.ObjectId();
 
 
 
@@ -63,6 +72,11 @@ const seed = async () => {
     const menuItem16Id = new mongoose.Types.ObjectId();
     const menuItem17Id = new mongoose.Types.ObjectId();
     const menuItem18Id = new mongoose.Types.ObjectId();
+    const menuItem19Id = new mongoose.Types.ObjectId();
+    const menuItem20Id = new mongoose.Types.ObjectId();
+    const menuItem21Id = new mongoose.Types.ObjectId();
+    const menuItem22Id = new mongoose.Types.ObjectId();
+    const menuItem23Id = new mongoose.Types.ObjectId();
 
 
 
@@ -262,6 +276,123 @@ const seed = async () => {
         labels: ["Fast Food", "Burgers", "American"],
       });
 
+    const restaurant16 =  new Restaurant({
+      _id: restaurant16Id,
+      companyName: "Pizza Express",
+      email: "pizzaexpress@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3TA" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "Stonebaked pizza like none other.",
+      rating: 4,
+      image: "https://upload.wikimedia.org/wikipedia/commons/4/46/Pizzaexpress.jpg",
+      labels: ["Pizza", "Italian", "Pasta"],
+    });
+
+    const restaurant17 =  new Restaurant({
+      _id: restaurant17Id,
+      companyName: "Las Iguanas",
+      email: "lasiguanas@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3SY" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "Flame-grilled Latin American dishes.",
+      rating: 4,
+      image: "https://images.ctfassets.net/hhagtzhy2px1/7MF4z18EAlq1xJtyAoDXO9/a5782d69da7f7389cad799833e92981a/leeds_Sm.webp?fm=webp&q=70&w=760",
+      labels: ["Chicken", "Meat", "American"],
+    });
+
+    const restaurant18 =  new Restaurant({
+      _id: restaurant18Id,
+      companyName: "Bella Italia",
+      email: "bellaitalia@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3TA" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "Casual dining with Italian pasta, pizza and grill dishes.",
+      rating: 3,
+      image: "https://cdn.sanity.io/images/smy79myr/production/4031aa49c456b441196e3f41da0ca710bdaba822-1920x1920.jpg?w=1920&h=1920&q=75&auto=format",
+      labels: ["Italian", "Meat", "Pasta"],
+    });
+
+    const restaurant19 =  new Restaurant({
+      _id: restaurant19Id,
+      companyName: "Cosy Club",
+      email: "cosyclub@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3TT" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "The ultimate bottomless brunched, delivered to you.",
+      rating: 5,
+      image: "https://content.landsec.com/media/r4sm4awa/cosyclub.png",
+      labels: ["Burgers", "Meat", "Pasta"],
+    });
+
+    const restaurant20 =  new Restaurant({
+      _id: restaurant20Id,
+      companyName: "Tortilla",
+      email: "tortilla@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3TT" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "Burritos, chosen by you.",
+      rating: 5,
+      image: "https://a.storyblok.com/f/158888/1500x1000/d112339976/tortilla2022-lr-117.jpg",
+      labels: ["Mexican", "Burritos"],
+    });
+
+    const restaurant21 =  new Restaurant({
+      _id: restaurant21Id,
+      companyName: "Pho",
+      email: "pho@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3TR" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "Vietnamese noodle soop and street-food dishes.",
+      rating: 5,
+      image: "https://content.phocafe.co.uk/wp-content/uploads/2024/10/promo2-scaled.jpeg",
+      labels: ["Vietnamese", "Noodles"],
+    });
+
+    const restaurant22 =  new Restaurant({
+      _id: restaurant22Id,
+      companyName: "KFC",
+      email: "kfc@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3TR" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "Kentucky fried chicken.",
+      rating: 4,
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8xuIKBVZ9oAQ_2Z6JdVKVOaaY-_bPWteG9w&s",
+      labels: ["American", "Chicken"],
+      rating: 4
+    });
+
+    const restaurant23 =  new Restaurant({
+      _id: restaurant23Id,
+      companyName: "Slim Chickens",
+      email: "slimchickens@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3TR" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "American fried chicken, delicious.",
+      rating: 4,
+      image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/c0/25/54/fresh-delicious-chicken.jpg?w=900&h=-1&s=1",
+      labels: ["American", "Chicken"],
+    });
+
+    const restaurant24 =  new Restaurant({
+      _id: restaurant24Id,
+      companyName: "Wendy's",
+      email: "wendys@email.com",
+      password: "Example123*",
+      address: { postcode: "PO1 3TR" },
+      location: {coordinates:[-1.1076259999999999994,50.796363999999996963],type:"Point"},
+      description: "Tasty burger, but square.",
+      rating: 4,
+      image: "https://upload.wikimedia.org/wikipedia/en/3/32/Wendy%27s_full_logo_2012.svg",
+      labels: ["American", "Chicken", "Burgers", "Fries"],
+    });
 
     await restaurant1.save();
     await restaurant2.save();
@@ -278,6 +409,16 @@ const seed = async () => {
     await restaurant13.save();
     await restaurant14.save();
     await restaurant15.save();
+    await restaurant16.save();
+    await restaurant17.save();
+    await restaurant18.save();
+    await restaurant19.save();
+    await restaurant20.save();
+    await restaurant21.save();
+    await restaurant22.save();
+    await restaurant23.save();
+    await restaurant24.save();
+
 
     console.log("Seed restaurants created");
 
@@ -563,6 +704,82 @@ const seed = async () => {
           "coriander"
         ],
       },
+      //KFC / 5
+      {
+        _id: menuItem19Id,
+        foodName: "Boneless Banquet",
+        restaurantId: restaurant22Id,
+        price: 13,
+        description:
+          "3 Mini Fillets, small Popcorn chicken, regular Signature fries & your choice of side.",
+        category: "Chicken Bucket",
+        image:
+          "https://rs-menus-api.roocdn.com/images/af072724-89e4-40fc-ba6a-c9f18217d8bb/image.jpeg?width=1120&height=630&auto=webp&format=jpg&fit=crop",
+        ingredients: [
+          "fries",
+          "chicken",
+        ],
+      },
+      {
+        _id: menuItem20Id,
+        foodName: "Fillet Burger Meal",
+        restaurantId: restaurant22Id,
+        price: 9,
+        description:
+          "Original Recipe Fillet Burger made with chicken breast.",
+        category: "Chicken",
+        image:
+          "https://rs-menus-api.roocdn.com/images/51a9c8ff-dc88-41f6-8e4f-b6f4278c37b6/image.jpeg?width=1120&height=630&auto=webp&format=jpg&fit=crop",
+        ingredients: [
+          "fries",
+          "chicken"
+        ],
+      },
+      {
+        _id: menuItem21Id,
+        foodName: "Bargain Bucket: 6 pc",
+        restaurantId: restaurant22Id,
+        price: 20,
+        description:
+          "6 pieces of our famous Original Recipe chicken with 4 regular Signature fries.",
+        category: "Chicken",
+        image:
+          "https://rs-menus-api.roocdn.com/images/591924b7-134f-4785-8455-f5639d710d78/image.jpeg?width=1120&height=630&auto=webp&format=jpg&fit=crop",
+        ingredients: [
+          "fries",
+          "chicken"
+        ],
+      },
+      {
+        _id: menuItem22Id,
+        foodName: "Hot Honey Drip Box Meal",
+        restaurantId: restaurant22Id,
+        price: 13,
+        description:
+          "Our iconic spicy, crispy zinger dripped in sweet and sticky hot honey infused with pieces of red chilli.",
+        category: "Chicken",
+        image:
+          "https://rs-menus-api.roocdn.com/images/9275e9a0-0d32-4774-bcf0-ce238eab1f40/image.jpeg?width=1120&height=630&auto=webp&format=jpg&fit=crop",
+        ingredients: [
+          "fries",
+          "chicken"
+        ],
+      },
+      {
+        _id: menuItem23Id,
+        foodName: "Large Popcorn Chicken",
+        restaurantId: restaurant22Id,
+        price: 7,
+        description:
+          "Large portion of our Popcorn chicken pieces.",
+        category: "Chicken",
+        image:
+          "https://rs-menus-api.roocdn.com/images/2d229334-d422-41eb-97b4-13c88c228daa/image.jpeg?width=1120&height=630&auto=webp&format=jpg&fit=crop",
+        ingredients: [
+          "fries",
+          "chicken"
+        ],
+      },
     ];
 
     await MenuItem.insertMany(menuItems);
@@ -573,6 +790,11 @@ const seed = async () => {
     const aliceOrderId1 = new mongoose.Types.ObjectId(); //orderIds to reference in orders section of customers
     const aliceOrderId2 = new mongoose.Types.ObjectId();
     const aliceOrderId3 = new mongoose.Types.ObjectId();
+    const aliceOrderId4 = new mongoose.Types.ObjectId();
+    const aliceOrderId5 = new mongoose.Types.ObjectId();
+    const aliceOrderId6 = new mongoose.Types.ObjectId();
+    const aliceOrderId7 = new mongoose.Types.ObjectId();
+    const aliceOrderId8 = new mongoose.Types.ObjectId();
 
     const customers = [
       {
@@ -633,6 +855,67 @@ const seed = async () => {
         restaurantId: restaurant2Id, 
         customerId: aliceCustomerId,
         serviceRating: 5,
+      },
+      {
+        _id: aliceOrderId4,
+        itemsOrdered: [
+          { item: menuItem23Id, quantity: 3, foodName: "Large Popcorn Chicken", price: 7 },
+        ],
+        total: 21, 
+        restaurantId: restaurant22Id, 
+        customerId: aliceCustomerId,
+        serviceRating: 4,
+        createdAt: new Date("2026-01-08T20:53:00")
+      },
+      {
+        _id: aliceOrderId5,
+        itemsOrdered: [
+          { item: menuItem22Id, quantity: 1, foodName: "Hot Honey Drip Box Meal", price: 20 },
+          { item: menuItem21Id, quantity: 2, foodName: "Bargain Bucket 6 pc", price: 13 },
+        ],
+        total: 46, 
+        restaurantId: restaurant22Id, 
+        customerId: aliceCustomerId,
+        serviceRating: 5,
+        createdAt: new Date("2026-01-04T18:19:00")
+      },
+      {
+        _id: aliceOrderId6,
+        itemsOrdered: [
+          { item: menuItem19Id, quantity: 2, foodName: "Boneless Banquet Meal", price: 13 },
+          { item: menuItem20Id, quantity: 1, foodName: "Fillet Burger Meal", price: 9 },
+          { item: menuItem23Id, quantity: 1, foodName: "Large Popcorn Chicken", price: 7 },
+        ],
+        total: 42, 
+        restaurantId: restaurant22Id, 
+        customerId: aliceCustomerId,
+        serviceRating: 3,
+        createdAt: new Date("2025-12-28T17:42:00")
+      },
+      {
+        _id: aliceOrderId7,
+        itemsOrdered: [
+          { item: menuItem19Id, quantity: 1, foodName: "Boneless Banquet Meal", price: 13 },
+          { item: menuItem20Id, quantity: 1, foodName: "Fillet Burger Meal", price: 9 },
+          { item: menuItem22Id, quantity: 2, foodName: "Hot Honey Drip Box Meal", price: 13 },
+        ],
+        total: 48, 
+        restaurantId: restaurant22Id, 
+        customerId: aliceCustomerId,
+        serviceRating: 4,
+        createdAt: new Date("2025-12-19T13:08:00")
+      },
+      {
+        _id: aliceOrderId8,
+        itemsOrdered: [
+          { item: menuItem19Id, quantity: 1, foodName: "Boneless Banquet Meal", price: 13 },
+          { item: menuItem20Id, quantity: 3, foodName: "Fillet Burger Meal", price: 9 },
+        ],
+        total: 40, 
+        restaurantId: restaurant22Id, 
+        customerId: aliceCustomerId,
+        serviceRating: 4,
+        createdAt: new Date("2025-12-16T12:37:00")
       },
     ];
 

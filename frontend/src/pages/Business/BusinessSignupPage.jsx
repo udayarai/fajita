@@ -92,7 +92,7 @@ export const BusinessSignupPage = () => {
         password,
         confirmPassword,
         postcode,
-        labels.split(",")
+        labels.length > 0 && labels.split(",")
       );
 
       if (!result.ok) {

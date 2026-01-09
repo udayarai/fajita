@@ -52,7 +52,7 @@ export const OrderHistory = ({token, setToken}) => {
               <div className="top-order-container-second-row">
                 <p className="order-time">{time}</p>
                 <p className="order-date">{date}</p>
-                <p className="order-total-price">£{order.total}</p>
+                <p className="order-total-price">£{Math.round(order.total)}</p>
               </div>
             </div>
             <div className="bottom-order-container">
