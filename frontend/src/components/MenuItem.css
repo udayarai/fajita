@@ -1,76 +1,84 @@
 .menu-item {
-    background-color: white;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    padding: 1rem;
-    display: flex;
-    border-radius: 8px;
-    flex-direction: column;
+  background-color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  display: flex;
+  border-radius: 8px;
+  flex-direction: column;
 }
 
 .menu-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
 }
 
 .menu-item h2 {
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 1.2rem;
-    color: var(--colour-brown);
-}
-
-.menu-item img {
-    width: 100%;
-    height: 160px;
-    object-fit: contain;
-}
-
-.menu-item-price {
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: var(--colour-brown)
-}
-
-.menu-item-actions {
-    display: flex;
-    gap: 0.5rem;
-    align-items: flex-end;
-}
-
-.menu-item-actions input {
-    width: 60px; 
-    height: 32px; 
-    padding: 0 0.4rem; 
-    font-size: 0.9rem;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.menu-item-actions button {
-    flex: 1; 
-    height: 32px; 
-    padding: 0; 
-    font-size: 0.9rem;
-    font-weight: 600;
-    background-color: var(--colour-red);
-    color: var(--colour-white);
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-.menu-item-actions button:hover {
-    background-color: var(--colour-brown);
-}
-
-.menu-item-actions button:active {
-    transform: scale(0.97);
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 1.2rem;
+  color: var(--colour-brown);
 }
 
 .menuItemImage {
+  width: 100%;
+  height: 50%;
+  object-fit: contain;
+}
+
+.menu-item-price {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--colour-brown);
+}
+
+.menu-item-description {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  margin-bottom: 0;
+}
+
+.menu-item-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.menu-item-actions input {
+  width: 60px;
+  height: 32px;
+  padding: 0 0.4rem;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.menu-item-actions button {
+  flex: 1;
+  height: 32px;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: var(--colour-red);
+  color: var(--colour-white);
+  border-radius: 6px;
+  border: var(--colour-red);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.menu-item-actions button:hover {
+  background-color: var(--colour-brown);
+}
+
+.menu-item-actions button:active {
+  transform: scale(0.97);
+}
+
+/* .menuItemImage {
     width: 100%;
     height: 50%;
-}
+} */
