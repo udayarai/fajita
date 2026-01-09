@@ -27,6 +27,7 @@ export const OrderHistory = ({token, setToken}) => {
     fetchOrderHistory();
   }, [token, setToken]);
 
+
   const formatDateTimeString = (dateTimeString) => { //expecting the format: 2025-12-18T17:18:36.396Z
     const [date, time] = dateTimeString.split("T");
     const [year, month, day] = date.split("-");
